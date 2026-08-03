@@ -1,0 +1,651 @@
+{
+  "name": "Validation Branch - No Email Found (sub-workflow)",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Code (v3.11) — extracción precisa + siteKey robusto (sin start_url vacío)\n\nconst CFG = {\n  EMIT_EMPTY_ITEM: true,\n  RESTRICT_TO_ALLOWED_DOMAINS: true, // filtra por dominios detectados (.edu típicamente)\n};\n\nfunction decodeEntities(s){\n  if(!s) return s;\n  s = s.replace(/&#(\\d+);/g, (_,d)=> String.fromCharCode(parseInt(d,10)));\n  s = s.replace(/&#x([0-9a-fA-F]+);/g, (_,h)=> String.fromCharCode(parseInt(h,16)));\n  return s.replace(/&commat;/gi,'@').replace(/&period;/gi,'.');\n}\n\n// base domain con soporte simple para ccTLDs tipo ac.uk, edu.au, etc.\nfunction baseDomain(host){\n  if(!host) return '';\n  host = host.toLowerCase();\n  const parts = host.split('.').filter(Boolean);\n  if (parts.length <= 2) return host;\n  const sld = parts[parts.length-2];\n  const tld = parts[parts.length-1];\n  const ccLike = /^[a-z]{2}$/.test(tld);\n  const special = new Set(['ac','co','com','edu','gov','gouv','mil','net','org','sch','school']);\n  if (ccLike && special.has(sld)) return parts.slice(-3).join('.');\n  return parts.slice(-2).join('.');\n}\n\nfunction resolveUrlMaybe(u, base){\n  try { return new URL(u, base).href; } catch { return u || base || ''; }\n}\n\nfunction guessAllowedDomains(html, baseUrl, preEmails=[]) {\n  const allowed = new Set();\n\n  // 1) desde baseUrl\n  try {\n    const u = new URL(baseUrl);\n    const bd = baseDomain(u.hostname);\n    if (bd) allowed.add(bd);\n  } catch {}\n\n  // 2) desde emails ya extraídos (sin filtrar)\n  for (const e of preEmails) {\n    const dom=(e.split('@')[1]||'').toLowerCase();\n    if(dom) allowed.add(baseDomain(dom));\n  }\n\n  // 3) dominios de href/src absolutos (prioriza .edu/*ac.*)\n  const absRe = /\\b(?:href|src)\\s*=\\s*[\"']\\s*(https?:\\/\\/[^\"' >]+)\\s*[\"']/gi;\n  const counts = new Map();\n  let m;\n  while((m=absRe.exec(html||''))!==null){\n    try{\n      const h = new URL(m[1]).hostname;\n      const bd = baseDomain(h);\n      if(!bd) continue;\n      counts.set(bd, (counts.get(bd)||0)+1);\n    }catch{}\n  }\n  const sorted = [...counts.entries()].sort((a,b)=> b[1]-a[1]).map(([d])=>d);\n  for(const d of sorted){\n    if (/\\.edu$/.test(d) || /\\.ac\\.[a-z]{2}$/.test(d)) allowed.add(d);\n  }\n  return [...allowed].filter(Boolean);\n}\n\nfunction stripTagContent(html, tag){\n  return (html||'').replace(new RegExp(`<${tag}\\\\b[\\\\s\\\\S]*?<\\\\/${tag}>`,'gi'),'');\n}\n\nfunction nameFromHTML(html){\n  let m = (html||'').match(/<h1[^>]*>([^<]{3,200})<\\/h1>/i);\n  if(m) return m[1].trim();\n  m = (html||'').match(/<title[^>]*>([^<]{3,200})<\\/title>/i);\n  if(m) return m[1].trim();\n  return '';\n}\n\n// Busca patrones \"user\"+\"@\"+\"domain\"\nfunction extractComposedEmails(raw){\n  const s = decodeEntities(raw||'');\n  const out = new Set();\n  const lines = s.split(/[\\r\\n]+/);\n  for(const line of lines){\n    let m = line.match(/(?:user|name|localpart|mail|email)\\s*[:=]\\s*[\"']([A-Za-z0-9._%+\\-=]+)[\"'][\\s\\S]{0,160}?(?:domain|host)\\s*[:=]\\s*[\"']([A-Za-z0-9.-]+\\.[A-Za-z]{2,})[\"']/i);\n    if(m){ out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}`); continue; }\n    m = line.match(/[\"']([A-Za-z0-9._%+\\-=]+)[\"']\\s*\\+\\s*[\"']@[\"']\\s*\\+\\s*[\"']([A-Za-z0-9.-]+\\.[A-Za-z]{2,})[\"']/i);\n    if(m){ out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}`); continue; }\n  }\n  return [...out];\n}\n\nfunction extractEmails(raw){\n  if(!raw) return [];\n  const rawDec = decodeEntities(raw);\n  const out = new Set(); let m;\n\n  // 1) mailto directos\n  const mailto=/href\\s*=\\s*[\"']mailto:([^\"']+)[\"']/gi;\n  while((m=mailto.exec(rawDec))!==null){\n    const a=(m[1]||'').split('?')[0].trim();\n    if(a) out.add(a.toLowerCase());\n  }\n\n  // 2) limpiar <script>/<style>\n  let html = stripTagContent(rawDec,'script');\n  html = stripTagContent(html,'style');\n\n  // 3) emails \"normales\"\n  const emailRe=/\\b[A-Za-z0-9._%+\\-=]{2,}@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b/g;\n  while((m=emailRe.exec(html))!==null) out.add(m[0].toLowerCase());\n\n  // 4) obfuscados\n  const obfRe = /\\b([A-Za-z0-9._%+\\-=]{2,})\\s*(?:\\(\\s*at\\s*\\)|\\[\\s*at\\s*\\]|\\bat\\b)\\s*([A-Za-z0-9.-]+)\\s*(?:\\(\\s*dot\\s*\\)|\\[\\s*dot\\s*\\]|\\bdot\\b|\\.)\\s*([A-Za-z]{2,})\\b/gi;\n  while((m=obfRe.exec(html))!==null){\n    out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}.${m[3].toLowerCase()}`);\n  }\n\n  // 5) concatenación\n  for(const e of extractComposedEmails(html)) out.add(e);\n\n  // 6) filtros anti-assets/ruidos\n  const badTld=/\\.(?:jpg|jpeg|png|gif|svg|webp|ico|css|js|map|woff2?|ttf|otf|mp4|webm|mov|avi|pdf|xml|json)$/i;\n  return [...out].filter(e=>{\n    const dom=(e.split('@')[1]||'').toLowerCase();\n    if(!dom || badTld.test(dom) || /\\.random$/i.test(dom)) return false;\n    return true;\n  }).map(e=>e.replace(/[.,;:]+$/,''));\n}\n\nfunction hostnameOf(u){\n  try { return new URL(u).hostname; } catch { return ''; }\n}\n\n// --- MAIN ---\nconst items = $input.all();\nif (!items?.length) return [{ json: { note: 'parser_no_input', source: 'Website Crawler' }}];\n\nconst byKey = new Map();\n\nfor (const it of items) {\n  const j = it.json || {};\n  const rawHtml = typeof j.data === 'string' ? j.data : typeof j.body === 'string' ? j.body : '';\n  const urlContext = j.url_to_fetch || j.url || j.responseUrl || j.start_url || '';\n  const preEmails = extractEmails(rawHtml);\n  const allowedBases = CFG.RESTRICT_TO_ALLOWED_DOMAINS ? guessAllowedDomains(rawHtml, urlContext, preEmails) : [];\n\n  let siteKey = '';\n  if (allowedBases.length) {\n    siteKey = `https://${allowedBases[0]}/`;\n  } else if (urlContext) {\n    try { const u = new URL(urlContext); siteKey = u.origin + '/'; }\n    catch { if (/^[a-z0-9.-]+\\.[a-z]{2,}$/i.test(urlContext)) siteKey = `https://${urlContext.replace(/\\/+$/,'')}/`; }\n  }\n  if (!siteKey) continue;\n\n  let name = j.site_name || (rawHtml ? nameFromHTML(rawHtml) : '') || '';\n  if (!name) name = hostnameOf(siteKey) || siteKey.replace(/^https?:\\/\\//,'').replace(/\\/$/,'');\n\n  if (!byKey.has(siteKey)) byKey.set(siteKey, { name, start_url: siteKey, allowedBases, emails: new Map() });\n\n  let emails = preEmails;\n  if (CFG.RESTRICT_TO_ALLOWED_DOMAINS && allowedBases.length) {\n    emails = emails.filter(e=>{\n      const dom=(e.split('@')[1]||'').toLowerCase();\n      return allowedBases.some(b => dom.endsWith(b));\n    });\n  }\n\n  const found_on = resolveUrlMaybe(j.url || j.url_to_fetch || j.responseUrl || j.start_url || '', siteKey) || siteKey;\n  for (const email of emails) {\n    if (!byKey.get(siteKey).emails.has(email)) {\n      byKey.get(siteKey).emails.set(email, found_on);\n    }\n  }\n}\n\nconst out = [];\nfor (const [_, info] of byKey.entries()) {\n  if (info.emails.size === 0) {\n    if (CFG.EMIT_EMPTY_ITEM) out.push({ json: { university_name: info.name, start_url: info.start_url, contact_email: null, note: 'no_emails_found', source: 'Website Crawler' }});\n    continue;\n  }\n  for (const [email, found_on] of info.emails.entries()) {\n    out.push({ json: { university_name: info.name, start_url: info.start_url, found_on, contact_email: email, source: 'Website Crawler' }});\n  }\n}\nif (!out.length) return [{ json: { note: 'parser_no_output', reason: 'no_emails_or_no_sites', source: 'Website Crawler' } }];\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1856,
+        0
+      ],
+      "id": "906b15c5-e181-4bed-b6a1-7b11dfcddbd5",
+      "name": "Code",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code (v2) — Run once for ALL items\nconst CFG = { MAX_SEEDS: 40, PATHS: ['/', '/contact', '/contact/', '/contact-us', '/contact-us/', '/contactus', '/contactus/', '/about', '/about/', '/about/contact', '/about/contact/', '/resources/contact', '/resources/contact.html', '/directory', '/directory/', '/people', '/people/', '/faculty', '/faculty/', '/staff', '/staff/', '/admissions', '/admissions/', '/admissions/contact', '/admissions/contact/', '/help', '/support']};\nconst ensureUrl = (u) => !u ? '' : /^https?:\\/\\//i.test(u) ? u : (u.startsWith('//') ? 'https:' + u : 'https://' + u.replace(/^\\/\\//,''));\nfunction originOf(u){ if(!u) return {origin:'',hostname:''}; const m=u.match(/^([a-z]+:)?\\/\\/([^\\/]+)/i); return m?{origin:(m[1]?m[1]:'https:')+'//'+m[2],hostname:m[2].toLowerCase()}:{origin:'',hostname:''}; }\nfunction buildSeeds(startUrl){ const seeds=new Set(); const { origin, hostname }=originOf(startUrl); if(!origin) return []; for(const p of CFG.PATHS) seeds.add(origin + p); if(hostname.startsWith('www.')){ const alt=origin.replace('//www.','//'); for(const p of CFG.PATHS) seeds.add(alt + p);} else { const alt=origin.replace('//','//www.'); for(const p of CFG.PATHS) seeds.add(alt + p);} seeds.add(ensureUrl(startUrl)); return [...seeds].slice(0, CFG.MAX_SEEDS);} \nconst input = $input.all(); const out = [];\nfor (const it of input) {\n  const site_name = it.json.organization_name || it.json.title || it.json.name || '';\n  let start = it.json.website || it.json.organization_website_url || it.json.website_url || (it.json.organization_primary_domain ? 'https://' + it.json.organization_primary_domain : '');\n  start = ensureUrl(start);\n  if (!start) { out.push({ json: { site_name, start_url: null, url_to_fetch: null, note: 'no_start_url' }}); continue; }\n  for (const u of buildSeeds(start)) out.push({ json: { site_name, start_url: start, url_to_fetch: u }});\n}\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2240,
+        0
+      ],
+      "id": "93d80b79-485c-46c9-a644-36370501e1a8",
+      "name": "Code - Planner"
+    },
+    {
+      "parameters": {
+        "url": "={{$json.url_to_fetch}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"
+            },
+            {
+              "name": "Accept-Language",
+              "value": "en-US,en;q=0.9"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2048,
+        0
+      ],
+      "id": "e767bbc2-d686-493a-9f9c-475ddc7f0fcb",
+      "name": "HTTP Request",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1089375958,
+          "mode": "list",
+          "cachedResultName": "Sin resultados de Apollo"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $json.contact_email }}",
+            "organization_name": "={{ $json.university_name }}",
+            "website_url": "={{ $json.start_url }}",
+            "email_status": "={{ $json.source }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "478dc38d-3669-4686-8f55-414912c1ffed",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -1664,
+        0
+      ],
+      "name": "Guardo la Info de los Mails no Validados1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1488,
+        144
+      ],
+      "id": "6e481101-1d38-4512-9e5b-778a4c726d84",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.data.status }}",
+              "rightValue": "deliverable",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "0d7202a2-4ff5-493b-8f97-ab419e4f61c3"
+            },
+            {
+              "id": "a5b95bb5-a6ce-4165-9c3c-530b567c6c25",
+              "leftValue": "={{ $json.data.status }}",
+              "rightValue": "accept_all",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "d08abbf5-516f-4b9f-8150-5aa2906924cd",
+              "leftValue": "={{ $json.data.status }}",
+              "rightValue": "valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "f68aa364-7921-4351-9f0a-ce583c7ba9b5",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -560,
+        16
+      ],
+      "name": "If - Mail aceptado1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1498681163,
+          "mode": "list",
+          "cachedResultName": "Emails No Validos - Crawler"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_status": "={{ $json.email_status || '' }}",
+            "organization_name": "={{ '' }}",
+            "email": "={{ $json.email }}",
+            "website_url": "={{ '' }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "type": "string"
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "type": "string"
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "36be231b-114d-4d41-9783-f472a53a9b4c",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -240,
+        160
+      ],
+      "name": "Guardo la Info de los Mails no Validados2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.hunter.io/v2/email-verifier?email={{ $json.email }}&api_key={{ $env.HUNTER_API_KEY }}",
+        "options": {}
+      },
+      "id": "5d382403-640d-4627-98ad-296731627a4b",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        -1024,
+        176
+      ],
+      "name": "HTTP Request - Hunter IO1",
+      "alwaysOutputData": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1264,
+        176
+      ],
+      "id": "46871163-d100-47cb-ad68-9517b6a36be5",
+      "name": "Espera - Prevee Error por flood1",
+      "webhookId": "504ef457-65f6-4254-9121-4dfae1ac7c8a"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        -784,
+        16
+      ],
+      "id": "23641216-2ec5-4a05-b4cb-682626c7b0c0",
+      "name": "Merge Original + Hunter (Crawler)"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 322737694,
+          "mode": "list",
+          "cachedResultName": "Contactos Validados - Crawler"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_status": "={{ $json.email_status || $json.data.status || '' }}",
+            "organization_name": "={{ '' }}",
+            "email": "={{ $json.email || $json.data.email || '' }}",
+            "website_url": "={{ '' }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "4c1b4233-3088-4bd4-9c37-9370dcbf4fea",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -240,
+        -80
+      ],
+      "name": "Guardo la Info de los mails validados - Crawler",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "7kuzKOAXowUxBNMh",
+          "mode": "list",
+          "cachedResultName": "Generar Leads y enviar mail"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "77464d54-302c-4734-9fc7-f438dea1866a",
+      "name": "Execute Instantly2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "7kuzKOAXowUxBNMh",
+          "mode": "list",
+          "cachedResultName": "Generar Leads y enviar mail"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        160
+      ],
+      "id": "71a7e8d0-a4b5-4f63-8e5e-a6dd98fa5419",
+      "name": "Execute Instantly3"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "IjJ8Uf4YG2foJD4t",
+          "mode": "list",
+          "cachedResultName": "Eleccion del flujo en la validacion - Validacion de Mails - Hunter IO"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -2448,
+        0
+      ],
+      "id": "1c3db6dc-d521-4f16-970b-bafd241ea6b7",
+      "name": "Execute Workflow"
+    }
+  ],
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Guardo la Info de los Mails no Validados1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Planner": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardo la Info de los Mails no Validados1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Original + Hunter (Crawler)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Espera - Prevee Error por flood1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Mail aceptado1": {
+      "main": [
+        [
+          {
+            "node": "Guardo la Info de los mails validados - Crawler",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardo la Info de los Mails no Validados2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardo la Info de los Mails no Validados2": {
+      "main": [
+        [
+          {
+            "node": "Execute Instantly3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - Hunter IO1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Original + Hunter (Crawler)",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Espera - Prevee Error por flood1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Hunter IO1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Original + Hunter (Crawler)": {
+      "main": [
+        [
+          {
+            "node": "If - Mail aceptado1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardo la Info de los mails validados - Crawler": {
+      "main": [
+        [
+          {
+            "node": "Execute Instantly2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Code - Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": null
+}

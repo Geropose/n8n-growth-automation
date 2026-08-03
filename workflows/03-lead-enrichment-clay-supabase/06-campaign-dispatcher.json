@@ -1,0 +1,582 @@
+{
+  "name": "Campaign Dispatcher",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -544
+      ],
+      "id": "94eaa83f-9711-496c-87bb-3c4d1c0ed74a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "73ed7c00-0867-46b8-86f8-214dbabc2959",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        48,
+        496
+      ],
+      "id": "e56a304b-6cee-42eb-8977-8594e9aaff98",
+      "name": "Webhook1",
+      "webhookId": "73ed7c00-0867-46b8-86f8-214dbabc2959",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "content": "## Obtener resultados de Clay",
+        "height": 496,
+        "width": 1744,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -224,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "ab6df315-feb8-4569-820a-6497f42c7d5d",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "tableId": "leadsclay",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "companyname",
+              "fieldValue": "={{ $json.body.company_name }}"
+            },
+            {
+              "fieldId": "firstname",
+              "fieldValue": "={{ $json.body.first_name }}"
+            },
+            {
+              "fieldId": "lastname",
+              "fieldValue": "={{ $json.body.last_name }}"
+            },
+            {
+              "fieldId": "fullname",
+              "fieldValue": "={{ $json.body.full_name }}"
+            },
+            {
+              "fieldId": "jobtitle",
+              "fieldValue": "={{ $json.body.job_title }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        512
+      ],
+      "id": "c61161db-cfd6-44ca-bedf-643aabb0e8d9",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Separo por campaña de Leads\n\n",
+        "height": 432,
+        "width": 736
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -528,
+        -688
+      ],
+      "typeVersion": 1,
+      "id": "420f5732-6b6e-4ba0-b576-51ced6cc1210",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Chequeo si esta pendiente\n",
+        "height": 432,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        448,
+        -704
+      ],
+      "typeVersion": 1,
+      "id": "f213a601-2793-438e-afa0-36f015d8e493",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        912,
+        -560
+      ],
+      "id": "743b820b-1473-446f-9dac-590fc5efb83c",
+      "name": "Loop over campaing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "313b3401-8398-467d-b96e-623d4acf3bc9",
+              "name": "industry",
+              "value": "={{ $json.industry }}",
+              "type": "string"
+            },
+            {
+              "id": "26ee326a-c50d-44c0-9454-3d66a586e888",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "67875f52-b518-43ef-b201-a89421bffe07",
+              "name": "job_titles",
+              "value": "={{ $json.job_titles }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        -544
+      ],
+      "id": "e28a821c-512b-4cb0-80ba-c4dc77cd44ae",
+      "name": "Extraer Industria y Status"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "campaigns",
+        "limit": 100,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "pendiente"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        -544
+      ],
+      "id": "91613950-9d73-42e0-89d5-5e05acdedb95",
+      "name": "Obtengo los datos",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.clay.com/v3/sources/webhook/pull-in-data-from-a-webhook-CLAY_SOURCE_ID",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "keywords",
+              "value": "={{ $json.job_titles }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1328,
+        -480
+      ],
+      "id": "ddd313d7-b8c3-40e3-acc3-3592e1498e1d",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1136,
+        -480
+      ],
+      "id": "f6270f60-5cae-439e-b399-4b1170bc80ad",
+      "name": "Wait1",
+      "webhookId": "b856b525-2fc7-48f6-b5ad-ee8eacaf6ae9"
+    },
+    {
+      "parameters": {
+        "content": "## Envio mis keywords a Clay",
+        "height": 704,
+        "width": 1344,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        816,
+        -864
+      ],
+      "typeVersion": 1,
+      "id": "e76df831-7050-4792-8c1f-434e35bb86c1",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "campaigns",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "pendiente"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "completada"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        -416
+      ],
+      "id": "233470eb-56b7-4877-8f1f-93b4bb6f1b1f",
+      "name": "Actualizo la campaña",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1264,
+        -624
+      ],
+      "id": "44315b5a-6649-4b3d-a7ca-23e0b35b586b",
+      "name": "Wait",
+      "webhookId": "b970d377-8d62-43fa-9d2e-297d4c9ce436"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e86dc7cc-85a4-4c91-9a55-9d9bb59aea37",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "pendiente",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        512,
+        -544
+      ],
+      "id": "a62e83c9-cf04-4600-8845-2c737cd59368",
+      "name": "If trabajo pendiente"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        288,
+        496
+      ],
+      "id": "5f977934-5ff2-4ab5-bbe4-ca73d2cb2b4f",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "21ddd5fe-566a-4c40-b6d2-6006a2f1ca8f",
+              "name": "body.full_name",
+              "value": "={{ $json.body.full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "598d1238-f19b-43f0-810e-c1f69facc636",
+              "name": "body.job_title",
+              "value": "={{ $json.body.job_title }}",
+              "type": "string"
+            },
+            {
+              "id": "1b65d8d3-d2b9-4d8e-ac83-803824706215",
+              "name": "body.first_name",
+              "value": "={{ $json.body.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "5e98e0b7-2e66-4340-b231-7dc7695b9384",
+              "name": "body.last_name",
+              "value": "={{ $json.body.last_name }}",
+              "type": "string"
+            },
+            {
+              "id": "a2f10ccd-961a-40a9-9f15-c0da086c78bb",
+              "name": "body.company_name",
+              "value": "={{ $json.body.company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "402e1f16-7378-4dd9-b057-8261097b8776",
+              "name": "body.linkedin_url",
+              "value": "={{ $json.body.linkedin_url }}",
+              "type": "string"
+            },
+            {
+              "id": "9704f190-2919-45a9-be86-6f5cafe1c2d4",
+              "name": "body.company_domain",
+              "value": "={{ $json.body.company_domain }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        544,
+        512
+      ],
+      "id": "9f20794a-39fa-47fa-a5b8-d24b067bc618",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "## Se podria mover el nodo actualizar campaña al final, una vez que finalizo de guardar los leads en supabase\n",
+        "height": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        -816
+      ],
+      "typeVersion": 1,
+      "id": "9e2262ac-dc07-41a7-aaa8-9b4549f45a4c",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Obtengo los datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over campaing": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Industria y Status": {
+      "main": [
+        [
+          {
+            "node": "If trabajo pendiente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtengo los datos": {
+      "main": [
+        [
+          {
+            "node": "Extraer Industria y Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Loop over campaing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizo la campaña": {
+      "main": [
+        []
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Actualizo la campaña",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If trabajo pendiente": {
+      "main": [
+        [
+          {
+            "node": "Loop over campaing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8be4e78e-faf0-4e39-9fb3-135393198d92",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "aosnspfogYnRc7Sl",
+  "tags": []
+}

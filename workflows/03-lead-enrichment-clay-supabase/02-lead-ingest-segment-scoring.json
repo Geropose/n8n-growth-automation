@@ -1,0 +1,313 @@
+{
+  "name": "Lead Ingest - Segment Scoring",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_CLAY_EXPORT",
+          "mode": "list",
+          "cachedResultName": "Clay"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clay - Leads"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        32
+      ],
+      "id": "4cf5f754-cb7b-4e2d-8ef7-ccb6544c2179",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zwr70UD6Np09YB4M",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "florida_leads",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "first_name",
+              "fieldValue": "={{ $json.first_name }}"
+            },
+            {
+              "fieldId": "last_name",
+              "fieldValue": "={{ $json.last_name }}"
+            },
+            {
+              "fieldId": "full_name",
+              "fieldValue": "={{ $json.full_name }}"
+            },
+            {
+              "fieldId": "job_title",
+              "fieldValue": "={{ $json.job_title }}"
+            },
+            {
+              "fieldId": "company_name",
+              "fieldValue": "={{ $json.company_name }}"
+            },
+            {
+              "fieldId": "company_domain",
+              "fieldValue": "={{ $json.company_domain }}"
+            },
+            {
+              "fieldId": "linkedin_url",
+              "fieldValue": "={{ $json.linkedin_url }}"
+            },
+            {
+              "fieldId": "location",
+              "fieldValue": "={{ $json.location }}"
+            },
+            {
+              "fieldId": "is_latino",
+              "fieldValue": "={{ $json.is_latino }}"
+            },
+            {
+              "fieldId": "latino_score",
+              "fieldValue": "={{ $json.latino_score }}"
+            },
+            {
+              "fieldId": "phone_searched",
+              "fieldValue": "={{ $json.phone_searched }}"
+            },
+            {
+              "fieldId": "state",
+              "fieldValue": "={{ $json.state }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        80
+      ],
+      "id": "0dca0386-8344-40c8-aea5-70bbd8ef4130",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        624,
+        32
+      ],
+      "id": "871b3ff9-f7b1-4a1b-875b-00e39fd3ab44",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtDayOfMonth": 27,
+              "triggerAtHour": 17,
+              "triggerAtMinute": 38
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        32
+      ],
+      "id": "238a10f8-2b7a-49bd-a853-509d7aef2f1f",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// NODO CODE - CLASIFICACIÓN LATINO\n// Coloca este código en el nodo \"Code\" de n8n\n// ============================================\n\nfunction clasificarLatino(firstName, lastName, fullName) {\n  let score = 0;\n  \n  // CORRECCIÓN APLICADA: Convertimos a String() para evitar error con números\n  const apellido = String(lastName || '').toLowerCase().trim();\n  const nombre = String(firstName || '').toLowerCase().trim();\n  const nombreCompleto = String(fullName || '').toLowerCase().trim();\n  \n  let tieneApellidoLatino = false;\n  let tieneApellidoNoLatino = false;\n\n  // ============================================\n  // LISTAS DE APELLIDOS Y NOMBRES\n  // ============================================\n  const apellidosLatinos = [\n    'garcia', 'rodriguez', 'martinez', 'lopez', 'gonzalez', 'hernandez', 'perez', 'sanchez',\n    'ramirez', 'torres', 'flores', 'rivera', 'gomez', 'diaz', 'reyes', 'cruz', 'morales',\n    'jimenez', 'gutierrez', 'ortiz', 'ruiz', 'castro', 'romero', 'alvarez', 'vargas',\n    'mendoza', 'castillo', 'vega', 'ramos', 'navarro', 'medina', 'contreras', 'rojas',\n    'salazar', 'aguilar', 'campos', 'miranda', 'fernandez', 'delgado', 'herrera', 'guerrero',\n    'mendez', 'silva', 'santos', 'molina', 'valencia', 'espinoza', 'fuentes', 'acosta',\n    'rios', 'mejia', 'pena', 'vasquez', 'dominguez', 'figueroa', 'moreno', 'cordero',\n    'leon', 'soto', 'marquez', 'maldonado', 'quintero', 'carrillo', 'ibarra', 'tapia',\n    'acevedo', 'betancourt', 'bautista', 'cortes', 'sandoval', 'ochoa', 'cabrera', 'parra',\n    'escobar', 'gallegos', 'padilla', 'barrios', 'montes', 'villa', 'zamora', 'avila',\n    'chavez', 'ponce', 'paredes', 'serrano', 'tejada', 'villarreal', 'duarte', 'cardenas',\n    'pacheco', 'oliva', 'rosario', 'montenegro', 'escalante', 'velasco', 'velazquez',\n    'zavala', 'aguirre', 'benitez', 'regueira', 'tefel', 'barros', 'ricardo', 'otero',\n    'casino', 'correia', 'restrepo', 'alcira', 'martinelli', 'stangorlini', 'motta', 'motto'\n  ];\n\n  const apellidosBrasilenos = [\n    'oliveira', 'costa', 'ferreira', 'pereira', 'souza', 'lima', 'gomes', 'ribeiro',\n    'alves', 'cardoso', 'martins', 'araujo', 'rocha', 'rodrigues', 'carvalho', 'monteiro',\n    'freitas', 'barbosa', 'pinto', 'nunes', 'moreira', 'vieira'\n  ];\n\n  const apellidosNoLatinos = [\n    'smith', 'johnson', 'williams', 'brown', 'jones', 'miller', 'davis', 'wilson',\n    'moore', 'taylor', 'anderson', 'thomas', 'jackson', 'white', 'harris', 'thompson',\n    'lee', 'walker', 'hall', 'young', 'king', 'wright', 'scott', 'green', 'baker',\n    'adams', 'nelson', 'hill', 'carter', 'mitchell', 'roberts', 'turner', 'phillips',\n    'campbell', 'parker', 'evans', 'edwards', 'collins', 'stewart', 'morris', 'rogers',\n    'reed', 'cook', 'morgan', 'bell', 'murphy', 'bailey', 'cooper', 'richardson',\n    'cox', 'ward', 'peterson', 'gray', 'watson', 'brooks', 'kelly', 'sanders',\n    'price', 'bennett', 'wood', 'barnes', 'henderson', 'coleman', 'jenkins', 'perry',\n    'powell', 'patterson', 'hughes', 'washington', 'butler', 'foster', 'bryant',\n    'russell', 'griffin', 'hayes', 'myers', 'ford', 'hamilton', 'graham', 'sullivan',\n    'wallace', 'woods', 'cole', 'west', 'jordan', 'reynolds', 'fisher', 'ellis',\n    'harrison', 'gibson', 'mcdonald', 'marshall', 'murray', 'freeman', 'wells', 'webb',\n    'simpson', 'stevens', 'tucker', 'porter', 'hunter', 'hicks', 'crawford', 'boyd',\n    'mason', 'kennedy', 'warren', 'dixon', 'burns', 'gordon', 'shaw', 'holmes',\n    'robertson', 'hunt', 'black', 'daniels', 'palmer', 'mills', 'grant', 'knight',\n    'ferguson', 'stone', 'hawkins', 'dunn', 'perkins', 'hudson', 'spencer', 'gardner',\n    'stephens', 'payne', 'pierce', 'berry', 'matthews', 'arnold', 'wagner', 'willis',\n    'ray', 'watkins', 'olson', 'carroll', 'duncan', 'snyder', 'hart', 'cunningham',\n    'bradley', 'lane', 'andrews', 'harper', 'fox', 'riley', 'armstrong', 'carpenter',\n    'weaver', 'greene', 'lawrence', 'elliott', 'sims', 'austin', 'peters', 'kelley',\n    'franklin', 'lawson', 'bristol', 'krefft', 'danzger', 'chein', 'falvo'\n  ];\n\n  const apellidosItalianos = [\n    'rossi', 'russo', 'ferrari', 'esposito', 'bianchi', 'colombo', 'ricci', 'marino',\n    'greco', 'bruno', 'gallo', 'conti', 'de luca', 'costa', 'giordano', 'mancini',\n    'rizzo', 'lombardi', 'moretti', 'barbieri', 'fontana', 'santoro', 'mariani',\n    'rinaldi', 'caruso', 'ferrara', 'galli', 'martini', 'leone', 'longo', 'gentile',\n    'martinelli', 'vitale', 'lombardo', 'serra', 'coppola', 'de santis', 'marchetti',\n    'parisi', 'villa', 'conte', 'ferraro', 'ferri', 'fabbri', 'bianco', 'marini',\n    'grasso', 'valentini', 'messina', 'sala', 'de angelis', 'palmieri', 'sanna',\n    'farina', 'rizzi', 'monti', 'cattaneo', 'morelli', 'amato', 'silvestri', 'mazza',\n    'testa', 'grassi', 'pellegrini', 'palumbo', 'carboni', 'giuliani', 'benedetti',\n    'barone', 'rossetti', 'caputo', 'montanari', 'guerra', 'bernardi', 'martino',\n    'fiore', 'de rosa', 'ferretti', 'bellini', 'basile', 'riva', 'donati', 'piras',\n    'vitali', 'battaglia', 'sartori', 'nardi', 'costantini', 'milani', 'pagano',\n    'ruggiero', 'sorrentino', 'damico', 'orlando', 'negri', 'mollica'\n  ];\n\n  const nombresMuyLatinos = [\n    'jose', 'juan', 'carlos', 'luis', 'miguel', 'jorge', 'pedro', 'francisco',\n    'antonio', 'manuel', 'rafael', 'javier', 'diego', 'alejandro', 'fernando',\n    'andres', 'ramon', 'roberto', 'ricardo', 'sergio', 'alberto', 'eduardo',\n    'mario', 'raul', 'pablo', 'enrique', 'guillermo', 'julio', 'cesar', 'maria',\n    'ana', 'carmen', 'rosa', 'gloria', 'patricia', 'laura', 'elena', 'isabel',\n    'teresa', 'sofia', 'mariana', 'claudia', 'gabriela'\n  ];\n\n  const nombresModerativamenteLatinos = [\n    'daniel', 'marco', 'gabriel', 'leonardo', 'leo', 'ramiro', 'marcelo', 'adrian',\n    'gustavo', 'salvador', 'rodrigo', 'armando', 'arturo', 'emilio', 'felipe',\n    'hector', 'ignacio', 'lorenzo', 'mauricio', 'orlando', 'ruben', 'sebastian',\n    'vicente', 'gonzalo', 'joaquin', 'patricio', 'andre', 'manny', 'andy', 'piter',\n    'amid', 'andrea', 'beatriz', 'cecilia', 'diana', 'fernanda', 'paula', 'adriana',\n    'daniela', 'carolina', 'valentina', 'veronica', 'natalia', 'sandra', 'silvia',\n    'mercedes', 'guadalupe', 'loren', 'odalys', 'dania', 'johanna', 'denise', 'anett'\n  ];\n\n  // ============================================\n  // LÓGICA DE CLASIFICACIÓN\n  // ============================================\n  \n  // 1. Apellidos latinos claros\n  if (apellidosLatinos.some(ap => apellido.includes(ap))) {\n    tieneApellidoLatino = true;\n    score = 100;\n  }\n  // 2. Apellidos brasileños/portugueses\n  else if (apellidosBrasilenos.some(ap => apellido.includes(ap))) {\n    tieneApellidoLatino = true;\n    score = 90;\n  }\n  // 3. Apellidos NO latinos\n  else if (apellidosNoLatinos.some(ap => apellido.includes(ap))) {\n    tieneApellidoNoLatino = true;\n    score = 0;\n  }\n  // 4. Apellido ambiguo\n  else {\n    // Terminaciones latinas\n    if (/([aeiou]z|es|os|as|is|ez|az|oz)$/i.test(apellido)) {\n      score += 40;\n    }\n    \n    // Apellidos italianos comunes en Latinoamérica\n    if (apellidosItalianos.some(ap => apellido.includes(ap))) {\n      score += 30;\n    }\n  }\n\n  // 5. Evaluar nombres\n  if (nombresMuyLatinos.some(n => nombre.includes(n))) {\n    score += 50;\n  } else if (nombresModerativamenteLatinos.some(n => nombre.includes(n))) {\n    score += 30;\n  }\n\n  // 6. Apellido no latino + nombre no latino\n  if (tieneApellidoNoLatino && score < 30) {\n    score = 0;\n  }\n\n  // 7. Bonus: Acentos o ñ\n  if (/[áéíóúñ]/i.test(nombreCompleto)) {\n    score += 20;\n  }\n\n  // ============================================\n  // DECISIÓN FINAL\n  // ============================================\n  let isLatino;\n  let clasificacion;\n  \n  if (score >= 70) {\n    isLatino = true;\n    clasificacion = 'latino_confirmado';\n  } else if (score >= 40 && score < 70) {\n    isLatino = null;\n    clasificacion = 'posiblemente_latino';\n  } else {\n    isLatino = false;\n    clasificacion = 'no_latino';\n  }\n\n  return { \n    is_latino: isLatino, \n    latino_score: score,\n    clasificacion: clasificacion // Campo adicional para debugging\n  };\n}\n\n// ============================================\n// PROCESAR TODOS LOS ITEMS\n// ============================================\nconst items = $input.all();\nconst STATE = 'Florida'; // Cambiar según el estado\n\nreturn items.map((item, index) => {\n  const data = item.json;\n  \n  // =========================================================\n  // MANEJO SEGURO DE LINKEDIN VACÍO\n  // =========================================================\n  if (!data['LinkedIn Profile']) {\n    console.warn(`Item ${index}: Sin LinkedIn Profile - Pasando como NO LATINO`);\n    // En lugar de \"return null\", devolvemos un objeto con score 0.\n    // Esto asegura que el bucle NO se rompa.\n    return {\n      json: {\n        first_name: data['First Name'] || '',\n        last_name: data['Last Name'] || '',\n        full_name: data['Full Name'] || 'Desconocido',\n        job_title: data['Job Title'] || '',\n        company_name: data['Company name'] || data['Company Name'] || '',\n        company_domain: data['Company Domain'] || '',\n        linkedin_url: '', // Vacío\n        location: data['Location'] || '',\n        state: STATE,\n        \n        // FORZAMOS SCORE 0 -> Irá al camino \"False\" del IF -> Vuelve al Loop\n        is_latino: false,\n        latino_score: 0,\n        \n        phone_searched: false,\n        phone_number: null,\n        phone_status: null,\n        \n        _clasificacion: 'skipped_no_linkedin',\n        _original_data: data\n      }\n    };\n  }\n  \n  // Clasificar\n  const resultado = clasificarLatino(\n    data['First Name'],\n    data['Last Name'],\n    data['Full Name']\n  );\n  \n  // Debug log\n  console.log(`${data['Full Name']}: Score=${resultado.latino_score}, Latino=${resultado.is_latino}`);\n  \n  return {\n    json: {\n      // Mapeo de campos de Clay a Supabase\n      first_name: data['First Name'] || '',\n      last_name: data['Last Name'] || '',\n      full_name: data['Full Name'] || '',\n      job_title: data['Job Title'] || '',\n      company_name: data['Company name'] || data['Company Name'] || '', // Por si varía el nombre\n      company_domain: data['Company Domain'] || '',\n      linkedin_url: data['LinkedIn Profile'] || '',\n      location: data['Location'] || '',\n      state: STATE,\n      \n      // Clasificación latina\n      is_latino: resultado.is_latino,\n      latino_score: resultado.latino_score,\n      \n      // Control de procesamiento\n      phone_searched: false,\n      phone_number: null,\n      phone_status: null,\n      \n      // Metadata\n      _clasificacion: resultado.clasificacion, // Para debugging\n      _original_data: data // Guardar data original por si acaso\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        96
+      ],
+      "id": "303e6ee5-f7ea-488b-9076-2a1bb55a9256",
+      "name": "Categorizacion Latinos"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "27fe0d9c-3e25-49b6-9d24-b34d3e0060af",
+              "leftValue": "={{ $json.latino_score }}",
+              "rightValue": 40,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1072,
+        96
+      ],
+      "id": "028fdb30-1af0-47f2-a5b3-7e6257f09899",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "content": "## Obtener Leads\n",
+        "height": 496,
+        "width": 624,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "8b5e63b4-13d4-4d95-8e13-50f9a34130c5",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "maxItems": 18000
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        352,
+        32
+      ],
+      "id": "9a050429-17c9-4c40-bf28-ade811c8cd7a",
+      "name": "Limit por RAM n8n"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Limit por RAM n8n",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Categorizacion Latinos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Categorizacion Latinos": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit por RAM n8n": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f2d6e901-b90b-49f8-8f8c-fff0c9642579",
+  "id": "d7bECoYkszDfuqrF",
+  "tags": []
+}

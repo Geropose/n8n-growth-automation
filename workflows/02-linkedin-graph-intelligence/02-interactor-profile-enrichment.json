@@ -1,0 +1,1446 @@
+{
+  "name": "LinkedIn Interactor Profile Enrichment",
+  "nodes": [
+    {
+      "parameters": {
+        "tableId": "interactuadores",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "actor_linkedin_id",
+              "fieldValue": "={{ $('Iterator').item.json.actor_linkedin_id }}"
+            },
+            {
+              "fieldId": "profile_id",
+              "fieldValue": "={{ $('Iterator').item.json.profile_id }}"
+            },
+            {
+              "fieldId": "total_interacciones",
+              "fieldValue": "={{ $('Iterator').item.json.total_interacciones }}"
+            },
+            {
+              "fieldId": "posts_interactuados",
+              "fieldValue": "={{ $('Iterator').item.json.posts_interactuados }}"
+            },
+            {
+              "fieldId": "tipos_reacciones",
+              "fieldValue": "={{ $('Iterator').item.json.tipos_reacciones }}"
+            },
+            {
+              "fieldId": "ultima_interaccion",
+              "fieldValue": "={{ $('Iterator').item.json.ultima_interaccion }}"
+            },
+            {
+              "fieldId": "interaction_score",
+              "fieldValue": "={{ $('Iterator').item.json.interaction_score }}"
+            },
+            {
+              "fieldId": "user_id",
+              "fieldValue": "={{ $('Input').first().json.user_id ?? $('Iterator').item.json.user_id }}"
+            }
+          ]
+        }
+      },
+      "id": "191d8551-f8e0-4ecf-81da-e1f35003d4a7",
+      "name": "Supabase Insert Profile",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1712,
+        656
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "interactuadores_experiences",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "interactuador_id",
+              "fieldValue": "={{ $('Supabase Insert Profile').item.json.id }}"
+            },
+            {
+              "fieldId": "title",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.title }}"
+            },
+            {
+              "fieldId": "company",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.company }}"
+            },
+            {
+              "fieldId": "duration",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.duration }}"
+            },
+            {
+              "fieldId": "start_date",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.start_date }}"
+            },
+            {
+              "fieldId": "end_date",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.end_date ?? null }}"
+            },
+            {
+              "fieldId": "is_current",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.is_current }}"
+            },
+            {
+              "fieldId": "company_linkedin_url",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.company_linkedin_url }}"
+            },
+            {
+              "fieldId": "company_logo_url",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.company_logo_url }}"
+            },
+            {
+              "fieldId": "employment_type",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.employment_type }}"
+            },
+            {
+              "fieldId": "company_id",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.company_id }}"
+            },
+            {
+              "fieldId": "location",
+              "fieldValue": "={{ $json ?? null}}"
+            },
+            {
+              "fieldId": "location_type",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.location_type ?? null}}"
+            },
+            {
+              "fieldId": "skills",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.skills ?? null}}"
+            },
+            {
+              "fieldId": "skills_url",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.skills_url ?? null}}"
+            },
+            {
+              "fieldId": "experience_number",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.experience_number }}"
+            },
+            {
+              "fieldId": "location",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.location }}"
+            }
+          ]
+        }
+      },
+      "id": "0a970efa-fc82-4bf2-b59d-ed947d8f50de",
+      "name": "Supabase Insert Experience",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2704,
+        176
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "interactuadores_education",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "interactuador_id",
+              "fieldValue": "={{ $json.interactuador_id }}"
+            },
+            {
+              "fieldId": "school",
+              "fieldValue": "={{ $json.school }}"
+            },
+            {
+              "fieldId": "degree",
+              "fieldValue": "={{ $json.degree }}"
+            },
+            {
+              "fieldId": "degree_name",
+              "fieldValue": "={{ $json.degree_name }}"
+            },
+            {
+              "fieldId": "field_of_study",
+              "fieldValue": "={{ $json.field_of_study }}"
+            },
+            {
+              "fieldId": "duration",
+              "fieldValue": "={{ $json.duration }}"
+            },
+            {
+              "fieldId": "start_date",
+              "fieldValue": "={{ $json.start_date }}"
+            },
+            {
+              "fieldId": "end_date",
+              "fieldValue": "={{ $json.end_date }}"
+            },
+            {
+              "fieldId": "school_linkedin_url",
+              "fieldValue": "={{ $json.school_linkedin_url }}"
+            },
+            {
+              "fieldId": "school_logo_url",
+              "fieldValue": "={{ $json.school_logo_url }}"
+            },
+            {
+              "fieldId": "school_id",
+              "fieldValue": "={{ $json.school_id }}"
+            },
+            {
+              "fieldId": "education_number",
+              "fieldValue": "={{ $json.education_number }}"
+            }
+          ]
+        }
+      },
+      "id": "3bab4e5c-418b-49fc-884a-c97554b3caff",
+      "name": "Supabase Insert Education",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2672,
+        384
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "interactuadores_projects",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "interactuador_id",
+              "fieldValue": "={{ $json.interactuador_id }}"
+            },
+            {
+              "fieldId": "name",
+              "fieldValue": "={{ $json.name }}"
+            },
+            {
+              "fieldId": "description",
+              "fieldValue": "={{ $json.description }}"
+            },
+            {
+              "fieldId": "associated_with",
+              "fieldValue": "={{ $json.associated_with }}"
+            },
+            {
+              "fieldId": "is_current",
+              "fieldValue": "={{ $json.is_current }}"
+            }
+          ]
+        }
+      },
+      "id": "900b58d2-2c7d-403a-a09c-ee6d6de4691d",
+      "name": "Supabase Insert Project",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2672,
+        560
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "interactuadores_certifications",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "interactuador_id",
+              "fieldValue": "={{ $json.interactuador_id }}"
+            },
+            {
+              "fieldId": "name",
+              "fieldValue": "={{ $json.name }}"
+            },
+            {
+              "fieldId": "issuer",
+              "fieldValue": "={{ $json.issuer }}"
+            },
+            {
+              "fieldId": "issued_date",
+              "fieldValue": "={{ $json.issued_date }}"
+            },
+            {
+              "fieldId": "certifications_number",
+              "fieldValue": "={{ $json.certification_number }}"
+            }
+          ]
+        }
+      },
+      "id": "de90bbd1-cb82-4d74-80f9-ca4d44d44221",
+      "name": "Supabase Insert Certification",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2672,
+        768
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "languages",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "profile_id",
+              "fieldValue": "={{ $json.profile_id }}"
+            },
+            {
+              "fieldId": "language",
+              "fieldValue": "={{ $json.language }}"
+            },
+            {
+              "fieldId": "proficiency",
+              "fieldValue": "={{ $json.proficiency }}"
+            },
+            {
+              "fieldId": "languages_number",
+              "fieldValue": "={{ $json.languaje_number }}"
+            }
+          ]
+        }
+      },
+      "id": "31bcd137-9d8e-41bd-bfde-c91de3c78032",
+      "name": "Supabase Insert Language",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        1056
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "companies",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "id",
+              "fieldValue": "={{ $('Company').item.json.id }}"
+            },
+            {
+              "fieldId": "universal_name",
+              "fieldValue": "={{ $('Company').item.json.universalName }}"
+            },
+            {
+              "fieldId": "linkedin_url",
+              "fieldValue": "={{ $('Company').item.json.linkedinUrl }}"
+            },
+            {
+              "fieldId": "name",
+              "fieldValue": "={{ $('Company').item.json.name }}"
+            },
+            {
+              "fieldId": "tagline",
+              "fieldValue": "={{ $('Company').item.json.tagline }}"
+            },
+            {
+              "fieldId": "website",
+              "fieldValue": "={{ $('Company').item.json.website }}"
+            },
+            {
+              "fieldId": "phone",
+              "fieldValue": "={{ $('Company').item.json.phone }}"
+            },
+            {
+              "fieldId": "logo",
+              "fieldValue": "={{ $('Company').item.json.logo }}"
+            },
+            {
+              "fieldId": "founded_on",
+              "fieldValue": "={{ $('Company').item.json.foundedOn }}"
+            },
+            {
+              "fieldId": "employee_count",
+              "fieldValue": "={{ $('Company').item.json.employeeCount }}"
+            },
+            {
+              "fieldId": "employee_count_range",
+              "fieldValue": "={{ $('Company').item.json.employeeCountRange }}"
+            },
+            {
+              "fieldId": "follower_count",
+              "fieldValue": "={{ $('Company').item.json.followerCount }}"
+            },
+            {
+              "fieldId": "description",
+              "fieldValue": "={{ $('Company').item.json.description }}"
+            },
+            {
+              "fieldId": "locations",
+              "fieldValue": "={{ $('Company').item.json.locations }}"
+            },
+            {
+              "fieldId": "specialities",
+              "fieldValue": "={{ $('Company').item.json.specialities }}"
+            },
+            {
+              "fieldId": "industries",
+              "fieldValue": "={{ $('Company').item.json.industries }}"
+            },
+            {
+              "fieldId": "logos",
+              "fieldValue": "={{ $('Company').item.json.logos }}"
+            },
+            {
+              "fieldId": "background_cover",
+              "fieldValue": "={{ $('Company').item.json.backgroundCover }}"
+            },
+            {
+              "fieldId": "background_covers",
+              "fieldValue": "={{ $('Company').item.json.backgroundCovers }}"
+            },
+            {
+              "fieldId": "active",
+              "fieldValue": "={{ $('Company').item.json.active }}"
+            },
+            {
+              "fieldId": "job_search_url",
+              "fieldValue": "={{ $('Company').item.json.jobSearchUrl }}"
+            },
+            {
+              "fieldId": "funding_data",
+              "fieldValue": "={{ $('Company').item.json.fundingData }}"
+            },
+            {
+              "fieldId": "page_verified",
+              "fieldValue": "={{ $('Company').item.json.pageVerified }}"
+            },
+            {
+              "fieldId": "announcement",
+              "fieldValue": "={{ $('Company').item.json.announcement }}"
+            },
+            {
+              "fieldId": "page_type",
+              "fieldValue": "={{ $('Company').item.json.pageType }}"
+            },
+            {
+              "fieldId": "auto_generated",
+              "fieldValue": "={{ $('Company').item.json.autoGenerated }}"
+            },
+            {
+              "fieldId": "call_to_action_url",
+              "fieldValue": "={{ $('Company').item.json.callToActionUrl }}"
+            },
+            {
+              "fieldId": "similar_organizations",
+              "fieldValue": "={{ $('Company').item.json.similarOrganizations }}"
+            },
+            {
+              "fieldId": "original_query",
+              "fieldValue": "={{ $('Company').item.json.originalQuery }}"
+            },
+            {
+              "fieldId": "request_id",
+              "fieldValue": "={{ $('Company').item.json.requestId }}"
+            }
+          ]
+        }
+      },
+      "id": "62a85f78-0e6f-4dac-af42-3c0e91f50893",
+      "name": "Supabase Insert Company",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        240,
+        448
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtener el ID del interactuador recién insertado\nconst interactuadorId = $input.first().json.id;\n\n// Verificar si existe el array de experiencias\nconst experiences = $('Profiles').first().json.experience || [];\n\n// Normalizar las claves\nconst allKeys = [...new Set(experiences.flatMap(exp => Object.keys(exp)))];\n\n// Generar un nuevo item por cada experiencia\nconst output = experiences.map((exp, index) => {\n  const normalized = {};\n  \n  for (const key of allKeys) {\n    normalized[key] = exp[key] ?? null;\n  }\n  \n  // Agregar el interactuador_id correcto (de la tabla interactuadores)\n  normalized.interactuador_id = interactuadorId;  // ← CAMBIADO\n  normalized.experience_number = index;\n  \n  return { json: normalized };\n});\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        176
+      ],
+      "id": "510ed284-5272-4bca-8a10-e4ee7115acb2",
+      "name": "Code in JavaScript",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtener el ID del interactuador recién insertado\nconst interactuadorId = $input.first().json.id;\n\n// Verificar si existe el array de educación\nconst educationArray = $('Profiles').first().json.education || [];\n\n// Normalizar las claves\nconst allKeys = [...new Set(educationArray.flatMap(edu => Object.keys(edu)))];\n\n// Generar un nuevo item por cada registro de educación\nconst output = educationArray.map((edu, index) => {\n  const normalized = {};\n  \n  for (const key of allKeys) {\n    normalized[key] = edu[key] ?? null;\n  }\n  \n  // Agregar el interactuador_id correcto\n  normalized.interactuador_id = interactuadorId;  // ← CAMBIADO\n  normalized.education_number = index; \n  \n  return { json: normalized };\n});\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        384
+      ],
+      "id": "be935b24-a717-4e7f-98fa-7dc2cb0da6db",
+      "name": "Code in JavaScript1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtener el ID del interactuador recién insertado\nconst interactuadorId = $input.first().json.id;\n\n// Verificar si existe el array de proyectos\nconst projectsArray = $('Profiles').first().json.projects || [];\n\n// Si no hay proyectos, devolver array vacío para que n8n no ejecute el siguiente nodo\nif (projectsArray.length === 0) {\n  return [];\n}\n\n// Normalizar las claves\nconst allKeys = [...new Set(projectsArray.flatMap(proj => Object.keys(proj)))];\n\n// Generar un nuevo item por cada proyecto\nconst output = projectsArray.map((proj, index) => {\n  const normalized = {};\n  \n  for (const key of allKeys) {\n    normalized[key] = proj[key] ?? null;\n  }\n  \n  // Agregar el interactuador_id correcto\n  normalized.interactuador_id = interactuadorId;\n  normalized.project_number = index; \n  \n  return { json: normalized };\n});\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        560
+      ],
+      "id": "13b2d110-16d7-4128-b206-90edd3529535",
+      "name": "Code in JavaScript2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtener el ID del interactuador recién insertado\nconst interactuadorId = $input.first().json.id;\n\n// Verificar si existe el array de certificaciones\nconst certificationsArray = $('Profiles').first().json.certifications || [];\n\n// Si no hay certificaciones, devolver array vacío para que n8n no ejecute el siguiente nodo\nif (certificationsArray.length === 0) {\n  return [];\n}\n\n// Normalizar las claves\nconst allKeys = [...new Set(certificationsArray.flatMap(cert => Object.keys(cert)))];\n\n// Generar un nuevo item por cada certificación\nconst output = certificationsArray.map((cert, index) => {\n  const normalized = {};\n  \n  for (const key of allKeys) {\n    normalized[key] = cert[key] ?? null;\n  }\n  \n  // Agregar el interactuador_id correcto\n  normalized.interactuador_id = interactuadorId;\n  normalized.certification_number = index; \n  \n  return { json: normalized };\n});\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        768
+      ],
+      "id": "d19f4665-d0ff-4e44-bac8-69cd5074ddcb",
+      "name": "Code in JavaScript3",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtener el ID del perfil recién insertado en Supabase\nconst profileId = $input.first().json.id;\n\n// Verificar si existe el array de educación\nconst languagesArray = $('Profiles').first().json.languages || [];\n\n// --- Normalizar las claves para que todos los objetos tengan los mismos campos ---\nconst allKeys = [...new Set(languagesArray.flatMap(lang => Object.keys(lang)))];\n\n// Generar un nuevo item por cada registro de educación, agregando el profile_id\nconst output = languagesArray.map((lang, index) => {\n  const normalized = {};\n\n  // Para cada clave, asignar valor o null si no existe\n  for (const key of allKeys) {\n    normalized[key] = lang[key] ?? null;\n  }\n\n  // Agregar el ID del perfil\n  normalized.profile_id = profileId;\n\n  normalized.languaje_number = index; \n\n  return { json: normalized };\n});\n\n// Retornar la lista de items, uno por cada educación\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        1056
+      ],
+      "id": "e3f69381-e2a5-4919-8a7f-78fb77eaa167",
+      "name": "Code in JavaScript4",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "VhxlqQXRwhW8H5hNV",
+          "mode": "list",
+          "cachedResultName": "Linkedin Profile Details Scraper + EMAIL (No Cookies Required) (apimaestro/linkedin-profile-detail)"
+        },
+        "customBody": "={\n    \"includeEmail\": false,\n    \"username\": \"{{ $('Iterator').item.json.actor_linkedin_url }}\"\n}",
+        "memory": 128
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        672
+      ],
+      "id": "91254cc8-35cf-4714-95db-49b19d40c1a3",
+      "name": "Profiles",
+      "credentials": {
+        "apifyApi": {
+          "id": "5O6VOjNLyaUr0KPM",
+          "name": "Apify account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "UwSdACBp7ymaGUJjS",
+          "mode": "list",
+          "cachedResultName": "Linkedin Company Details Scraper & Finder (No Cookies) ✅ Bulk (harvestapi/linkedin-company)"
+        },
+        "customBody": "={\n    \"companies\": [\n        \"{{ $('Profiles').item.json.basic_info.current_company_url }}\"\n    ]\n}"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        32,
+        448
+      ],
+      "id": "90058310-b515-403c-b976-3839bfc0a4fa",
+      "name": "Company",
+      "alwaysOutputData": false,
+      "credentials": {
+        "apifyApi": {
+          "id": "5O6VOjNLyaUr0KPM",
+          "name": "Apify account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "companies",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Profiles').item.json.experience[0].company_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -48
+      ],
+      "id": "6d9b272d-ed4b-4926-ae60-e399317bd35c",
+      "name": "Get many rows",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "890764a3-4bb4-4db6-b87e-3b5de79e0787",
+      "name": "Iterator",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 1,
+      "position": [
+        -3168,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0ac713b1-9fb6-452c-9e6b-226c1d57d054",
+              "leftValue": "={{ $('Profiles').item.json.basic_info.current_company_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -448,
+        672
+      ],
+      "id": "a007f1da-fee7-457f-9fc3-b3dc0e271e1a",
+      "name": "If Company"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5e7e72ab-ccf1-42be-8bd6-9ae277d9a53f",
+              "leftValue": "={{ $items().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "8799f15c-e76c-4499-a51a-814780aaebeb",
+              "leftValue": "={{ Object.keys($json).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -48
+      ],
+      "id": "c6072465-b13a-4e88-a931-c02009389ea7",
+      "name": "If Company Exists"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        928,
+        656
+      ],
+      "id": "ba1f299f-3dca-44f0-a636-6badb62d4b05",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// === Helpers seguros ===\nconst safeFirstJson = (nodeName) => {\n  try {\n    const first = $(nodeName).first();\n    return first?.json ?? null;\n  } catch (e) {\n    return null; // nodo no ejecutado o sin salida\n  }\n};\n\nconst safeFirstField = (nodeName, pathFn) => {\n  try {\n    const first = $(nodeName).first();\n    return pathFn(first) ?? null;\n  } catch (e) {\n    return null;\n  }\n};\n\n// === Profiles: ¿datos mínimos? ===\nconst profilesJson = safeFirstJson('Profiles');\nconst hasProfiles = !!profilesJson?.basic_info?.public_identifier;\n\n// URL y necesidad real de company (validamos que sea de LinkedIn)\nconst companyUrl = profilesJson?.basic_info?.current_company_url ?? '';\nconst isLinkedinCompanyUrl = /^https?:\\/\\/(www\\.)?linkedin\\.com\\/company\\//i.test(companyUrl);\nconst needsCompany = isLinkedinCompanyUrl;\n\n// === Company insert: id si existe ===\nconst insertedCompanyId = safeFirstField('Supabase Insert Company', f => f.json?.id);\nconst companyInserted = insertedCompanyId !== null;\n\n// === Get many rows (puede venir {} con Always Output Data) ===\nconst gmJson = safeFirstJson('Get many rows'); // null si el nodo no corrió\nconst gmHasRow = !!gmJson && Object.keys(gmJson).length > 0;\nconst foundIdFromGetMany = gmHasRow ? (gmJson.id ?? null) : null;\nconst companyFound = foundIdFromGetMany !== null;\n\n// === Gate ===\nconst canInsertProfile =\n  hasProfiles && (!needsCompany || companyInserted || companyFound);\n\n// company_id final\nconst company_id = companyInserted\n  ? insertedCompanyId\n  : (companyFound ? foundIdFromGetMany : null);\n\nreturn [{\n  json: {\n    canInsertProfile,\n    company_id,\n    debug: {\n      hasProfiles,\n      needsCompany,\n      companyInserted,\n      companyFound,\n      company_id,\n      // opcional: señales para depurar\n      _profilesJsonEmpty: !profilesJson,\n      _gmJsonEmpty: !gmJson || !gmHasRow\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        672
+      ],
+      "id": "66985185-26ad-4a64-b46e-7b09d2d05b6b",
+      "name": "Gate Profile Insert"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "871b0315-eff0-4c73-aabf-11e97e68be83",
+              "leftValue": "={{ $json.canInsertProfile }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        672
+      ],
+      "id": "0f8b6a0a-7d83-4aa1-82c8-3d12d3d603dc",
+      "name": "If Can Insert"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map((item) => {\n  let u = item.json.actor_linkedin_url || '';\n  try { u = decodeURIComponent(u); } catch (e) {}\n  u = u\n    .trim()\n    .replace(/^https?:\\/\\/(www\\.)?/i, 'https://')\n    .replace(/\\/+$/,'')\n    .normalize('NFC');\n  item.json.normalized_profile_url = u;\n  return item;\n});\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2880,
+        656
+      ],
+      "id": "7f4fea2c-2486-423c-94b2-94aff283d375",
+      "name": "URL Normalizer"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "interactuadores",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "profile_url",
+              "condition": "eq",
+              "keyValue": "={{ $json.normalized_profile_url }}"
+            },
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2432,
+        656
+      ],
+      "id": "eedc2cdd-8db1-4db6-8953-e442f89cad31",
+      "name": "Profile Exists",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9bd93345-939e-423d-8b59-5a2f5d88da84",
+              "leftValue": "={{ $items().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "71fee320-042d-49a0-a7b0-ccd4c058ee52",
+              "leftValue": "={{ Object.keys($json).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1952,
+        656
+      ],
+      "id": "74a03789-b282-48b3-9b63-7cb114494a5a",
+      "name": "If Profile Exists"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---------- utilidades ----------\nconst norm = (s) => (s ?? '').toString().trim().replace(/\\s+/g,' ').normalize('NFC');\nconst upper = (s) => (s ?? '').toString().toUpperCase();\nconst strip = (s) => norm(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); // quita acentos\nconst U = (s) => strip(s).toUpperCase();\nconst reEscape = (s) => s.replace(/[-/\\\\^$*+?.()|[\\]{}]/g,'\\\\$&');\n\n// ====== ISO-3166-1 alpha-2 (ONU + algunos muy usados no-ONU) ======\nconst ISO2 = [\n  'AF','AL','DZ','AD','AO','AG','AR','AM','AU','AT','AZ','BS','BH','BD','BB','BY','BE','BZ','BJ','BT',\n  'BO','BA','BW','BR','BN','BG','BF','BI','CV','KH','CM','CA','CF','TD','CL','CN','CO','KM','CG','CD',\n  'CR','CI','HR','CU','CY','CZ','DK','DJ','DM','DO','EC','EG','SV','GQ','ER','EE','SZ','ET','FJ','FI',\n  'FR','GA','GM','GE','DE','GH','GR','GD','GT','GN','GW','GY','HT','HN','HU','IS','IN','ID','IR','IQ',\n  'IE','IL','IT','JM','JP','JO','KZ','KE','KI','KW','KG','LA','LV','LB','LS','LR','LY','LI','LT','LU',\n  'MG','MW','MY','MV','ML','MT','MR','MU','MX','MD','MC','MN','ME','MA','MZ','MM','NA','NR','NP','NL',\n  'NZ','NI','NE','NG','KP','MK','NO','OM','PK','PW','PA','PG','PY','PE','PH','PL','PT','QA','RO','RU',\n  'RW','KN','LC','VC','WS','SM','ST','SA','SN','RS','SC','SL','SG','SK','SI','SB','SO','ZA','KR','SS',\n  'ES','LK','SD','SR','SE','CH','SY','TJ','TZ','TH','TL','TG','TO','TT','TN','TR','TM','TV','UG','UA',\n  'AE','GB','US','UY','UZ','VU','VA','VE','VN','YE','ZM','ZW',\n  // comunes no-ONU pero frecuentes:\n  'TW','XK','HK','MO'\n];\n\n// ====== Alias manuales útiles (puedes ampliar) ======\nconst ALIASES = {\n  US: ['USA','U.S.','EEUU','EE.UU.','United States of America','Estados Unidos'],\n  GB: ['UK','U.K.','United Kingdom','Reino Unido','England','Scotland','Wales','Northern Ireland','Inglaterra','Escocia','Gales','Irlanda del Norte'],\n  AE: ['UAE','U.A.E.','United Arab Emirates','Emiratos Árabes Unidos'],\n  KR: ['ROK','Republic of Korea','Corea del Sur','Korea, South'],\n  KP: ['DPRK','Democratic People\\'s Republic of Korea','Corea del Norte','Korea, North'],\n  CZ: ['Czechia','República Checa','Czech Republic'],\n  CD: ['DR Congo','Congo, Democratic Republic','RD Congo','RDC'],\n  CG: ['Congo','Republic of the Congo'],\n  CI: ['Côte d’Ivoire','Cote d Ivoire','Costa de Marfil'],\n  SZ: ['Eswatini','Suazilandia','Swaziland'],\n  TL: ['East Timor','Timor-Leste','Timor Oriental'],\n  BO: ['Bolivia (Plurinational State of)','Estado Plurinacional de Bolivia'],\n  IR: ['Iran, Islamic Republic of','Irán'],\n  RU: ['Russian Federation','Rusia'],\n  SY: ['Syrian Arab Republic','Siria'],\n  VA: ['Holy See','Vatican','Vaticano'],\n  TW: ['Taiwan, Province of China','Taiwán'],\n  XK: ['Kosovo'],\n  HK: ['Hong Kong SAR','Hong Kong, China'],\n  MO: ['Macao SAR','Macau','Macao, China'],\n  MK: ['North Macedonia','Macedonia del Norte'],\n  PS: ['Palestine, State of','Palestina'],\n};\n\n// ====== Construcción de diccionarios país (memoizados) ======\nfunction buildCountryDictionaries() {\n  if (globalThis.__COUNTRY_DICTS) return globalThis.__COUNTRY_DICTS;\n\n  const dnEn = new Intl.DisplayNames(['en'], { type: 'region' });\n  const dnEs = new Intl.DisplayNames(['es'], { type: 'region' });\n\n  const COUNTRY_NAME_BY_ISO = {};\n  const COUNTRY_BY_TOKEN = {};\n\n  for (const code of ISO2) {\n    const en = dnEn.of(code) || code;\n    const es = dnEs.of(code) || en;\n    COUNTRY_NAME_BY_ISO[code] = en; // usa 'es' si prefieres nombre en español\n\n    const tokens = new Set([en, es, strip(en), strip(es), code]);\n    (ALIASES[code] || []).forEach(a => { tokens.add(a); tokens.add(strip(a)); });\n\n    for (const t of tokens) COUNTRY_BY_TOKEN[U(t)] = code;\n  }\n  globalThis.__COUNTRY_DICTS = { COUNTRY_NAME_BY_ISO, COUNTRY_BY_TOKEN };\n  return globalThis.__COUNTRY_DICTS;\n}\n\nconst { COUNTRY_NAME_BY_ISO, COUNTRY_BY_TOKEN } = buildCountryDictionaries();\n\n// ---------- CCAA (solo estas; coincide con tu mapa) ----------\nconst CCAA = [\n  { name:'Andalucía',             code:'ES-AN', aliases:['Andalucia'] },\n  { name:'Aragón',                code:'ES-AR', aliases:['Aragon'] },\n  { name:'Asturias',              code:'ES-AS', aliases:['Principado de Asturias'] },\n  { name:'Islas Baleares',        code:'ES-IB', aliases:['Baleares','Illes Balears','Balears'] },\n  { name:'Canarias',              code:'ES-CN', aliases:['Islas Canarias'] },\n  { name:'Cantabria',             code:'ES-CB', aliases:[] },\n  { name:'Castilla-La Mancha',    code:'ES-CM', aliases:['Castilla La Mancha'] },\n  { name:'Castilla y León',       code:'ES-CL', aliases:['Castilla y Leon'] },\n  { name:'Cataluña',              code:'ES-CT', aliases:['Catalunya','Cataluna'] },\n  { name:'Comunidad de Madrid',   code:'ES-MD', aliases:['Madrid'] },\n  { name:'Comunidad Valenciana',  code:'ES-VC', aliases:['Comunitat Valenciana','Valenciana','Valencia (Comunidad)'] },\n  { name:'Extremadura',           code:'ES-EX', aliases:[] },\n  { name:'Galicia',               code:'ES-GA', aliases:[] },\n  { name:'La Rioja',              code:'ES-RI', aliases:[] },\n  { name:'Navarra',               code:'ES-NC', aliases:['Comunidad Foral de Navarra','Nafarroa'] },\n  { name:'País Vasco',            code:'ES-PV', aliases:['Euskadi','Comunidad Autónoma del País Vasco','Pais Vasco'] },\n  { name:'Región de Murcia',      code:'ES-MU', aliases:['Murcia'] },\n  { name:'Ceuta',                 code:'ES-CE', aliases:[] },\n  { name:'Melilla',               code:'ES-ML', aliases:[] },\n];\n\n// Provincias/ciudades/islas que mapean a su CCAA (incluye variantes con/ sin acentos)\nconst PROVINCE_TO_CCAA = (() => {\n  const map = new Map();\n\n  const add = (tokens, region) => {\n    const reg = CCAA.find(r => r.name === region);\n    if (!reg) return;\n    tokens.forEach(t => map.set(U(t), { name: reg.name, code: reg.code }));\n  };\n\n  // Andalucía\n  add(['Almería','Almeria','Cádiz','Cadiz','Córdoba','Cordoba','Granada','Huelva','Jaén','Jaen','Málaga','Malaga','Sevilla'], 'Andalucía');\n\n  // Aragón\n  add(['Huesca','Teruel','Zaragoza'], 'Aragón');\n\n  // Asturias (provincia = CCAA)\n  add(['Asturias','Oviedo','Gijón','Gijon','Avilés','Aviles'], 'Asturias');\n\n  // Baleares (provincia = CCAA) + islas\n  add(['Islas Baleares','Illes Balears','Baleares','Mallorca','Menorca','Ibiza','Eivissa','Formentera'], 'Islas Baleares');\n\n  // Canarias (dos provincias + islas principales)\n  add(['Las Palmas','Santa Cruz de Tenerife','Gran Canaria','Tenerife','Lanzarote','Fuerteventura','La Palma','La Gomera','El Hierro','La Graciosa'], 'Canarias');\n\n  // Cantabria\n  add(['Cantabria','Santander'], 'Cantabria');\n\n  // Castilla-La Mancha\n  add(['Albacete','Ciudad Real','Cuenca','Guadalajara','Toledo'], 'Castilla-La Mancha');\n\n  // Castilla y León\n  add(['Ávila','Avila','Burgos','León','Leon','Palencia','Salamanca','Segovia','Soria','Valladolid','Zamora'], 'Castilla y León');\n\n  // Cataluña\n  add(['Barcelona','Girona','Gerona','Lleida','Lérida','Lerida','Tarragona'], 'Cataluña');\n\n  // Comunidad de Madrid\n  add(['Madrid'], 'Comunidad de Madrid');\n\n  // Comunidad Valenciana\n  add(['Alicante','Alacant','Castellón','Castello','Valencia','València','Valencia (provincia)'], 'Comunidad Valenciana');\n\n  // Extremadura\n  add(['Badajoz','Cáceres','Caceres'], 'Extremadura');\n\n  // Galicia\n  add(['A Coruña','La Coruña','Coruna','Lugo','Ourense','Orense','Pontevedra','Santiago de Compostela','Vigo'], 'Galicia');\n\n  // La Rioja\n  add(['La Rioja','Logroño','Logrono'], 'La Rioja');\n\n  // Navarra\n  add(['Navarra','Nafarroa','Pamplona','Iruña','Iruna'], 'Navarra');\n\n  // País Vasco\n  add(['Álava','Alava','Araba','Bizkaia','Vizcaya','Gipuzkoa','Guipúzcoa','Guipuzcoa','Vitoria-Gasteiz','Bilbao','Donostia','San Sebastián','San Sebastian'], 'País Vasco');\n\n  // Región de Murcia\n  add(['Murcia','Cartagena'], 'Región de Murcia');\n\n  // Ceuta / Melilla\n  add(['Ceuta'], 'Ceuta');\n  add(['Melilla'], 'Melilla');\n\n  return map;\n})();\n\n// Tokens directos de CCAA (nombre + alias) para match rápido\nconst CCAA_TOKEN_MAP = (() => {\n  const m = new Map();\n  for (const r of CCAA) {\n    const all = new Set([r.name, ...r.aliases]);\n    all.forEach(t => m.set(U(t), { name: r.name, code: r.code }));\n  }\n  return m;\n})();\n\n// ---------- helpers ----------\nfunction detectCountryFromText(txt) {\n  const T = U(txt);\n\n  // 1) Palabras (>=3) exactas y rápidas\n  const words = Array.from(new Set(T.split(/[^A-Z]/).filter(w => w.length >= 3)));\n  for (const w of words) {\n    if (COUNTRY_BY_TOKEN[w]) return COUNTRY_BY_TOKEN[w];\n  }\n\n  // 2) Tokens largos (>=4) por 'includes' (multi-palabra o nombres largos)\n  for (const [token, code] of Object.entries(COUNTRY_BY_TOKEN)) {\n    if (token.length >= 4 && T.includes(token)) return code;\n  }\n\n  // 3) Tokens cortos (2-3) sólo si aparecen como palabra aislada\n  for (const [token, code] of Object.entries(COUNTRY_BY_TOKEN)) {\n    if (token.length <= 3) {\n      const re = new RegExp(`(^|[^A-Z])${reEscape(token)}([^A-Z]|$)`);\n      if (re.test(T)) return code;\n    }\n  }\n\n  return null;\n}\n\n// 👇 NUEVO: detecta CCAA a partir de texto; si aparece provincia/ciudad/isla, la mapea a su CCAA\nfunction detectEsRegionFromText(txt) {\n  if (!txt) return null;\n  const T = U(txt);\n\n  // 1) ¿nombra directamente la CCAA?\n  for (const [tok, reg] of CCAA_TOKEN_MAP.entries()) {\n    if (T.includes(tok)) return reg;\n  }\n\n  // 2) ¿menciona una provincia/ciudad/isla que mapee a una CCAA?\n  //    Probamos por palabras separadas y por includes.\n  const words = Array.from(new Set(T.split(/[^A-Z]/).filter(w => w.length >= 3)));\n  for (const w of words) {\n    const hit = PROVINCE_TO_CCAA.get(w);\n    if (hit) return hit;\n  }\n  for (const [tok, reg] of PROVINCE_TO_CCAA.entries()) {\n    if (T.includes(tok)) return reg;\n  }\n  return null;\n}\n\nconst US_STATES = {\n  'ALABAMA':'AL','ALASKA':'AK','ARIZONA':'AZ','ARKANSAS':'AR',\n  'CALIFORNIA':'CA','COLORADO':'CO','CONNECTICUT':'CT','DELAWARE':'DE',\n  'FLORIDA':'FL','GEORGIA':'GA','HAWAII':'HI','IDAHO':'ID','ILLINOIS':'IL','INDIANA':'IN','IOWA':'IA',\n  'KANSAS':'KS','KENTUCKY':'KY','LOUISIANA':'LA','MAINE':'ME','MARYLAND':'MD','MASSACHUSETTS':'MA',\n  'MICHIGAN':'MI','MINNESOTA':'MN','MISSISSIPPI':'MS','MISSOURI':'MO','MONTANA':'MT',\n  'NEBRASKA':'NE','NEVADA':'NV','NEW HAMPSHIRE':'NH','NEW JERSEY':'NJ','NEW MEXICO':'NM','NEW YORK':'NY',\n  'NORTH CAROLINA':'NC','NORTH DAKOTA':'ND','OHIO':'OH','OKLAHOMA':'OK','OREGON':'OR',\n  'PENNSYLVANIA':'PA','RHODE ISLAND':'RI','SOUTH CAROLINA':'SC','SOUTH DAKOTA':'SD',\n  'TENNESSEE':'TN','TEXAS':'TX','UTAH':'UT','VERMONT':'VT','VIRGINIA':'VA','WASHINGTON':'WA',\n  'WEST VIRGINIA':'WV','WISCONSIN':'WI','WYOMING':'WY',\n};\nconst US_ABBR = new Set(Object.values(US_STATES));\n\nfunction detectUsStateFromText(txt) {\n  const T = upper(norm(txt));\n  for (const [name, abbr] of Object.entries(US_STATES)) {\n    if (T.includes(name)) return { name, code: abbr };\n  }\n  const m = T.match(/\\b[A-Z]{2}\\b/);\n  if (m && US_ABBR.has(m[0])) {\n    const code = m[0];\n    const name = Object.keys(US_STATES).find(n => US_STATES[n] === code) || null;\n    return { name, code };\n  }\n  return null;\n}\n\nfunction latestExperience(exps) {\n  if (!Array.isArray(exps) || exps.length === 0) return null;\n  const key = (e) => {\n    const endY = e?.end_date?.year ?? 9999;\n    const startY = e?.start_date?.year ?? 0;\n    return `${String(endY).padStart(4,'0')}-${String(startY).padStart(4,'0')}`;\n  };\n  return [...exps].sort((a,b)=> key(b).localeCompare(key(a)))[0];\n}\n\n// ---------- principal ----------\nconst out = [];\nfor (const item of $input.all()) {\n  const bi = item.json.basic_info ?? {};\n  const loc = bi.location ?? {};\n  const experiences = item.json.experiences ?? item.json.experience ?? [];\n\n  let city = item.json.city ?? loc.city ?? loc.full ?? item.json.location ?? '';\n  let countryCode = (item.json.country_code ?? loc.country_code ?? '').toUpperCase() || null;\n  let countryName = item.json.country ?? loc.country ?? null;\n\n  let stateName = null;   // ahora representará la CCAA en ES\n  let stateCode = null;   // ISO 3166-2 de la CCAA si la detectamos\n\n  city = norm(city);\n  let strategy = [];\n  let confidence = 0;\n\n  // 1) country != ES/US => listo\n  if (countryCode && !['ES','US'].includes(countryCode)) {\n    if (!countryName && COUNTRY_NAME_BY_ISO[countryCode]) countryName = COUNTRY_NAME_BY_ISO[countryCode];\n    strategy.push('country:given_non_es_us');\n    confidence = 0.9;\n    out.push({ json: {\n      resolved_country_code: countryCode,\n      resolved_country_name: countryName,\n      resolved_state_name: stateName,\n      resolved_state_code: stateCode,\n      geo_strategy: strategy.join('|'),\n      geo_confidence: confidence\n    }});\n    continue;\n  }\n\n  // 2) falta country → detectar por texto\n  if (!countryCode && city) {\n    const iso = detectCountryFromText(city);\n    if (iso) {\n      countryCode = iso;\n      if (!countryName && COUNTRY_NAME_BY_ISO[iso]) countryName = COUNTRY_NAME_BY_ISO[iso];\n      strategy.push('country:regex_city');\n      confidence = Math.max(confidence, 0.6);\n    }\n  }\n\n  // 3) probar con \"full\"\n  if (!countryCode) {\n    const full = norm(loc.full ?? '');\n    if (full && full !== city) {\n      const iso = detectCountryFromText(full);\n      if (iso) {\n        countryCode = iso;\n        if (!countryName && COUNTRY_NAME_BY_ISO[iso]) countryName = COUNTRY_NAME_BY_ISO[iso];\n        strategy.push('country:regex_full');\n        confidence = Math.max(confidence, 0.55);\n      }\n    }\n  }\n\n  // 4) si ES/US → región/estado\n  if (countryCode && ['ES','US'].includes(countryCode)) {\n    if (city) {\n      if (countryCode === 'ES') {\n        const hit = detectEsRegionFromText(city);\n        if (hit) { stateName = hit.name; stateCode = hit.code; strategy.push('region:es_city'); confidence = Math.max(confidence, 0.85); }\n      } else {\n        const hit = detectUsStateFromText(city);\n        if (hit) { stateName = hit.name; stateCode = hit.code; strategy.push('state:us_city'); confidence = Math.max(confidence, 0.85); }\n      }\n    }\n    if (!stateName) {\n      const last = latestExperience(experiences);\n      const expLoc = norm(last?.location ?? '');\n      if (expLoc) {\n        if (countryCode === 'ES') {\n          const hit = detectEsRegionFromText(expLoc);\n          if (hit) { stateName = hit.name; stateCode = hit.code; strategy.push('region:es_experience'); confidence = Math.max(confidence, 0.75); }\n        } else {\n          const hit = detectUsStateFromText(expLoc);\n          if (hit) { stateName = hit.name; stateCode = hit.code; strategy.push('state:us_experience'); confidence = Math.max(confidence, 0.75); }\n        }\n      }\n    }\n  }\n\n  if (!countryCode) {\n    strategy.push('country:other_unresolved');\n    confidence = Math.max(confidence, 0.2);\n  }\n\n  out.push({\n    json: {\n      resolved_country_code: countryCode,\n      resolved_country_name: countryName ?? (countryCode ? COUNTRY_NAME_BY_ISO[countryCode] ?? null : null),\n      resolved_state_name: stateName ?? null,   // ← en ES, CCAA\n      resolved_state_code: stateCode ?? null,   // ← en ES, ES-CT, ES-AN, etc.\n      geo_strategy: strategy.join('|'),\n      geo_confidence: confidence\n    }\n  });\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -704,
+        672
+      ],
+      "id": "82772fd5-b666-461c-b2c8-9bc38add1044",
+      "name": "Locations"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---------- utilidades ----------\nconst norm = (s) => (s ?? '').toString().trim().replace(/\\s+/g,' ').normalize('NFC');\nconst upper = (s) => (s ?? '').toString().toUpperCase();\nconst strip = (s) => norm(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); // quita acentos\nconst U = (s) => strip(s).toUpperCase();\nconst reEscape = (s) => s.replace(/[-/\\\\^$*+?.()|[\\]{}]/g,'\\\\$&');\n\n// ====== ISO-3166-1 alpha-2 (ONU + algunos muy usados no-ONU) ======\nconst ISO2 = [\n  'AF','AL','DZ','AD','AO','AG','AR','AM','AU','AT','AZ','BS','BH','BD','BB','BY','BE','BZ','BJ','BT',\n  'BO','BA','BW','BR','BN','BG','BF','BI','CV','KH','CM','CA','CF','TD','CL','CN','CO','KM','CG','CD',\n  'CR','CI','HR','CU','CY','CZ','DK','DJ','DM','DO','EC','EG','SV','GQ','ER','EE','SZ','ET','FJ','FI',\n  'FR','GA','GM','GE','DE','GH','GR','GD','GT','GN','GW','GY','HT','HN','HU','IS','IN','ID','IR','IQ',\n  'IE','IL','IT','JM','JP','JO','KZ','KE','KI','KW','KG','LA','LV','LB','LS','LR','LY','LI','LT','LU',\n  'MG','MW','MY','MV','ML','MT','MR','MU','MX','MD','MC','MN','ME','MA','MZ','MM','NA','NR','NP','NL',\n  'NZ','NI','NE','NG','KP','MK','NO','OM','PK','PW','PA','PG','PY','PE','PH','PL','PT','QA','RO','RU',\n  'RW','KN','LC','VC','WS','SM','ST','SA','SN','RS','SC','SL','SG','SK','SI','SB','SO','ZA','KR','SS',\n  'ES','LK','SD','SR','SE','CH','SY','TJ','TZ','TH','TL','TG','TO','TT','TN','TR','TM','TV','UG','UA',\n  'AE','GB','US','UY','UZ','VU','VA','VE','VN','YE','ZM','ZW',\n  // comunes no-ONU pero frecuentes:\n  'TW','XK','HK','MO'\n];\n\n// ====== Alias manuales útiles (puedes ampliar) ======\nconst ALIASES = {\n  US: ['USA','U.S.','EEUU','EE.UU.','United States of America','Estados Unidos'],\n  GB: ['UK','U.K.','United Kingdom','Reino Unido','England','Scotland','Wales','Northern Ireland','Inglaterra','Escocia','Gales','Irlanda del Norte'],\n  AE: ['UAE','U.A.E.','United Arab Emirates','Emiratos Árabes Unidos'],\n  KR: ['ROK','Republic of Korea','Corea del Sur','Korea, South'],\n  KP: ['DPRK','Democratic People\\'s Republic of Korea','Corea del Norte','Korea, North'],\n  CZ: ['Czechia','República Checa','Czech Republic'],\n  CD: ['DR Congo','Congo, Democratic Republic','RD Congo','RDC'],\n  CG: ['Congo','Republic of the Congo'],\n  CI: ['Côte d’Ivoire','Cote d Ivoire','Costa de Marfil'],\n  SZ: ['Eswatini','Suazilandia','Swaziland'],\n  TL: ['East Timor','Timor-Leste','Timor Oriental'],\n  BO: ['Bolivia (Plurinational State of)','Estado Plurinacional de Bolivia'],\n  IR: ['Iran, Islamic Republic of','Irán'],\n  RU: ['Russian Federation','Rusia'],\n  SY: ['Syrian Arab Republic','Siria'],\n  VA: ['Holy See','Vatican','Vaticano'],\n  TW: ['Taiwan, Province of China','Taiwán'],\n  XK: ['Kosovo'],\n  HK: ['Hong Kong SAR','Hong Kong, China'],\n  MO: ['Macao SAR','Macau','Macao, China'],\n  MK: ['North Macedonia','Macedonia del Norte'],\n  PS: ['Palestine, State of','Palestina'],\n};\n\n// ====== Construcción de diccionarios país (memoizados) ======\nfunction buildCountryDictionaries() {\n  if (globalThis.__COUNTRY_DICTS) return globalThis.__COUNTRY_DICTS;\n\n  const dnEn = new Intl.DisplayNames(['en'], { type: 'region' });\n  const dnEs = new Intl.DisplayNames(['es'], { type: 'region' });\n\n  const COUNTRY_NAME_BY_ISO = {};\n  const COUNTRY_BY_TOKEN = {};\n\n  for (const code of ISO2) {\n    const en = dnEn.of(code) || code;\n    const es = dnEs.of(code) || en;\n    COUNTRY_NAME_BY_ISO[code] = en; // usa 'es' si prefieres nombre en español\n\n    const tokens = new Set([en, es, strip(en), strip(es), code]);\n    (ALIASES[code] || []).forEach(a => { tokens.add(a); tokens.add(strip(a)); });\n\n    for (const t of tokens) COUNTRY_BY_TOKEN[U(t)] = code;\n  }\n  globalThis.__COUNTRY_DICTS = { COUNTRY_NAME_BY_ISO, COUNTRY_BY_TOKEN };\n  return globalThis.__COUNTRY_DICTS;\n}\n\nconst { COUNTRY_NAME_BY_ISO, COUNTRY_BY_TOKEN } = buildCountryDictionaries();\n\n// ---------- CCAA (solo estas; coincide con tu mapa) ----------\nconst CCAA = [\n  { name:'Andalucía',             code:'ES-AN', aliases:['Andalucia'] },\n  { name:'Aragón',                code:'ES-AR', aliases:['Aragon'] },\n  { name:'Asturias',              code:'ES-AS', aliases:['Principado de Asturias'] },\n  { name:'Islas Baleares',        code:'ES-IB', aliases:['Baleares','Illes Balears','Balears'] },\n  { name:'Canarias',              code:'ES-CN', aliases:['Islas Canarias'] },\n  { name:'Cantabria',             code:'ES-CB', aliases:[] },\n  { name:'Castilla-La Mancha',    code:'ES-CM', aliases:['Castilla La Mancha'] },\n  { name:'Castilla y León',       code:'ES-CL', aliases:['Castilla y Leon'] },\n  { name:'Cataluña',              code:'ES-CT', aliases:['Catalunya','Cataluna'] },\n  { name:'Comunidad de Madrid',   code:'ES-MD', aliases:['Madrid'] },\n  { name:'Comunidad Valenciana',  code:'ES-VC', aliases:['Comunitat Valenciana','Valenciana','Valencia (Comunidad)'] },\n  { name:'Extremadura',           code:'ES-EX', aliases:[] },\n  { name:'Galicia',               code:'ES-GA', aliases:[] },\n  { name:'La Rioja',              code:'ES-RI', aliases:[] },\n  { name:'Navarra',               code:'ES-NC', aliases:['Comunidad Foral de Navarra','Nafarroa'] },\n  { name:'País Vasco',            code:'ES-PV', aliases:['Euskadi','Comunidad Autónoma del País Vasco','Pais Vasco'] },\n  { name:'Región de Murcia',      code:'ES-MU', aliases:['Murcia'] },\n  { name:'Ceuta',                 code:'ES-CE', aliases:[] },\n  { name:'Melilla',               code:'ES-ML', aliases:[] },\n];\n\n// Provincias/ciudades/islas que mapean a su CCAA (incluye variantes con/ sin acentos)\nconst PROVINCE_TO_CCAA = (() => {\n  const map = new Map();\n\n  const add = (tokens, region) => {\n    const reg = CCAA.find(r => r.name === region);\n    if (!reg) return;\n    tokens.forEach(t => map.set(U(t), { name: reg.name, code: reg.code }));\n  };\n\n  // Andalucía\n  add(['Almería','Almeria','Cádiz','Cadiz','Córdoba','Cordoba','Granada','Huelva','Jaén','Jaen','Málaga','Malaga','Sevilla'], 'Andalucía');\n\n  // Aragón\n  add(['Huesca','Teruel','Zaragoza'], 'Aragón');\n\n  // Asturias (provincia = CCAA)\n  add(['Asturias','Oviedo','Gijón','Gijon','Avilés','Aviles'], 'Asturias');\n\n  // Baleares (provincia = CCAA) + islas\n  add(['Islas Baleares','Illes Balears','Baleares','Mallorca','Menorca','Ibiza','Eivissa','Formentera'], 'Islas Baleares');\n\n  // Canarias (dos provincias + islas principales)\n  add(['Las Palmas','Santa Cruz de Tenerife','Gran Canaria','Tenerife','Lanzarote','Fuerteventura','La Palma','La Gomera','El Hierro','La Graciosa'], 'Canarias');\n\n  // Cantabria\n  add(['Cantabria','Santander'], 'Cantabria');\n\n  // Castilla-La Mancha\n  add(['Albacete','Ciudad Real','Cuenca','Guadalajara','Toledo'], 'Castilla-La Mancha');\n\n  // Castilla y León\n  add(['Ávila','Avila','Burgos','León','Leon','Palencia','Salamanca','Segovia','Soria','Valladolid','Zamora'], 'Castilla y León');\n\n  // Cataluña\n  add(['Barcelona','Girona','Gerona','Lleida','Lérida','Lerida','Tarragona'], 'Cataluña');\n\n  // Comunidad de Madrid\n  add(['Madrid'], 'Comunidad de Madrid');\n\n  // Comunidad Valenciana\n  add(['Alicante','Alacant','Castellón','Castello','Valencia','València','Valencia (provincia)'], 'Comunidad Valenciana');\n\n  // Extremadura\n  add(['Badajoz','Cáceres','Caceres'], 'Extremadura');\n\n  // Galicia\n  add(['A Coruña','La Coruña','Coruna','Lugo','Ourense','Orense','Pontevedra','Santiago de Compostela','Vigo'], 'Galicia');\n\n  // La Rioja\n  add(['La Rioja','Logroño','Logrono'], 'La Rioja');\n\n  // Navarra\n  add(['Navarra','Nafarroa','Pamplona','Iruña','Iruna'], 'Navarra');\n\n  // País Vasco\n  add(['Álava','Alava','Araba','Bizkaia','Vizcaya','Gipuzkoa','Guipúzcoa','Guipuzcoa','Vitoria-Gasteiz','Bilbao','Donostia','San Sebastián','San Sebastian'], 'País Vasco');\n\n  // Región de Murcia\n  add(['Murcia','Cartagena'], 'Región de Murcia');\n\n  // Ceuta / Melilla\n  add(['Ceuta'], 'Ceuta');\n  add(['Melilla'], 'Melilla');\n\n  return map;\n})();\n\n// Tokens directos de CCAA (nombre + alias) para match rápido\nconst CCAA_TOKEN_MAP = (() => {\n  const m = new Map();\n  for (const r of CCAA) {\n    const all = new Set([r.name, ...r.aliases]);\n    all.forEach(t => m.set(U(t), { name: r.name, code: r.code }));\n  }\n  return m;\n})();\n\n// ---------- helpers ----------\nfunction detectCountryFromText(txt) {\n  const T = U(txt);\n\n  // 1) Palabras (>=3) exactas y rápidas\n  const words = Array.from(new Set(T.split(/[^A-Z]/).filter(w => w.length >= 3)));\n  for (const w of words) {\n    if (COUNTRY_BY_TOKEN[w]) return COUNTRY_BY_TOKEN[w];\n  }\n\n  // 2) Tokens largos (>=4) por 'includes' (multi-palabra o nombres largos)\n  for (const [token, code] of Object.entries(COUNTRY_BY_TOKEN)) {\n    if (token.length >= 4 && T.includes(token)) return code;\n  }\n\n  // 3) Tokens cortos (2-3) sólo si aparecen como palabra aislada\n  for (const [token, code] of Object.entries(COUNTRY_BY_TOKEN)) {\n    if (token.length <= 3) {\n      const re = new RegExp(`(^|[^A-Z])${reEscape(token)}([^A-Z]|$)`);\n      if (re.test(T)) return code;\n    }\n  }\n\n  return null;\n}\n\n// 👇 NUEVO: detecta CCAA a partir de texto; si aparece provincia/ciudad/isla, la mapea a su CCAA\nfunction detectEsRegionFromText(txt) {\n  if (!txt) return null;\n  const T = U(txt);\n\n  // 1) ¿nombra directamente la CCAA?\n  for (const [tok, reg] of CCAA_TOKEN_MAP.entries()) {\n    if (T.includes(tok)) return reg;\n  }\n\n  // 2) ¿menciona una provincia/ciudad/isla que mapee a una CCAA?\n  //    Probamos por palabras separadas y por includes.\n  const words = Array.from(new Set(T.split(/[^A-Z]/).filter(w => w.length >= 3)));\n  for (const w of words) {\n    const hit = PROVINCE_TO_CCAA.get(w);\n    if (hit) return hit;\n  }\n  for (const [tok, reg] of PROVINCE_TO_CCAA.entries()) {\n    if (T.includes(tok)) return reg;\n  }\n  return null;\n}\n\nconst US_STATES = {\n  'ALABAMA':'AL','ALASKA':'AK','ARIZONA':'AZ','ARKANSAS':'AR',\n  'CALIFORNIA':'CA','COLORADO':'CO','CONNECTICUT':'CT','DELAWARE':'DE',\n  'FLORIDA':'FL','GEORGIA':'GA','HAWAII':'HI','IDAHO':'ID','ILLINOIS':'IL','INDIANA':'IN','IOWA':'IA',\n  'KANSAS':'KS','KENTUCKY':'KY','LOUISIANA':'LA','MAINE':'ME','MARYLAND':'MD','MASSACHUSETTS':'MA',\n  'MICHIGAN':'MI','MINNESOTA':'MN','MISSISSIPPI':'MS','MISSOURI':'MO','MONTANA':'MT',\n  'NEBRASKA':'NE','NEVADA':'NV','NEW HAMPSHIRE':'NH','NEW JERSEY':'NJ','NEW MEXICO':'NM','NEW YORK':'NY',\n  'NORTH CAROLINA':'NC','NORTH DAKOTA':'ND','OHIO':'OH','OKLAHOMA':'OK','OREGON':'OR',\n  'PENNSYLVANIA':'PA','RHODE ISLAND':'RI','SOUTH CAROLINA':'SC','SOUTH DAKOTA':'SD',\n  'TENNESSEE':'TN','TEXAS':'TX','UTAH':'UT','VERMONT':'VT','VIRGINIA':'VA','WASHINGTON':'WA',\n  'WEST VIRGINIA':'WV','WISCONSIN':'WI','WYOMING':'WY',\n};\nconst US_ABBR = new Set(Object.values(US_STATES));\n\nfunction detectUsStateFromText(txt) {\n  const T = upper(norm(txt));\n  for (const [name, abbr] of Object.entries(US_STATES)) {\n    if (T.includes(name)) return { name, code: abbr };\n  }\n  const m = T.match(/\\b[A-Z]{2}\\b/);\n  if (m && US_ABBR.has(m[0])) {\n    const code = m[0];\n    const name = Object.keys(US_STATES).find(n => US_STATES[n] === code) || null;\n    return { name, code };\n  }\n  return null;\n}\n\nfunction latestExperience(exps) {\n  if (!Array.isArray(exps) || exps.length === 0) return null;\n  const key = (e) => {\n    const endY = e?.end_date?.year ?? 9999;\n    const startY = e?.start_date?.year ?? 0;\n    return `${String(endY).padStart(4,'0')}-${String(startY).padStart(4,'0')}`;\n  };\n  return [...exps].sort((a,b)=> key(b).localeCompare(key(a)))[0];\n}\n\n// ---------- principal (EXPERIENCES) ----------\nconst out = [];\n\nfor (const item of $input.all()) {\n  // Cada item es UNA fila de la tabla experiences\n  const ex = item.json;\n\n  // 1) Guardar la location original en un campo legacy (para auditoría)\n  //    Soporta string, objeto o JSON string\n  let locationLegacy = null;\n  if (ex.location != null) {\n    if (typeof ex.location === 'string') {\n      const s = ex.location.trim();\n      try {\n        const parsed = JSON.parse(s);\n        locationLegacy = parsed;\n      } catch {\n        locationLegacy = { full: s };\n      }\n    } else if (typeof ex.location === 'object') {\n      locationLegacy = ex.location;\n    }\n  }\n\n  // 2) Extraer señales de ubicación desde experience\n  const locObj = (locationLegacy && typeof locationLegacy === 'object') ? locationLegacy : {};\n  // Permite varios nombres de campo comunes por si tu tabla tiene variantes\n  let city = (\n      ex.city ??\n      locObj.city ??\n      locObj.full ??\n      ex.location_text ??\n      ex.location ??\n      ''\n  );\n\n  let countryCode = (\n      (ex.country_code ?? locObj.country_code ?? '')\n  ).toString().toUpperCase() || null;\n\n  let countryName = (\n      ex.country ?? locObj.country ?? null\n  );\n\n  // Para ES/US\n  let stateName = (\n      ex.state ?? locObj.state ?? null\n  );\n  let stateCode = (\n      ex.state_code ?? locObj.state_code ?? null\n  );\n\n  city = norm(city);\n  const strategy = [];\n  let confidence = 0;\n\n  // 3) Regla rápida: si ya hay país y no es ES/US, no necesitamos estado\n  if (countryCode && !['ES','US'].includes(countryCode)) {\n    if (!countryName && COUNTRY_NAME_BY_ISO[countryCode]) countryName = COUNTRY_NAME_BY_ISO[countryCode];\n    strategy.push('country:given_non_es_us');\n    confidence = 0.9;\n\n    out.push({\n      json: {\n        resolved_country_code: countryCode,\n        resolved_country_name: countryName,\n        resolved_state_name: stateName ?? null,\n        resolved_state_code: stateCode ?? null,\n        geo_strategy: strategy.join('|'),\n        geo_confidence: confidence\n      }\n    });\n    continue;\n  }\n\n  // 4) Si falta país, intenta detectar por city\n  if (!countryCode && city) {\n    const iso = detectCountryFromText(city);\n    if (iso) {\n      countryCode = iso;\n      if (!countryName && COUNTRY_NAME_BY_ISO[iso]) countryName = COUNTRY_NAME_BY_ISO[iso];\n      strategy.push('country:regex_city');\n      confidence = Math.max(confidence, 0.6);\n    }\n  }\n\n  // 5) Si sigue faltando, intenta con \"full\" del legacy (si distinto)\n  if (!countryCode) {\n    const full = norm((locObj.full ?? '').toString());\n    if (full && full !== city) {\n      const iso = detectCountryFromText(full);\n      if (iso) {\n        countryCode = iso;\n        if (!countryName && COUNTRY_NAME_BY_ISO[iso]) countryName = COUNTRY_NAME_BY_ISO[iso];\n        strategy.push('country:regex_full');\n        confidence = Math.max(confidence, 0.55);\n      }\n    }\n  }\n\n  // 6) Si ES/US, detectar región/estado\n  if (countryCode && ['ES','US'].includes(countryCode)) {\n    if (city) {\n      if (countryCode === 'ES') {\n        const hit = detectEsRegionFromText(city);\n        if (hit) { stateName = hit.name; stateCode = hit.code; strategy.push('region:es_city'); confidence = Math.max(confidence, 0.85); }\n      } else {\n        const hit = detectUsStateFromText(city);\n        if (hit) { stateName = hit.name; stateCode = hit.code; strategy.push('state:us_city'); confidence = Math.max(confidence, 0.85); }\n      }\n    }\n  }\n\n  // 7) Si no se logró país, márcalo como “other_unresolved”\n  if (!countryCode) {\n    strategy.push('country:other_unresolved');\n    confidence = Math.max(confidence, 0.2);\n  }\n\n  // 8) Salida por item (incluye id para UPDATE por clave primaria)\n  out.push({\n    json: {\n      ...item.json,  // ← CRÍTICO: Mantener todos los campos originales\n      resolved_country_code: countryCode,\n      resolved_country_name: countryName ?? (countryCode ? COUNTRY_NAME_BY_ISO[countryCode] ?? null : null),\n      resolved_state_name: stateName ?? null,\n      resolved_state_code: stateCode ?? null,\n      geo_strategy: strategy.join('|'),\n      geo_confidence: confidence\n    }\n  });\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2288,
+        176
+      ],
+      "id": "8beb842c-0851-4773-bb72-f590868533c4",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "85aedabd-6e18-4701-88c4-b1284f4c358b",
+              "leftValue": "={{ $('Webhook').item.json.body.isEvent }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        1600
+      ],
+      "id": "91add33b-71c1-4682-8b13-02178d8751a0",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "tableId": "event_participants",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "event_id",
+              "fieldValue": "={{ $('Webhook').item.json.body.eventId }}"
+            },
+            {
+              "fieldId": "profile_id",
+              "fieldValue": "={{ $('Supabase Insert Profile').item.json.id }}"
+            },
+            {
+              "fieldId": "followers_before",
+              "fieldValue": "={{ $('Profiles').item.json.basic_info.connection_count }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        1584
+      ],
+      "id": "f0cfd138-c15c-449c-b360-1a42cbb72395",
+      "name": "Create a row1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -3536,
+        656
+      ],
+      "id": "50c971a3-3a8e-4cfa-bee4-44c26a62c323",
+      "name": "Input"
+    }
+  ],
+  "pinData": {
+    "Input": [
+      {
+        "json": {
+          "id": "9b318ff2-2c0d-4d93-b6e6-5f1454ab52ca",
+          "profile_id": 2014,
+          "perfil_principal": "Alex Morgan",
+          "perfil_url": "https://linkedin.com/in/alexmorgan",
+          "actor_linkedin_id": "ACoAAEXAMPLE00000000000000000000000001",
+          "actor_name": "Alex Morgan",
+          "actor_linkedin_url": "https://www.linkedin.com/in/ACoAAEXAMPLE00000000000000000000000001",
+          "actor_position": "Software Engineer | Mobile Development | Continuous learning",
+          "actor_picture_url": null,
+          "total_interacciones": 19,
+          "posts_interactuados": 19,
+          "tipos_reacciones": null,
+          "ultima_interaccion": "2025-11-08T23:14:39.131136+00:00",
+          "interaction_score": 0,
+          "ranking_position": null,
+          "creado_en": "2025-11-09T15:42:28.880985+00:00",
+          "actualizado_en": "2025-11-09T15:42:28.880985+00:00"
+        }
+      },
+      {
+        "json": {
+          "id": "266ffde8-9dfb-4e7d-842e-07470ec157dc",
+          "profile_id": 2014,
+          "perfil_principal": "Alex Morgan",
+          "perfil_url": "https://linkedin.com/in/alexmorgan",
+          "actor_linkedin_id": "ACoAAEXAMPLE00000000000000000000000002",
+          "actor_name": "Jordan Reyes",
+          "actor_linkedin_url": "https://www.linkedin.com/in/ACoAAEXAMPLE00000000000000000000000002",
+          "actor_position": "Aspiring MLOps Engineer | Data Science and Backend Development | Model deployment pipelines",
+          "actor_picture_url": null,
+          "total_interacciones": 16,
+          "posts_interactuados": 16,
+          "tipos_reacciones": null,
+          "ultima_interaccion": "2025-11-08T23:14:39.131136+00:00",
+          "interaction_score": 0,
+          "ranking_position": null,
+          "creado_en": "2025-11-09T15:42:28.880985+00:00",
+          "actualizado_en": "2025-11-09T15:42:28.880985+00:00"
+        }
+      },
+      {
+        "json": {
+          "id": "a8868a36-b8b1-47e5-9f1b-141cf02362fa",
+          "profile_id": 2014,
+          "perfil_principal": "Alex Morgan",
+          "perfil_url": "https://linkedin.com/in/alexmorgan",
+          "actor_linkedin_id": "ACoAAEXAMPLE00000000000000000000000003",
+          "actor_name": "Sam Okafor",
+          "actor_linkedin_url": "https://www.linkedin.com/in/ACoAAEXAMPLE00000000000000000000000003",
+          "actor_position": "Aspiring Data Analyst || Python || SQL || BI tooling",
+          "actor_picture_url": null,
+          "total_interacciones": 11,
+          "posts_interactuados": 11,
+          "tipos_reacciones": null,
+          "ultima_interaccion": "2025-11-08T23:13:57.258546+00:00",
+          "interaction_score": 0,
+          "ranking_position": null,
+          "creado_en": "2025-11-09T15:42:28.880985+00:00",
+          "actualizado_en": "2025-11-09T15:42:28.880985+00:00"
+        }
+      },
+      {
+        "json": {
+          "id": "8a327fd9-69e6-4e99-9a06-6c9ad532ba3c",
+          "profile_id": 2014,
+          "perfil_principal": "Alex Morgan",
+          "perfil_url": "https://linkedin.com/in/alexmorgan",
+          "actor_linkedin_id": "ACoAAEXAMPLE00000000000000000000000004",
+          "actor_name": "Casey Lin",
+          "actor_linkedin_url": "https://www.linkedin.com/in/ACoAAEXAMPLE00000000000000000000000004",
+          "actor_position": "Mechanical Engineering student || CAD and simulation || Prior internships in energy",
+          "actor_picture_url": null,
+          "total_interacciones": 10,
+          "posts_interactuados": 10,
+          "tipos_reacciones": null,
+          "ultima_interaccion": "2025-11-08T23:14:19.216691+00:00",
+          "interaction_score": 0,
+          "ranking_position": null,
+          "creado_en": "2025-11-09T15:42:28.880985+00:00",
+          "actualizado_en": "2025-11-09T15:42:28.880985+00:00"
+        }
+      },
+      {
+        "json": {
+          "id": "9181e404-1fe3-453e-a4ac-0bd1ca24e9d8",
+          "profile_id": 2014,
+          "perfil_principal": "Alex Morgan",
+          "perfil_url": "https://linkedin.com/in/alexmorgan",
+          "actor_linkedin_id": "ACoAAEXAMPLE00000000000000000000000005",
+          "actor_name": "Riley Duarte",
+          "actor_linkedin_url": "https://www.linkedin.com/in/ACoAAEXAMPLE00000000000000000000000005",
+          "actor_position": "Information Technology student",
+          "actor_picture_url": null,
+          "total_interacciones": 7,
+          "posts_interactuados": 7,
+          "tipos_reacciones": null,
+          "ultima_interaccion": "2025-11-08T23:14:39.131136+00:00",
+          "interaction_score": 0,
+          "ranking_position": null,
+          "creado_en": "2025-11-09T15:42:28.880985+00:00",
+          "actualizado_en": "2025-11-09T15:42:28.880985+00:00"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Supabase Insert Profile": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Insert Language": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Insert Company": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert Education",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert Project",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert Certification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript4": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert Language",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Profiles": {
+      "main": [
+        [
+          {
+            "node": "Locations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "If Company Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Iterator": {
+      "main": [
+        [
+          {
+            "node": "URL Normalizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Company": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "If Company Exists": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Gate Profile Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate Profile Insert": {
+      "main": [
+        [
+          {
+            "node": "If Can Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Can Insert": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URL Normalizer": {
+      "main": [
+        [
+          {
+            "node": "Profile Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Profile Exists": {
+      "main": [
+        [
+          {
+            "node": "If Profile Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Profile Exists": {
+      "main": [
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Profiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Locations": {
+      "main": [
+        [
+          {
+            "node": "If Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert Experience",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create a row1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row1": {
+      "main": [
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input": {
+      "main": [
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ec9d36dc-2107-42a1-8224-98416cb65011",
+  "id": "bjC24eWNtSYqaz72",
+  "tags": []
+}

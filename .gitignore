@@ -1,0 +1,33 @@
+# --- secrets -----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# --- earlier iterations, experiments and third-party templates ---------------
+# Kept locally for reference; intentionally not published.
+_archive/
+
+# --- author's private notes --------------------------------------------------
+# Uncomment before making the repository public if you'd rather not ship these.
+# PORTFOLIO-NOTES.md
+
+# --- tooling -----------------------------------------------------------------
+.claude/
+.vscode/
+.idea/
+node_modules/
+*.log
+
+# --- OS ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# --- Office lock files -------------------------------------------------------
+~$*
+*.tmp

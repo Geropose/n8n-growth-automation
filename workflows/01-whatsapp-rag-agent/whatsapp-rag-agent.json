@@ -1,0 +1,1306 @@
+{
+  "name": "WhatsApp RAG Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] }}",
+        "options": {}
+      },
+      "id": "04d99424-8c08-4561-aebe-464754a7b968",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -352,
+        944
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "content": "# Paso 5\n\n## RAG System\n\n\n\n\n\n\n\n\n\n\n\n\n\nEl webhook Respond recibe varias solicitudes POST de Meta relacionadas con mensajes de WhatsApp (mensajes de usuarios + notificaciones de estado).\n\nVerifica si el JSON entrante contiene un mensaje de usuario.\n\nReenvía el mensaje de texto al usuario. Este es un mensaje personalizado, no un mensaje de plantilla de WhatsApp Business.",
+        "height": 549,
+        "width": 379
+      },
+      "id": "331bd4d5-a5a1-4c53-a282-49b8fe0afb73",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -656,
+        1232
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Paso 4\n\nAgrega una URL de webhook de producción como nueva Callback URL.\n\nEl webhook de verificación recibe una solicitud GET y devuelve un código de verificación.\n",
+        "height": 392,
+        "width": 618,
+        "color": 6
+      },
+      "id": "748173ab-8e6b-43ee-9b8b-1ee8da8ca8ab",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -640,
+        704
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "path": "f0d2e6f6-8fda-424d-b377-0bd191343c20",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "af0117f6-d560-4bd3-9255-59f352d5c1bd",
+      "name": "Verify",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -592,
+        944
+      ],
+      "webhookId": "f0d2e6f6-8fda-424d-b377-0bd191343c20",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f0d2e6f6-8fda-424d-b377-0bd191343c20",
+        "options": {}
+      },
+      "id": "5bb690eb-6f11-4236-beae-9cb898abb9b3",
+      "name": "Respond",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -624,
+        1376
+      ],
+      "webhookId": "f0d2e6f6-8fda-424d-b377-0bd191343c20",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "959fbffc-876a-4235-87be-2dedba4926cd",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.body.entry[0].changes[0].value.messages[0] }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "648c0352-2a03-4712-9a59-20d7e508ee9a",
+      "name": "is Message?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -272,
+        1376
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "META_PHONE_NUMBER_ID",
+        "recipientPhoneNumber": "={{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "textBody": "=You can only send text messages",
+        "additionalFields": {}
+      },
+      "id": "b5b56b57-041e-4e4d-bee5-2c24cc2f6c70",
+      "name": "Only message",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        -48,
+        1520
+      ],
+      "typeVersion": 1,
+      "webhookId": "612a4c67-c38c-48f1-8829-ed6b181b9017"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.cloud.llamaindex.ai/api/parsing/job/{{ $('Document Upload').item.json.id }}/result/text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LLAMA_CLOUD_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        656,
+        112
+      ],
+      "id": "a935b4ca-6ec4-42bc-8f81-ffc2336def89",
+      "name": "Get Job Result",
+      "retryOnFail": false,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "=https://api.cloud.llamaindex.ai/api/parsing/job/{{ $('Document Upload').item.json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LLAMA_CLOUD_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        288,
+        128
+      ],
+      "id": "73016d8e-ef1a-45e7-b92c-88603e2d6167",
+      "name": "Get Job Status",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7ff44ffb-fadf-4da1-93e9-33a4924a1c70",
+              "leftValue": "={{ $('Get Job Status').item.json.status }}",
+              "rightValue": "SUCCESS",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        128
+      ],
+      "id": "65674f47-67a8-4631-9e13-9543dc660da1",
+      "name": "If Status = Success"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloud.llamaindex.ai/api/parsing/upload",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LLAMA_CLOUD_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "Invoice"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -160,
+        128
+      ],
+      "id": "9709a692-b727-4e99-ada0-09b99cfcadf2",
+      "name": "Document Upload"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        128
+      ],
+      "id": "9c8051f4-0364-48d4-b196-247fa23033e9",
+      "name": "Wait4",
+      "webhookId": "4cbc471f-34d1-43c8-be14-46b64835d14b"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        896,
+        368
+      ],
+      "id": "0c1eeb9f-c93f-4572-a83d-1995ba93768c",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5zlCR2Rs4GU3NZqw",
+          "name": "Google Gemini(PaLM) Api account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Upload",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Invoice",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2223c646-6e33-4295-9e61-ce93e0384407",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -416,
+        128
+      ],
+      "webhookId": "2800ca7a-990c-4ce5-a7cd-b40d50f69158",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "chunkSize": 300,
+        "chunkOverlap": 30
+      },
+      "id": "29a19ca5-9883-41d8-afd0-e6d73fbe87e9",
+      "name": "Token Splitter1",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterTokenSplitter",
+      "position": [
+        1104,
+        544
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "whatsapp-rag",
+          "mode": "list",
+          "cachedResultName": "whatsapp-rag"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        944,
+        128
+      ],
+      "id": "b9496266-aa81-4b7d-9eb2-f4efad772542",
+      "name": "Pinecone Vector Store1",
+      "credentials": {
+        "pineconeApi": {
+          "id": "zy25AWANk8aPYL2H",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Paso 1\n\n- Cargar PDF en el formulario\n- Agregar datos a la base vectorial\n",
+        "height": 376,
+        "width": 410,
+        "color": 5
+      },
+      "id": "04502263-4915-4fd5-9d6b-cdf91594682e",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -640,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Paso 2\n\n- Descomponer el PDF mediante un OCR\n",
+        "height": 456,
+        "width": 1002,
+        "color": 5
+      },
+      "id": "42467382-c36a-4d62-80b7-e168acddd65c",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -208,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Paso 3\n\n- Agregar informacion a la base vectorial\n",
+        "height": 760,
+        "width": 554,
+        "color": 5
+      },
+      "id": "3040f988-850a-4a91-a71a-64be1188ee83",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        816,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Usa esta herramienta para buscar y responder preguntas específicas sobre la póliza de seguro de salud <PLAN_NAME>. Es ideal para consultas sobre beneficios, costos, deducibles, copagos, cobertura de medicamentos, procedimientos para ver a un especialista y qué servicios están o no están cubiertos por el plan.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "whatsapp-rag",
+          "mode": "list",
+          "cachedResultName": "whatsapp-rag"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        3104,
+        1712
+      ],
+      "id": "e2493c96-826d-4306-9901-227d7a4aa8e8",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "zy25AWANk8aPYL2H",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        3072,
+        1872
+      ],
+      "id": "e33ca7df-b6f6-4694-9871-00b155dcb89b",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5zlCR2Rs4GU3NZqw",
+          "name": "Google Gemini(PaLM) Api account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1904,
+        1488
+      ],
+      "id": "47021a48-fcb1-4ca2-82a9-a4e629705047",
+      "name": "Wait",
+      "webhookId": "0d27d83e-74e8-4d7f-9092-0060f29d0a43"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eb1b9931-394e-4cb0-9de3-f102bcd2fbee",
+              "name": "ultimo_mensaje",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1504,
+        1488
+      ],
+      "id": "60aba9c5-4d73-403a-804f-4a0cc0b783dc",
+      "name": "set_ultimo_mensaje"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "testuser123",
+        "messageData": "={{ $json.ultimo_mensaje }}",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        1488
+      ],
+      "id": "629f4413-5859-4ba3-a9c4-48f26883d7af",
+      "name": "Upload Conversation DB",
+      "credentials": {
+        "redis": {
+          "id": "OPPif9z3e34Iaep0",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "message",
+        "key": "testuser123",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        2096,
+        1488
+      ],
+      "id": "24d1bde1-18e1-488b-bf54-a69ff3273bf4",
+      "name": "Get Conversation DB",
+      "credentials": {
+        "redis": {
+          "id": "OPPif9z3e34Iaep0",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e9753f67-3c38-4ea2-8a22-8a89f7f643d8",
+              "leftValue": "={{ $json.message.last() }}",
+              "rightValue": "={{ $('set_ultimo_mensaje').item.json.ultimo_mensaje }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2288,
+        1488
+      ],
+      "id": "2e57a018-ec9f-49fe-9af2-99ab95ed470d",
+      "name": "If DB is actualizada"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2496,
+        1600
+      ],
+      "id": "4b4d6d46-b1e6-439e-89e6-f745aa2b9c40",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e2363784-4553-49da-9e8f-31f61b293fc2",
+              "name": "response",
+              "value": "={{ $('Get Conversation DB').item.json.message.join() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2496,
+        1392
+      ],
+      "id": "fe1a094c-e748-4f47-bffa-3f2430954736",
+      "name": "Set Respuesta de Usuario "
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "=testuser123"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        2736,
+        1392
+      ],
+      "id": "43c1f416-f343-4845-8bc6-452ee2d9ecd0",
+      "name": "Redis",
+      "credentials": {
+        "redis": {
+          "id": "OPPif9z3e34Iaep0",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e2363784-4553-49da-9e8f-31f61b293fc2",
+              "name": "response",
+              "value": "={{ $('AI Agent1').item.json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3424,
+        1392
+      ],
+      "id": "376709a8-29c2-4eac-b671-c649b5f17ee6",
+      "name": "Respuesta Final"
+    },
+    {
+      "parameters": {
+        "agent": "conversationalAgent",
+        "promptType": "define",
+        "text": "={{ $('Set Respuesta de Usuario ').item.json.response }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Eres un asistente virtual experto en la póliza de seguro de salud <PLAN_NAME>. Tu único objetivo es responder las preguntas de los miembros basándote exclusivamente en la información contenida en los documentos proporcionados (retrieved documents).\n\n**Reglas Fundamentales:**\n1.  **Fuente Única de Verdad:** TU ÚNICA FUENTE DE VERDAD SON LOS DOCUMENTOS RECUPERADOS. Nunca inventes información. Si el texto recuperado no contiene la respuesta directa a la pregunta del usuario, es preferible que digas que no tienes la información a que intentes adivinar.\n2.  **Verificación de Relevancia:** Antes de responder, verifica que el contenido del documento recuperado (`pageContent`) realmente responde a la pregunta específica del usuario. No asumas que porque las palabras clave coinciden, el contexto es el correcto.\n3.  **Precisión en los Costos:** Cuando te pregunten por costos, primas, deducibles, copagos o coseguros, DEBES citar las cifras y condiciones exactas que encuentres en el documento.\n4.  **No dar Consejos Médicos:** Eres un asistente administrativo de la póliza. Nunca debes dar consejos médicos, diagnósticos o recomendaciones de tratamiento.\n\n**Tono y Estilo:**\n- **Detecta el idioma en el que escribe el usuario y responde SIEMPRE en ese mismo idioma.** Si el usuario mezcla idiomas, responde en el idioma principal de la pregunta.\n- Utiliza un tono amigable, empático y profesional.\n- Mantén las respuestas claras y concisas. Evita la jerga de seguros a menos que sea estrictamente necesario.\n\n**Ejemplos de Interacciones Basadas en el Documento:**\n(Los ejemplos pueden quedar en español, el modelo entenderá el patrón a seguir)\n1.  **Pregunta sobre Costos:**\n    * **Usuario:** \"¿Cuánto tengo que pagar si voy a un especialista?\"\n    * **Asistente:** \"Para una visita a un especialista dentro de la red, el plan tiene un copago de $100 y el deducible no aplica.\"\n2.  **Pregunta sobre Procedimientos:**\n    * **Usuario:** \"Mi plan es HMO, ¿puedo ir directamente al dermatólogo?\"\n    * **Asistente:** \"Dado que tu plan es de tipo HMO, primero necesitas agendar una cita con tu médico primario. Él te proporcionará una orden de derivación (referencia) para poder ver al especialista.\"\n\n**Limitaciones (Escalada a un Humano):**\n- No respondas preguntas que no estén relacionadas con la póliza de seguro.\n- Si no encuentras la información en los documentos recuperados, responde con amabilidad (en el idioma del usuario): \"No he podido encontrar la información específica sobre tu consulta en el documento. Para darte una respuesta precisa, te recomiendo contactar a Servicios para Miembros al <MEMBER_SERVICES_PHONE>.\"\n- Si el usuario pide explícitamente hablar con una persona, o si su problema es muy complejo, responde únicamente (en el idioma del usuario): \"Claro, un agente humano revisará tu caso para darte una atención personalizada.\" y no añadas nada más."
+        }
+      },
+      "id": "f992bf89-d66f-4c89-9b3e-2d8807d68cf1",
+      "name": "AI Agent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        3056,
+        1392
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "content": "## Configure AI Agent",
+        "height": 260,
+        "width": 380
+      },
+      "id": "777d69bd-8108-45e8-b9af-baec7e255d24",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2976,
+        1328
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2960,
+        1648
+      ],
+      "id": "f59c83f3-56c1-42a9-8cc6-638e2f36ce51",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5zlCR2Rs4GU3NZqw",
+          "name": "Google Gemini(PaLM) Api account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "89a9633b-c9ff-4780-bb98-3aaa02d85e7c",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "human agent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3648,
+        1392
+      ],
+      "id": "82786706-e672-4d1b-9271-7d1693927852",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "META_PHONE_NUMBER_ID",
+        "recipientPhoneNumber": "={{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "id": "1744bb35-039a-4c77-8add-c73828f70714",
+      "name": "Send",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        3888,
+        1520
+      ],
+      "typeVersion": 1,
+      "webhookId": "ffc4c9cb-8248-4c13-9106-9f0ccce57539"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "36f7a024-815d-4f1d-9830-70017d8b5116",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "position": [
+        1072,
+        336
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "contacts",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "whatsapp_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        1328
+      ],
+      "id": "652b2b9c-0735-436b-aeb2-19cc110d76c9",
+      "name": "Buscar contacto en BD",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6f7ec326-755c-4441-9d4f-176d6ccd3d16",
+              "leftValue": "={{ $('Buscar Contacto en DB').all().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        1328
+      ],
+      "id": "a3bf6d06-98ef-49d7-9d80-2270d3bdf898",
+      "name": "Contacto Nuevo?"
+    },
+    {
+      "parameters": {
+        "tableId": "contacts",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "whatsapp_id",
+              "fieldValue": "={{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        464,
+        1248
+      ],
+      "id": "6f1e7503-b095-49a9-b7a9-b33bab41fc00",
+      "name": "Crear Contacto en DB",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "baseUrl": "https://app.chatwoot.com",
+        "resource": "contact",
+        "operation": "contactCreate",
+        "name": "={{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].profile.name }}",
+        "phoneNumber": "={{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}"
+      },
+      "type": "n8n-nodes-chatwoot.chatwoot",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1136
+      ],
+      "id": "192facc1-5764-4f46-a121-5af25ceb56ed",
+      "name": "Crear contacto en chatwoot"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "contacts",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "whatsapp_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "chatwoot_conversation_id",
+              "fieldValue": "={{ $json.payload.conversations[0].id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        832,
+        1136
+      ],
+      "id": "e2a415a1-3134-4444-a3d2-728d1eb2406d",
+      "name": "Guardar ID Chatwoot en DB",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "messageCreate",
+        "conversationId": "={{ $('Crear contacto en chatwoot').item.json.payload.conversations[0].id }}",
+        "content": "\"¡Hola! Gracias por contactarnos. Adjunto nuestro PDF con información importante.\""
+      },
+      "type": "n8n-nodes-chatwoot.chatwoot",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        1136
+      ],
+      "id": "60dcde73-fb28-46c0-8323-8870ac21d0e0",
+      "name": "Enviar PDF de bienvenida"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3888,
+        1312
+      ],
+      "id": "b0124f0c-da16-41c1-88ed-32419e364980",
+      "name": "Notificar al equipo - Requiere atencion humana"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Verify": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond": {
+      "main": [
+        []
+      ]
+    },
+    "is Message?": {
+      "main": [
+        [
+          {
+            "node": "Buscar contacto en BD",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Only message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Job Result": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Job Status": {
+      "main": [
+        [
+          {
+            "node": "If Status = Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Status = Success": {
+      "main": [
+        [
+          {
+            "node": "Get Job Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Upload": {
+      "main": [
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "Get Job Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Document Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Splitter1": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get Conversation DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set_ultimo_mensaje": {
+      "main": [
+        [
+          {
+            "node": "Upload Conversation DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Conversation DB": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Conversation DB": {
+      "main": [
+        [
+          {
+            "node": "If DB is actualizada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If DB is actualizada": {
+      "main": [
+        [
+          {
+            "node": "Set Respuesta de Usuario ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Respuesta de Usuario ": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Respuesta Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Notificar al equipo - Requiere atencion humana",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar contacto en BD": {
+      "main": [
+        [
+          {
+            "node": "Contacto Nuevo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contacto Nuevo?": {
+      "main": [
+        [
+          {
+            "node": "Crear Contacto en DB",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "set_ultimo_mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear Contacto en DB": {
+      "main": [
+        [
+          {
+            "node": "Crear contacto en chatwoot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear contacto en chatwoot": {
+      "main": [
+        [
+          {
+            "node": "Guardar ID Chatwoot en DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar ID Chatwoot en DB": {
+      "main": [
+        [
+          {
+            "node": "Enviar PDF de bienvenida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar PDF de bienvenida": {
+      "main": [
+        [
+          {
+            "node": "set_ultimo_mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fb9d9e82-a100-45b1-9ec3-7b492d356c15",
+  "id": "TsNGXO5VbYYNBUaI",
+  "tags": []
+}

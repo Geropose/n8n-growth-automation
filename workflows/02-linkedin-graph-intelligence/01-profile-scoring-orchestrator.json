@@ -1,0 +1,1264 @@
+{
+  "name": "LinkedIn Profile Scoring Orchestrator",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ÉXITO\n\nPerfil procesado exitosamente:\n- Cumple mínimo de seguidores\n- Insertado en tabla personas\n- Posts scrapeados y guardados",
+        "height": 200,
+        "width": 250,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        176
+      ],
+      "id": "cec88e9c-785b-4c91-8dad-4a64bc0842c0",
+      "name": "✅ Success"
+    },
+    {
+      "parameters": {
+        "content": "## NO CUMPLE MÍNIMO\n\nPerfil NO cumple con mínimo de seguidores:\n- Se inserta con flag FALSE\n- NO se scrapean posts\n- Workflow termina aquí",
+        "height": 232,
+        "width": 250,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        272
+      ],
+      "id": "2410ca83-eac9-46ac-b496-bfa70256e189",
+      "name": "⚠️ Skipped"
+    },
+    {
+      "parameters": {
+        "content": "## ℹ️ NO HAY PERFILES\n\nNo hay perfiles pendientes de procesar en la tabla origen",
+        "height": 150,
+        "width": 250,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2144,
+        416
+      ],
+      "id": "95c25688-ece2-4ef7-807f-a2ba72d47838",
+      "name": "ℹ️ No Data"
+    },
+    {
+      "parameters": {
+        "tableId": "linkedin_interacciones",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "linkedin_post_id",
+              "fieldValue": "={{ $('Loop over interactions').item.json.post_id }}"
+            },
+            {
+              "fieldId": "reaction_type",
+              "fieldValue": "={{ $json.reactionType }}"
+            },
+            {
+              "fieldId": "actor_name",
+              "fieldValue": "={{ $json.actor.name }}"
+            },
+            {
+              "fieldId": "actor_linkedin_url",
+              "fieldValue": "={{ $json.actor.linkedinUrl }}"
+            },
+            {
+              "fieldId": "actor_linkedin_id",
+              "fieldValue": "={{ $json.actor.id }}"
+            },
+            {
+              "fieldId": "actor_position",
+              "fieldValue": "={{ $json.actor.position }}"
+            },
+            {
+              "fieldId": "post_id",
+              "fieldValue": "={{ $('Loop over interactions').item.json.id }}"
+            },
+            {
+              "fieldId": "linkedin_interaction_id",
+              "fieldValue": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2256,
+        400
+      ],
+      "id": "7163e880-7731-45fa-a9fc-f9851f87a54f",
+      "name": "Insert Posts en DB",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "offset": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        2048,
+        224
+      ],
+      "id": "ca7eed95-08d5-46ce-934d-53fb70eaede9",
+      "name": "Get Dataset (Posts)",
+      "credentials": {
+        "apifyApi": {
+          "id": "5O6VOjNLyaUr0KPM",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "S6mgSO5lezSZKi0zN",
+          "mode": "list"
+        },
+        "customBody": "={\n    \"maxItems\": 10000,\n    \"posts\": [\n        \"{{ $json.post_url }}\"\n    ]\n}",
+        "memory": 128
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        224
+      ],
+      "id": "d847ce83-00de-4e8c-a0df-7aeab344361a",
+      "name": "Scrapear Posts LinkedIn",
+      "credentials": {
+        "apifyApi": {
+          "id": "5O6VOjNLyaUr0KPM",
+          "name": "Apify account"
+        }
+      },
+      "notes": "Ejecuta el Actor de Apify para obtener los posts"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "profiles",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.profile_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "procesado",
+              "fieldValue": true
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        112
+      ],
+      "id": "acde1cd1-7f78-45aa-8b22-ee3b05309d94",
+      "name": "Marcar como Procesado",
+      "retryOnFail": false,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Marca el perfil origen como procesado para no repetirlo"
+    },
+    {
+      "parameters": {
+        "tableId": "personas",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "profile_id",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.profile_id }}"
+            },
+            {
+              "fieldId": "total_seguidores_linkedin",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.total_seguidores_linkedin }}"
+            },
+            {
+              "fieldId": "total_seguidores_instagram",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.total_seguidores_instagram }}"
+            },
+            {
+              "fieldId": "experiencias_relevantes",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.total_experiencias }}"
+            },
+            {
+              "fieldId": "wealth_estimado_min",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.wealth_estimado_min }}"
+            },
+            {
+              "fieldId": "wealth_estimado_max",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.wealth_estimado_max }}"
+            },
+            {
+              "fieldId": "digital_influence_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.digital_influence_score }}"
+            },
+            {
+              "fieldId": "wealth_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.wealth_score }}"
+            },
+            {
+              "fieldId": "mission_driven_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.mission_driven_score }}"
+            },
+            {
+              "fieldId": "average_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.average_score }}"
+            },
+            {
+              "fieldId": "cumple_minimo_seguidores",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.cumple_minimo_seguidores }}"
+            },
+            {
+              "fieldId": "activo",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.activo }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        112
+      ],
+      "id": "84de5cc5-be05-4eef-bbc6-7b853ed8f136",
+      "name": "Insert en Tabla Personas",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Inserta la persona con cumple_minimo_seguidores=TRUE"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.should_continue }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        144
+      ],
+      "id": "c40ddda6-3b87-4830-875c-16e49443bdbe",
+      "name": "¿Cumple Mínimo?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ==========================================\n// CALCULAR SCORES - CON CONFIGURACIÓN ACTUALIZADA\n// ==========================================\n\nconst items = $input.all();\n\n// 1. Separar config, experiencias y perfil\nconst configItems = items.filter(item => item.json.clave);\nconst experienceDataItem = items.find(item => item.json.años_experiencia !== undefined);\nconst profileItem = items.find(item => item.json.id && !item.json.clave && !item.json.años_experiencia);\n\nif (!profileItem) {\n  throw new Error('No se encontró el perfil en el input');\n}\nif (!experienceDataItem) {\n  throw new Error('No se encontró los datos de experiencia en el input');\n}\n\nconst profile = profileItem.json;\nconst experienceData = experienceDataItem.json;\n\n// 2. Obtener valores de configuración\nconst minFollowersLK = parseInt(\n  configItems.find(c => c.json.clave === 'min_seguidores_linkedin')?.json.valor || '1000'\n);\nconst minFollowersIG = parseInt(\n  configItems.find(c => c.json.clave === 'min_seguidores_instagram')?.json.valor || '1000'\n);\n\n// 3. Extraer métricas del perfil\nconst followersLinkedIn = profile.follower_count || 0;\nconst followersInstagram = 0; // Agregar si existe en profiles\nconst conexiones = profile.connection_count || 0;\n\n// 4. Extraer datos de experiencia\nconst añosExperiencia = experienceData.años_experiencia || 0;\nconst totalExperiencias = experienceData.total_experiencias || 0;\n\n// ==========================================\n// FUNCIONES DE CÁLCULO - ACTUALIZADAS\n// ==========================================\n\n// DIGITAL INFLUENCE (Followers)\n// low: 0-1k | ok: 1k-3k | good: 3k-10k | very good: 10k+\nfunction calculateDigitalInfluenceScore(lk, ig) {\n  if (lk >= 10000 || ig >= 7000) return 3; // very good\n  if (lk >= 3000 || ig >= 2000) return 2;  // good\n  if (lk >= 1000 || ig >= 1000) return 1;  // ok\n  return 0; // low\n}\n\n// WEALTH (Años de Experiencia)\n// low: 0-3 | ok: 3-6 | good: 6-15 | very good: 15+\nfunction calculateWealthScore(añosExp) {\n  if (añosExp >= 15) return 3; // very good\n  if (añosExp >= 6) return 2;  // good\n  if (añosExp >= 3) return 1;  // ok\n  return 0; // low\n}\n\n// MISSION DRIVEN (Total Experiencias)\n// low: 0 | ok: 1 | good: 3 | very good: 3+\nfunction calculateMissionDrivenScore(totalExp) {\n  if (totalExp >= 3) return 3; // very good (3+)\n  if (totalExp === 2) return 2; // good (ajustado para que 2 sea good)\n  if (totalExp === 1) return 1; // ok\n  return 0; // low\n}\n\n// Estimación de riqueza basada en años de experiencia\nfunction estimateWealth(wealthScore, añosExp) {\n  // Rangos basados en años de experiencia\n  if (wealthScore === 3) { // 15+ años\n    return { min: 300000, max: 1000000 };\n  }\n  if (wealthScore === 2) { // 6-15 años\n    return { min: 100000, max: 300000 };\n  }\n  if (wealthScore === 1) { // 3-6 años\n    return { min: 50000, max: 100000 };\n  }\n  return { min: 0, max: 50000 }; // 0-3 años\n}\n\n// Función auxiliar para labels de scores\nfunction getScoreLabel(score) {\n  const labels = {\n    0: 'Low',\n    1: 'Ok',\n    2: 'Good',\n    3: 'Very Good'\n  };\n  return labels[score] || 'Unknown';\n}\n\n// ==========================================\n// CALCULAR SCORES\n// ==========================================\n\nconst digitalInfluenceScore = calculateDigitalInfluenceScore(followersLinkedIn, followersInstagram);\nconst wealthScore = calculateWealthScore(añosExperiencia);\nconst missionDrivenScore = calculateMissionDrivenScore(totalExperiencias);\n\nconst averageScore = parseFloat(\n  ((digitalInfluenceScore + wealthScore + missionDrivenScore) / 3).toFixed(2)\n);\n\nconst wealthRange = estimateWealth(wealthScore, añosExperiencia);\n\n// ==========================================\n// DECISIÓN: ¿Cumple mínimo?\n// ==========================================\n\nconst cumpleMinimo = followersLinkedIn >= minFollowersLK || followersInstagram >= minFollowersIG;\n\n// ==========================================\n// RETORNAR RESULTADO COMPLETO\n// ==========================================\n\nreturn [{\n  json: {\n    // IDs\n    profile_id: profile.id,\n    \n    // Métricas base\n    total_seguidores_linkedin: followersLinkedIn,\n    total_seguidores_instagram: followersInstagram,\n    total_conexiones: conexiones,\n    años_experiencia: añosExperiencia,\n    total_experiencias: totalExperiencias,\n    fecha_inicio_carrera: experienceData.fecha_inicio_carrera,\n    \n    // Scores (0-3)\n    digital_influence_score: digitalInfluenceScore,\n    wealth_score: wealthScore,\n    mission_driven_score: missionDrivenScore,\n    average_score: averageScore,\n    \n    // Labels de scores\n    digital_influence_label: getScoreLabel(digitalInfluenceScore),\n    wealth_label: getScoreLabel(wealthScore),\n    mission_driven_label: getScoreLabel(missionDrivenScore),\n    \n    // Estimación de riqueza\n    wealth_estimado_min: wealthRange.min,\n    wealth_estimado_max: wealthRange.max,\n    \n    // Estado y decisión\n    cumple_minimo_seguidores: cumpleMinimo,\n    activo: true,\n    should_continue: cumpleMinimo,\n    decision: cumpleMinimo ? '✅ CUMPLE - Continuar' : '❌ NO CUMPLE - Terminar',\n    \n    // Info adicional para debugging\n    config_used: {\n      min_followers_linkedin: minFollowersLK,\n      min_followers_instagram: minFollowersIG\n    },\n    \n    breakdown: {\n      digital_influence: {\n        score: digitalInfluenceScore,\n        label: getScoreLabel(digitalInfluenceScore),\n        followers_lk: followersLinkedIn,\n        followers_ig: followersInstagram\n      },\n      wealth: {\n        score: wealthScore,\n        label: getScoreLabel(wealthScore),\n        años_experiencia: añosExperiencia,\n        primer_trabajo: experienceData.primer_trabajo,\n        primer_empresa: experienceData.primer_empresa\n      },\n      mission_driven: {\n        score: missionDrivenScore,\n        label: getScoreLabel(missionDrivenScore),\n        total_experiencias: totalExperiencias\n      }\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1184,
+        176
+      ],
+      "id": "1211da09-525a-487f-9c78-179661aa0753",
+      "name": "Verificar Mínimo y Calcular Scores",
+      "notes": "Verifica si cumple el mínimo de seguidores y calcula todos los KPIs"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.profile_url }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -2080,
+        256
+      ],
+      "id": "f6e45af4-6442-4335-8dd8-3665a3410b2c",
+      "name": "¿Existe Perfil?"
+    },
+    {
+      "parameters": {
+        "content": "\nAgregar actor que probe ayer que scrapea Posteos. Luego este actor que tenemos ahora nos va a scrapear ESE posteo",
+        "height": 112
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "9a720427-a328-4a9d-a8d5-e1250f0f109c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "LQQIXN9Othf8f7R5n",
+          "mode": "list",
+          "cachedResultName": "Linkedin Profile Posts Scraper [NO COOKIES] (apimaestro/linkedin-profile-posts)"
+        },
+        "customBody": "={\n    \"limit\": 4,\n    \"username\": \"{{ $('Get Perfil').first().json.profile_url }}\"\n}",
+        "timeout": 30000,
+        "memory": 128
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        208,
+        48
+      ],
+      "id": "9dcf584c-ee17-4830-8f2e-0014e327d455",
+      "name": "Scrapear Posts de un perfil",
+      "credentials": {
+        "apifyApi": {
+          "id": "5O6VOjNLyaUr0KPM",
+          "name": "Apify account"
+        }
+      },
+      "notes": "Ejecuta el Actor de Apify para obtener los posts"
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "offset": {},
+        "limit": 100
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        416,
+        48
+      ],
+      "id": "f85d93bb-50c1-4fba-9153-fae3ed37d14c",
+      "name": "Get dataset - posts",
+      "credentials": {
+        "apifyApi": {
+          "id": "5O6VOjNLyaUr0KPM",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f39bb7e-1805-4820-944f-016a1457810f",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        32
+      ],
+      "id": "2fef06d4-59bf-4223-a21d-2d0e27dc5484",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "tableId": "linkedin_posts",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "persona_id",
+              "fieldValue": "={{ $('chequeoExiste').first().json.id || $('Insert en Tabla Personas').first().json.id }}"
+            },
+            {
+              "fieldId": "post_url",
+              "fieldValue": "={{ $json.url }}"
+            },
+            {
+              "fieldId": "post_id",
+              "fieldValue": "={{ $('If').first().json.full_urn }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        32
+      ],
+      "id": "2aa0aa8f-62e6-4176-a31e-0b925bec2116",
+      "name": "Guardar Post de la persona",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1520,
+        32
+      ],
+      "id": "df975fdb-8cde-4e5a-9b76-c031c5c9fa2a",
+      "name": "Loop over interactions"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f4e5e4a7-fce0-4eb3-8db6-94bb92983dd2",
+              "leftValue": "={{ $json.post_type }}",
+              "rightValue": "=regular",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "c8a7725d-a444-4abd-820e-d8baf02302fa",
+              "leftValue": "={{ $('Get Perfil').first().json.profile_url }}",
+              "rightValue": "={{ $json.author.profile_url }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        48
+      ],
+      "id": "9cf7ad05-0239-4f85-a2ec-38d8ede6d7dd",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "tableId": "ranking_personas_cercanas",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "profile_id",
+              "fieldValue": "={{ $json.profile_id }}"
+            },
+            {
+              "fieldId": "perfil_principal",
+              "fieldValue": "={{ $json.perfil_principal }}"
+            },
+            {
+              "fieldId": "perfil_url",
+              "fieldValue": "={{ $json.perfil_url }}"
+            },
+            {
+              "fieldId": "actor_linkedin_id",
+              "fieldValue": "={{ $json.actor_linkedin_id }}"
+            },
+            {
+              "fieldId": "actor_name",
+              "fieldValue": "={{ $json.actor_name }}"
+            },
+            {
+              "fieldId": "actor_linkedin_url",
+              "fieldValue": "={{ $json.actor_linkedin_url }}"
+            },
+            {
+              "fieldId": "actor_position",
+              "fieldValue": "={{ $json.actor_position }}"
+            },
+            {
+              "fieldId": "actor_picture_url",
+              "fieldValue": "={{ $json.actor_picture_url }}"
+            },
+            {
+              "fieldId": "total_interacciones",
+              "fieldValue": "={{ $json.total_interacciones }}"
+            },
+            {
+              "fieldId": "posts_interactuados",
+              "fieldValue": "={{ $json.posts_interactuados }}"
+            },
+            {
+              "fieldId": "ultima_interaccion",
+              "fieldValue": "={{ $json.ultima_interaccion }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2512,
+        16
+      ],
+      "id": "c7606e31-17ff-4e85-8c92-afb40084a001",
+      "name": "Guardar ranking de interacciones",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "vista_ranking_personas_cercanas",
+        "limit": null,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "profile_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get Perfil').first().json.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        16
+      ],
+      "id": "c9b67982-8a0f-465a-93e6-99199ead2be5",
+      "name": "Obtengo el ranking de personas cercanas",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "posts_interactuados",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        2048,
+        16
+      ],
+      "id": "35e8f00f-760f-4f03-b6a1-9688ba35d3ea",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        2256,
+        16
+      ],
+      "id": "12e18813-4792-4bde-9a14-2ce8d08ebd25",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "experiences",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "profile_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get Perfil').item.json.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1840,
+        80
+      ],
+      "id": "1c057603-2663-4012-964a-7855747e75ed",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ==========================================\n// CALCULAR AÑOS DE EXPERIENCIA LABORAL\n// ==========================================\n\nconst items = $input.all();\n\n// 1. Obtener todas las experiencias del input\nconst experiences = items.map(item => item.json);\n\n// 2. Filtrar solo las que tienen start_date válido\nconst validExperiences = experiences.filter(exp => \n  exp.start_date && exp.start_date.year\n);\n\n// 3. Encontrar la experiencia más antigua (menor year)\nlet oldestExperience = validExperiences[0];\n\nvalidExperiences.forEach(exp => {\n  const currentYear = exp.start_date.year;\n  const currentMonth = convertMonthToNumber(exp.start_date.month);\n  \n  const oldestYear = oldestExperience.start_date.year;\n  const oldestMonth = convertMonthToNumber(oldestExperience.start_date.month);\n  \n  // Si el año es menor, o si es el mismo año pero el mes es menor\n  if (currentYear < oldestYear || \n      (currentYear === oldestYear && currentMonth < oldestMonth)) {\n    oldestExperience = exp;\n  }\n});\n\n// 4. Función para convertir mes en número\nfunction convertMonthToNumber(month) {\n  const months = {\n    'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4,\n    'May': 5, 'Jun': 6, 'Jul': 7, 'Aug': 8,\n    'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12\n  };\n  return months[month] || 1;\n}\n\n// 5. Calcular años de experiencia desde el inicio hasta hoy\nconst startYear = oldestExperience.start_date.year;\nconst startMonth = convertMonthToNumber(oldestExperience.start_date.month);\n\nconst today = new Date();\nconst currentYear = today.getFullYear();\nconst currentMonth = today.getMonth() + 1; // getMonth() retorna 0-11\n\n// Calcular diferencia en años\nlet yearsOfExperience = currentYear - startYear;\n\n// Ajustar por mes (si el mes actual es menor, resta 1 año)\nif (currentMonth < startMonth) {\n  yearsOfExperience -= 1;\n}\n\n// Calcular también los meses para más precisión\nconst monthsDifference = currentMonth - startMonth;\nconst totalMonths = (yearsOfExperience * 12) + monthsDifference;\nconst yearsExact = (totalMonths / 12).toFixed(1);\n\n// 6. Determinar el profile_id\nconst profile_id = oldestExperience.profile_id;\n\n// 7. RETORNAR\nreturn [{\n  json: {\n    profile_id: profile_id,\n    años_experiencia: yearsOfExperience,\n    años_experiencia_exactos: parseFloat(yearsExact),\n    fecha_inicio_carrera: `${oldestExperience.start_date.month} ${oldestExperience.start_date.year}`,\n    primer_trabajo: oldestExperience.title,\n    primer_empresa: oldestExperience.company,\n    total_experiencias: validExperiences.length,\n    \n    // Info para debugging\n    debug_info: {\n      oldest_experience_number: oldestExperience.experience_number,\n      start_year: startYear,\n      start_month: startMonth,\n      current_year: currentYear,\n      current_month: currentMonth\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1648,
+        80
+      ],
+      "id": "cbeeec4c-ff37-4dd9-9e03-891ad593dcb4",
+      "name": "Obtener experiencia"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "id",
+              "field2": "profile_id"
+            }
+          ]
+        },
+        "joinMode": "keepEverything",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1424,
+        224
+      ],
+      "id": "72017044-2f7d-4e3e-b673-f217447bd7c6",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -2688,
+        256
+      ],
+      "id": "40b431e6-b888-4877-896b-eea48115d031",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "profiles",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id || $json.profile_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -2432,
+        256
+      ],
+      "id": "d80fc9c7-c725-44b9-9db5-c0d9d1cc67d9",
+      "name": "Get Perfil",
+      "credentials": {
+        "supabaseApi": {
+          "id": "xAgwN9Nc7abt9Oia",
+          "name": "Supabase account"
+        }
+      },
+      "notes": "Obtiene el próximo perfil de tu tabla origen que tiene followers ya scrapeados"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4b4c32a0-ec77-4870-93e2-123f1e699dc3",
+              "leftValue": "={{  $items().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "27d0407b-cb4c-49ef-9f4b-cb1e6f8cc943",
+              "leftValue": "={{ Object.keys($json).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -576,
+        16
+      ],
+      "id": "f7dd86ef-8a38-4ba1-8965-ade63101d39f",
+      "name": "if existe"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "personas",
+        "limit": {},
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "profile_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get Perfil').first().json.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -752,
+        48
+      ],
+      "id": "f254ba8f-b00f-456a-b2bd-ba68abb11696",
+      "name": "chequeoExiste",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        2720,
+        16
+      ],
+      "id": "805ba735-019d-42d3-9c0d-8e41356c1199",
+      "name": "Limit5"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "bjC24eWNtSYqaz72",
+          "mode": "list",
+          "cachedResultName": "Scrapeo de Interactuadores - LinkedIn Graph"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        2928,
+        16
+      ],
+      "id": "220db7f8-be29-45c2-9551-9e1f18ffbd02",
+      "name": "Call 'Scrapeo de Interactuadores - LinkedIn Graph'"
+    },
+    {
+      "parameters": {
+        "tableId": "personas",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "profile_id",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.profile_id }}"
+            },
+            {
+              "fieldId": "total_seguidores_linkedin",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.total_seguidores_linkedin }}"
+            },
+            {
+              "fieldId": "total_seguidores_instagram",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.total_seguidores_instagram }}"
+            },
+            {
+              "fieldId": "experiencias_relevantes",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.total_experiencias }}"
+            },
+            {
+              "fieldId": "wealth_estimado_min",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.wealth_estimado_min }}"
+            },
+            {
+              "fieldId": "wealth_estimado_max",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.wealth_estimado_max }}"
+            },
+            {
+              "fieldId": "digital_influence_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.digital_influence_score }}"
+            },
+            {
+              "fieldId": "wealth_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.wealth_score }}"
+            },
+            {
+              "fieldId": "mission_driven_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.mission_driven_score }}"
+            },
+            {
+              "fieldId": "average_score",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.average_score }}"
+            },
+            {
+              "fieldId": "cumple_minimo_seguidores",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.cumple_minimo_seguidores }}"
+            },
+            {
+              "fieldId": "activo",
+              "fieldValue": "={{ $('¿Cumple Mínimo?').first().json.activo }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        368
+      ],
+      "id": "738a0cc0-1fd4-4d82-9620-ad7ec457bacd",
+      "name": "Insert en Tabla Personas1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Inserta la persona con cumple_minimo_seguidores=TRUE"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "id": "2014"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Get Dataset (Posts)": {
+      "main": [
+        [
+          {
+            "node": "Insert Posts en DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrapear Posts LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Get Dataset (Posts)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar como Procesado": {
+      "main": [
+        [
+          {
+            "node": "Scrapear Posts de un perfil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert en Tabla Personas": {
+      "main": [
+        [
+          {
+            "node": "Marcar como Procesado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Cumple Mínimo?": {
+      "main": [
+        [
+          {
+            "node": "chequeoExiste",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Insert en Tabla Personas1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar Mínimo y Calcular Scores": {
+      "main": [
+        [
+          {
+            "node": "¿Cumple Mínimo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Existe Perfil?": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Scrapear Posts de un perfil": {
+      "main": [
+        [
+          {
+            "node": "Get dataset - posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset - posts": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Guardar Post de la persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over interactions": {
+      "main": [
+        [
+          {
+            "node": "Obtengo el ranking de personas cercanas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scrapear Posts LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar Post de la persona": {
+      "main": [
+        [
+          {
+            "node": "Loop over interactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Posts en DB": {
+      "main": [
+        [
+          {
+            "node": "Loop over interactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar ranking de interacciones": {
+      "main": [
+        [
+          {
+            "node": "Limit5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtengo el ranking de personas cercanas": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Guardar ranking de interacciones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Obtener experiencia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener experiencia": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Verificar Mínimo y Calcular Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get Perfil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Perfil": {
+      "main": [
+        [
+          {
+            "node": "¿Existe Perfil?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if existe": {
+      "main": [
+        [
+          {
+            "node": "Scrapear Posts de un perfil",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Insert en Tabla Personas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "chequeoExiste": {
+      "main": [
+        [
+          {
+            "node": "if existe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit5": {
+      "main": [
+        [
+          {
+            "node": "Call 'Scrapeo de Interactuadores - LinkedIn Graph'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d2991ce7-5bdd-4a99-923a-87b46e82a34c",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "QXB1w9e0rYyTxc1Y",
+  "tags": []
+}

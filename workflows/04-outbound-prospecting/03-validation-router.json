@@ -1,0 +1,199 @@
+{
+  "name": "Email Validation Router (sub-workflow)",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Dv5IzcdwKw9QkuyM",
+          "mode": "list",
+          "cachedResultName": "Apollo Scrap Abstracted"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -1408,
+        800
+      ],
+      "id": "9bcafa8a-f5fb-4ae4-a805-b0a6a0028065",
+      "name": "Execute Workflow"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1198857086,
+          "mode": "list",
+          "cachedResultName": "Scrap Apollo"
+        },
+        "options": {}
+      },
+      "id": "e8045b2c-30e9-43d4-a93c-9681c0a667cd",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -1152,
+        800
+      ],
+      "name": "Obtengo los resultados de Apollo",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5bcb781a-7aef-4357-b49f-0d2e2789f2ab",
+              "leftValue": "={{$json.email || ''}}",
+              "rightValue": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -864,
+        800
+      ],
+      "id": "4cfe51fb-9dac-4bb0-b766-19dfda1ccace",
+      "name": "If - Has MAIL"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "vup2JoFLrSgfejA1",
+          "mode": "list",
+          "cachedResultName": "Flujo validacion - Tiene Mail"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -560,
+        784
+      ],
+      "id": "51cedb20-d1f6-463e-bfda-db4f59d73d77",
+      "name": "Execute Workflow - Tiene Mail"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "yeJZTAPYd8ChZSfG",
+          "mode": "list",
+          "cachedResultName": "Flujo Validacion - No tiene mail"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -560,
+        992
+      ],
+      "id": "17dae868-a55a-417c-a336-d94c92121a58",
+      "name": "Execute Workflow - No tiene mail"
+    }
+  ],
+  "connections": {
+    "Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Obtengo los resultados de Apollo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtengo los resultados de Apollo": {
+      "main": [
+        [
+          {
+            "node": "If - Has MAIL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Has MAIL": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow - Tiene Mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Execute Workflow - No tiene mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": null
+}

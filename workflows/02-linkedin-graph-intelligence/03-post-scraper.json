@@ -1,0 +1,377 @@
+{
+  "name": "LinkedIn Post Scraper",
+  "nodes": [
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "LQQIXN9Othf8f7R5n",
+          "mode": "list",
+          "cachedResultName": "Linkedin Profile Posts Scraper [NO COOKIES] (apimaestro/linkedin-profile-posts)"
+        },
+        "customBody": "={\n    \"limit\": 10,\n    \"username\": \"{{ $json.profile_url }}\"\n}",
+        "timeout": 30000,
+        "memory": 128,
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -992,
+        0
+      ],
+      "id": "08b04aa7-8339-4c1f-a05f-63807d350f91",
+      "name": "Scrapear Posts de un perfil",
+      "credentials": {
+        "apifyOAuth2Api": {
+          "id": "HEIssaNkUrN5WJ0F",
+          "name": "Apify OAuth account"
+        }
+      },
+      "notes": "Ejecuta el Actor de Apify para obtener los posts"
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "limit": 100,
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        0
+      ],
+      "id": "89b041fa-e59f-4d82-9da4-5abd2cdf095d",
+      "name": "Get dataset - posts",
+      "credentials": {
+        "apifyOAuth2Api": {
+          "id": "HEIssaNkUrN5WJ0F",
+          "name": "Apify OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "event_linkedin_posts",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "event_id",
+              "fieldValue": "={{ $('Webhook').item.json.body.eventId }}"
+            },
+            {
+              "fieldId": "profile_id",
+              "fieldValue": "={{ $('Get a row').item.json.id }}"
+            },
+            {
+              "fieldId": "post_url",
+              "fieldValue": "={{ $json.post_url }}"
+            },
+            {
+              "fieldId": "image_url",
+              "fieldValue": "={{ $json.media_url }}"
+            },
+            {
+              "fieldId": "author_name",
+              "fieldValue": "={{ $json.author_name }}"
+            },
+            {
+              "fieldId": "author_profile_url",
+              "fieldValue": "={{ $json.author_profile_url }}"
+            },
+            {
+              "fieldId": "likes_count",
+              "fieldValue": "={{ $json.likes_count }}"
+            },
+            {
+              "fieldId": "comments_count",
+              "fieldValue": "={{ $json.comments_count }}"
+            },
+            {
+              "fieldId": "post_date",
+              "fieldValue": "={{ $json.post_date }}"
+            },
+            {
+              "fieldId": "content",
+              "fieldValue": "={{ $json.content }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -16
+      ],
+      "id": "140588fa-a002-4193-8221-b2555025e784",
+      "name": "Guardar Post de la persona",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f4e5e4a7-fce0-4eb3-8db6-94bb92983dd2",
+              "leftValue": "={{ $json.post_type }}",
+              "rightValue": "=regular",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -512,
+        0
+      ],
+      "id": "3d6e0ca8-e6db-4894-b033-f8820fb91ee7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "api/linkedin-posts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2064,
+        -16
+      ],
+      "id": "10573aa6-be45-4483-af86-c400b003ae6e",
+      "name": "Webhook",
+      "webhookId": "39400e87-0374-4907-b28b-9f9382cfcf2b"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "event_participants",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.body.eventId }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1856,
+        -16
+      ],
+      "id": "f40ae181-cee4-4017-aa29-dd414a15cfc2",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "profiles",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $json.profile_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        0
+      ],
+      "id": "501e04eb-e879-476f-bc34-c5e387669b5a",
+      "name": "Get a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qVzQzLEY8N13m6SI",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {
+          "reset": false
+        }
+      },
+      "id": "2ddf0fb1-789e-49d5-80f4-2017c58c156f",
+      "name": "Iterator",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 1,
+      "position": [
+        -1616,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- Normaliza posts para Supabase ---\n// Convierte todos los posts a objetos planos con las mismas claves\n\nconst items = $input.all().map(i => i.json);\n\n// Paso 1: aplanar estructuras complejas (urn, author, stats, media, etc.)\nconst flattened = items.map(post => {\n  return {\n    full_urn: post.full_urn ?? null,\n    activity_urn: post.urn?.activity_urn ?? null,\n    share_urn: post.urn?.share_urn ?? null,\n    ugcpost_urn: post.urn?.ugcPost_urn ?? null,\n\n    post_url: post.url ?? null,\n    post_type: post.post_type ?? null,\n    post_date: post.posted_at?.date ?? null,\n    post_timestamp: post.posted_at?.timestamp ?? null,\n    post_relative: post.posted_at?.relative ?? null,\n\n    author_name: [post.author?.first_name, post.author?.last_name].filter(Boolean).join(' ') || null,\n    author_profile_url: post.author?.profile_url ?? null,\n    author_profile_picture: post.author?.profile_picture ?? null,\n    author_headline: post.author?.headline ?? null,\n    author_username: post.author?.username ?? null,\n\n    likes_count: post.stats?.like ?? 0,\n    love_count: post.stats?.love ?? 0,\n    celebrate_count: post.stats?.celebrate ?? 0,\n    support_count: post.stats?.support ?? 0,\n    funny_count: post.stats?.funny ?? 0,\n    comments_count: post.stats?.comments ?? 0,\n    reposts_count: post.stats?.reposts ?? 0,\n    total_reactions: post.stats?.total_reactions ?? 0,\n\n    media_type: post.media?.type ?? null,\n    media_url: post.media?.url ?? null,\n    media_images: post.media?.images ?? null,\n\n    article_url: post.article?.url ?? null,\n    article_title: post.article?.title ?? null,\n    article_subtitle: post.article?.subtitle ?? null,\n    article_thumbnail: post.article?.thumbnail ?? null,\n\n    pagination_token: post.pagination_token ?? null,\n\n    content: post.text ?? null,\n  };\n});\n\n// Paso 2: obtener todas las claves y forzar null en las faltantes\nconst allKeys = [...new Set(flattened.flatMap(o => Object.keys(o)))];\n\nconst normalized = flattened.map(obj => {\n  const n = {};\n  for (const key of allKeys) n[key] = obj[key] ?? null;\n  return n;\n});\n\nreturn normalized.map(n => ({ json: n }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        -16
+      ],
+      "id": "552293c8-bbe0-485d-baa4-c6556e04d726",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Scrapear Posts de un perfil": {
+      "main": [
+        [
+          {
+            "node": "Get dataset - posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset - posts": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar Post de la persona": {
+      "main": [
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Iterator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a row": {
+      "main": [
+        [
+          {
+            "node": "Scrapear Posts de un perfil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Iterator": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Guardar Post de la persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "9c207b8a-1377-4a9d-bad6-602062e214dc",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "PdE5919lq0JPZBHw",
+  "tags": []
+}

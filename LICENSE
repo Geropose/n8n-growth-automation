@@ -1,0 +1,54 @@
+MIT License
+
+Copyright (c) 2026 <YOUR FULL NAME>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Scope of this license
+
+This license covers the original work in this repository: the n8n workflow
+definitions under `workflows/`, all JavaScript contained in their Code nodes,
+the database schema they imply, the agent system prompt, and the documentation
+under `docs/`.
+
+## Third-party components
+
+No third-party source code is vendored into this repository. The workflows
+reference the following as external dependencies and hosted services, each
+governed by its own license and terms:
+
+  - n8n and its built-in nodes ......... n8n Sustainable Use License
+  - @n8n/n8n-nodes-langchain ........... n8n Sustainable Use License
+  - @apify/n8n-nodes-apify ............. Apache-2.0
+  - @mendable/n8n-nodes-firecrawl ...... MIT
+  - n8n-nodes-chatwoot ................. MIT
+  - Apify actors (apimaestro/*, harvestapi/*, code_crafter/*, compass/*)
+                                          ... proprietary, per-actor terms
+  - Apify, Clay, Hunter.io, Firecrawl, Pinecone, Google Gemini, LlamaCloud,
+    Instantly.ai, Chatwoot, Supabase, Meta WhatsApp Cloud API
+                                          ... proprietary hosted services
+
+Workflows adapted from publicly published n8n community templates were excluded
+from this repository rather than relicensed. They remain in the author's local
+`_archive/` directory, which is not published.
+
+Node package licenses are stated as of publication; verify against the current
+package metadata before redistributing.

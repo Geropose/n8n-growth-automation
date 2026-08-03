@@ -1,0 +1,700 @@
+{
+  "name": "Lead Ingest - Age Estimation Scoring",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_LEADS",
+          "mode": "list",
+          "cachedResultName": "Leads - Clay Enrichment"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Enriquecimiento"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        272
+      ],
+      "id": "8802a114-2877-4c19-b478-08f1770b1c2f",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bSwmrmlTIiuWCYjw",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "leads",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "row_number",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json.row_number }}"
+            },
+            {
+              "fieldId": "first_name",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"First Name\"] }}"
+            },
+            {
+              "fieldId": "last_name",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Last Name\"] }}"
+            },
+            {
+              "fieldId": "full_name",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Full Name\"] }}"
+            },
+            {
+              "fieldId": "linkedin_profile",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"LinkedIn Profile\"] }}"
+            },
+            {
+              "fieldId": "location",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json.Location }}"
+            },
+            {
+              "fieldId": "location_name",
+              "fieldValue": "Buenos Aires"
+            },
+            {
+              "fieldId": "country",
+              "fieldValue": "Argentina"
+            },
+            {
+              "fieldId": "job_title",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json.Title }}"
+            },
+            {
+              "fieldId": "company_name",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Company name\"] }}"
+            },
+            {
+              "fieldId": "company_domain",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Company Domain\"] }}"
+            },
+            {
+              "fieldId": "org_id",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json.Org }}"
+            },
+            {
+              "fieldId": "is_current_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Is Current - Experience\"] }}"
+            },
+            {
+              "fieldId": "start_date_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Start Date - Experience\"] || null }}"
+            },
+            {
+              "fieldId": "title_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Title - Experience\"] }}"
+            },
+            {
+              "fieldId": "company_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Company - Experience\"] }}"
+            },
+            {
+              "fieldId": "summary_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Summary - Experience\"] }}"
+            },
+            {
+              "fieldId": "locality_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Locality - Experience\"] }}"
+            },
+            {
+              "fieldId": "company_domain_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Company Domain - Experience\"] }}"
+            },
+            {
+              "fieldId": "title_latest_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Title - Latest Experience\"] }}"
+            },
+            {
+              "fieldId": "company_latest_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Company - Latest Experience\"] }}"
+            },
+            {
+              "fieldId": "org_id_latest_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"# Org Id - Latest Experience\"] }}"
+            },
+            {
+              "fieldId": "start_date_latest_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Start Date - Latest Experience\"] || null }}"
+            },
+            {
+              "fieldId": "company_domain_latest_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Company Domain - Latest Experience\"] }}"
+            },
+            {
+              "fieldId": "is_current_latest_experience",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Is Current - Latest Experience\"] }}"
+            },
+            {
+              "fieldId": "jobs_count",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"# Jobs Count\"] }}"
+            },
+            {
+              "fieldId": "degree_education",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Degree - Education\"] }}"
+            },
+            {
+              "fieldId": "grade_education",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Grade - Education\"] }}"
+            },
+            {
+              "fieldId": "field_of_study_education",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Field Of Study - Education\"] }}"
+            },
+            {
+              "fieldId": "school_name_education",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"School Name - Education\"] }}"
+            },
+            {
+              "fieldId": "start_date_education",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Start Date - Education\"] || null }}"
+            },
+            {
+              "fieldId": "end_date_education",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"End Date - Education\"] || null }}"
+            },
+            {
+              "fieldId": "activities_education",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Activities - Education\"] }}"
+            },
+            {
+              "fieldId": "title_projects",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Title - Projects\"] }}"
+            },
+            {
+              "fieldId": "summary_projects",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Summary - Projects\"] }}"
+            },
+            {
+              "fieldId": "start_date_projects",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"Start Date - Projects\"] || null }}"
+            },
+            {
+              "fieldId": "end_date_projects",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json[\"End Date - Projects\"] || null }}"
+            },
+            {
+              "fieldId": "estimated_birth_year",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json._estimated_birth_year }}"
+            },
+            {
+              "fieldId": "estimated_age",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json._estimated_age }}"
+            },
+            {
+              "fieldId": "age_label",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json._age_label }}"
+            },
+            {
+              "fieldId": "age_confidence",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json._age_confidence }}"
+            },
+            {
+              "fieldId": "age_source",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json._age_source }}"
+            },
+            {
+              "fieldId": "degree_type",
+              "fieldValue": "={{ $('Categorizacion Edad').item.json._degree_type }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        320
+      ],
+      "id": "ddf0ac45-6d27-495e-9aa7-5cbdb4800e9f",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "RojSkvrWkueKT3yS",
+          "name": "Supabase account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        944,
+        272
+      ],
+      "id": "fcceec15-752d-4ba6-964b-96aeb2b1a756",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtDayOfMonth": 16,
+              "triggerAtHour": 12
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        224
+      ],
+      "id": "4d9a145c-e774-495a-a86a-d7ce904499f3",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "27fe0d9c-3e25-49b6-9d24-b34d3e0060af",
+              "leftValue": "={{ $('Categorizacion Edad').item.json._estimated_age }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1552,
+        336
+      ],
+      "id": "038aee6c-75a4-4cca-8f4c-cf4bd02d2090",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "content": "## Obtener Leads\n",
+        "height": 560,
+        "width": 2208,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "b66038a7-aa1d-4658-b51d-a2cc982971d6",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_LEADS",
+          "mode": "list",
+          "cachedResultName": "Leads - Clay Enrichment"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Enriquecimiento"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Procesado": "true",
+            "row_number": "={{ $json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company name",
+              "displayName": "Company name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company Domain",
+              "displayName": "Company Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LinkedIn Profile",
+              "displayName": "LinkedIn Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Procesado",
+              "displayName": "Procesado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1360,
+        336
+      ],
+      "id": "08c07e3f-1e35-4f2d-a091-4e0749ed0d7e",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bSwmrmlTIiuWCYjw",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "96aa0382-76fe-4274-b4d2-f84374ac6384",
+              "leftValue": "={{ $json.Procesado }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        288
+      ],
+      "id": "1e3c2d32-a453-44d5-987d-d35ebdda0745",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        320
+      ],
+      "id": "a28f78b0-1b52-4ea6-961a-7755977be0f2",
+      "name": "Wait",
+      "webhookId": "851b582a-de1c-4958-9851-e10d363e2e17"
+    },
+    {
+      "parameters": {
+        "content": "## Filtrar Datos de Clay a Supabase\n",
+        "height": 432,
+        "width": 656,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "d7e38765-df1c-4794-af0c-29418f817832",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        32,
+        352
+      ],
+      "id": "1556cd5f-bf42-4ddb-a4b6-3796aa3ddfab",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// N8N Code Node — Estimador de edad desde datos de LinkedIn/Clay\n// v5 — Cambios respecto a v4:\n//   - Fix fechas de proyectos truncadas (YYYY-MM → YYYY-MM-DDT00:00:00.000Z)\n// ============================================================\n\nconst CURRENT_YEAR = 2026;\nconst MAX_AGE_THRESHOLD = 50;\nconst REVIEW_MARGIN = 5;\n\n// --- Categorías de títulos ---\nconst UNDERGRADUATE_KEYWORDS = [\n  'licenciatura', 'licenciado', 'licenciada',\n  'ingeniería', 'ingeniero', 'ingeniera',\n  'contador', 'contadora', 'contador publico', 'contador público',\n  'abogacía', 'abogado', 'abogada',\n  'relaciones del trabajo', 'relaciones laborales',\n  'profesorado',\n  'tecnicatura', 'tec.', 'técnico', 'tecnico', 'técnica',\n  'bachelor', 'bs', 'ba', 'b.s.', 'b.a.',\n  'undergraduate', 'grado',\n  'comunicación social',\n  'psicología', 'psicologia',\n  'administración de empresas', 'administración', 'administracion',\n  'medicina', 'arquitectura', 'diseño',\n  'economía', 'economics',\n  'gestión de recursos humanos',\n  'marketing', 'comercialización',\n  'sistemas', 'informática', 'informatica',\n];\n\nconst POSTGRADUATE_KEYWORDS = [\n  'mba', 'master', 'maestría', 'maestria', \"master's\",\n  'diplomado', 'diploma',\n  'posgrado', 'postgrado', 'postgraduate',\n  'especialización', 'especializacion',\n  'doctorado', 'phd', 'ph.d.',\n  'magister', 'magíster',\n];\n\n// ==========================\n// NORMALIZADOR DE UNICODE\n// ==========================\n\nfunction normalizeUnicode(text) {\n  if (!text) return '';\n\n  const ranges = [\n    { start: 0x1D400, end: 0x1D419, base: 'A'.charCodeAt(0) },\n    { start: 0x1D41A, end: 0x1D433, base: 'a'.charCodeAt(0) },\n    { start: 0x1D7CE, end: 0x1D7D7, base: '0'.charCodeAt(0) },\n    { start: 0x1D434, end: 0x1D44D, base: 'A'.charCodeAt(0) },\n    { start: 0x1D44E, end: 0x1D467, base: 'a'.charCodeAt(0) },\n    { start: 0x1D468, end: 0x1D481, base: 'A'.charCodeAt(0) },\n    { start: 0x1D482, end: 0x1D49B, base: 'a'.charCodeAt(0) },\n    { start: 0x1D5A0, end: 0x1D5B9, base: 'A'.charCodeAt(0) },\n    { start: 0x1D5BA, end: 0x1D5D3, base: 'a'.charCodeAt(0) },\n    { start: 0x1D5D4, end: 0x1D5ED, base: 'A'.charCodeAt(0) },\n    { start: 0x1D5EE, end: 0x1D607, base: 'a'.charCodeAt(0) },\n    { start: 0x1D7EC, end: 0x1D7F5, base: '0'.charCodeAt(0) },\n    { start: 0x1D608, end: 0x1D621, base: 'A'.charCodeAt(0) },\n    { start: 0x1D622, end: 0x1D63B, base: 'a'.charCodeAt(0) },\n    { start: 0x1D63C, end: 0x1D655, base: 'A'.charCodeAt(0) },\n    { start: 0x1D656, end: 0x1D66F, base: 'a'.charCodeAt(0) },\n    { start: 0x1D670, end: 0x1D689, base: 'A'.charCodeAt(0) },\n    { start: 0x1D68A, end: 0x1D6A3, base: 'a'.charCodeAt(0) },\n    { start: 0x1D7F6, end: 0x1D7FF, base: '0'.charCodeAt(0) },\n    { start: 0x1D7D8, end: 0x1D7E1, base: '0'.charCodeAt(0) },\n  ];\n\n  let result = '';\n  for (const char of text) {\n    const cp = char.codePointAt(0);\n    let replaced = false;\n    for (const range of ranges) {\n      if (cp >= range.start && cp <= range.end) {\n        result += String.fromCharCode(range.base + (cp - range.start));\n        replaced = true;\n        break;\n      }\n    }\n    if (!replaced) result += char;\n  }\n  return result;\n}\n\n// ==========================\n// FUNCIONES AUXILIARES\n// ==========================\n\nfunction extractYearFromDate(dateStr) {\n  if (!dateStr) return null;\n  const match = String(dateStr).match(/(\\d{4})/);\n  return match ? parseInt(match[1]) : null;\n}\n\nfunction classifyDegree(degree, grade, fieldOfStudy) {\n  const text = `${degree || ''} ${grade || ''} ${fieldOfStudy || ''}`.toLowerCase().trim();\n  if (!text) return 'unknown';\n\n  for (const keyword of POSTGRADUATE_KEYWORDS) {\n    if (text.includes(keyword)) return 'postgraduate';\n  }\n  for (const keyword of UNDERGRADUATE_KEYWORDS) {\n    if (text.includes(keyword)) return 'undergraduate';\n  }\n\n  if (text.length > 2) return 'undergraduate';\n  return 'unknown';\n}\n\n// ==========================\n// FIX FECHAS TRUNCADAS\n// ==========================\n// Convierte \"2025-07\" → \"2025-07-01T00:00:00.000Z\"\n// Deja intactas las fechas completas y los valores vacíos/null\n\nfunction fixTruncatedDate(val) {\n  if (!val || typeof val !== 'string') return val;\n  const trimmed = val.trim();\n  if (trimmed === '') return val;\n  if (/^\\d{4}-\\d{2}$/.test(trimmed)) {\n    return trimmed + '-01T00:00:00.000Z';\n  }\n  return val;\n}\n\n// ==========================\n// EXTRACTOR DE AÑOS DE EXPERIENCIA DESDE BIO\n// ==========================\n\nfunction extractExperienceYearsFromText(text) {\n  if (!text) return null;\n\n  const normalized = normalizeUnicode(text);\n\n  const esMatch = normalized.match(/(?:m[aá]s de\\s+|alrededor de\\s+|cerca de\\s+|sobre\\s+)?(\\d{1,2})\\s*a[nñ]os?\\s+(?:de experiencia|de trayectoria|de carrera|trabajando|en el? [aá]rea|en rrhh|en recursos|de antig[uü]edad|liderando|gestionando|dedicad)/i);\n  if (esMatch) {\n    const years = parseInt(esMatch[1]);\n    if (years >= 5 && years <= 50) return years;\n  }\n\n  const enMatch = normalized.match(/(?:over\\s+|more than\\s+)?(\\d{1,2})\\+?\\s*years?\\s+(?:of experience|of career|in the|working|of track)/i);\n  if (enMatch) {\n    const years = parseInt(enMatch[1]);\n    if (years >= 5 && years <= 50) return years;\n  }\n\n  return null;\n}\n\nfunction extractAgeFromText(text) {\n  if (!text) return null;\n\n  const normalized = normalizeUnicode(text);\n\n  // --- PRIORIDAD 1: Año de nacimiento explícito ---\n  const birthYearMatch = normalized.match(/(?:nac[ií]|born|nacido|nacida)\\s+en\\s+(\\d{4})/i);\n  if (birthYearMatch) {\n    const year = parseInt(birthYearMatch[1]);\n    if (year >= 1940 && year <= 2010) {\n      return { birthYear: year, source: 'bio_birth_year' };\n    }\n  }\n\n  const bornInMatch = normalized.match(/born\\s+in\\s+(\\d{4})/i);\n  if (bornInMatch) {\n    const year = parseInt(bornInMatch[1]);\n    if (year >= 1940 && year <= 2010) {\n      return { birthYear: year, source: 'bio_birth_year' };\n    }\n  }\n\n  // --- PRIORIDAD 2: Año de graduación en bio ---\n  const gradMatch = normalized.match(/(?:graduad[oa]|gradu[ée]|graduated|egresad[oa]|egres[ée]|recibid[oa])\\s+en\\s+(\\d{4})/i);\n  if (gradMatch) {\n    const gradYear = parseInt(gradMatch[1]);\n    if (gradYear >= 1970 && gradYear <= CURRENT_YEAR) {\n      return { birthYear: gradYear - 23, source: 'bio_graduation_year' };\n    }\n  }\n\n  // --- PRIORIDAD 3: Edad explícita (CON EXCLUSIONES) ---\n  const ageMatch = normalized.match(/(?:tengo\\s+)?(\\d{1,2})\\s*(?:años|years?\\s*old)/i);\n  if (ageMatch) {\n    const age = parseInt(ageMatch[1]);\n    const fullMatch = ageMatch[0];\n    const matchIndex = ageMatch.index;\n    const textAfterMatch = normalized.substring(matchIndex + fullMatch.length, matchIndex + fullMatch.length + 30).toLowerCase();\n\n    const FALSE_POSITIVE_WORDS = [\n      'de experiencia', 'de trayectoria', 'de carrera',\n      'trabajando', 'en el', 'en la', 'de trabajo',\n      'de antigüedad', 'de antiguedad', 'liderando',\n      'en rrhh', 'en recursos', 'en el area', 'en el área',\n      'de desempeño', 'de desempeno',\n      'dedicad', 'gestionando', 'desarrollando',\n      'en consultor', 'en la industria', 'en el rubro',\n      'of experience', 'of career', 'in the',\n    ];\n\n    const isFalsePositive = FALSE_POSITIVE_WORDS.some(word =>\n      textAfterMatch.trimStart().startsWith(word)\n    );\n\n    if (!isFalsePositive && age >= 18 && age <= 80) {\n      return { birthYear: CURRENT_YEAR - age, source: 'bio_explicit_age' };\n    }\n  }\n\n  // --- PRIORIDAD 4: \"| 26 |\" en headline ---\n  const standaloneAgeMatch = normalized.match(/\\|\\s*(\\d{2})\\s*\\|/);\n  if (standaloneAgeMatch) {\n    const age = parseInt(standaloneAgeMatch[1]);\n    if (age >= 18 && age <= 70) {\n      return { birthYear: CURRENT_YEAR - age, source: 'bio_standalone_age' };\n    }\n  }\n\n  return null;\n}\n\nfunction calculateConfidence(source, degreeType) {\n  switch (source) {\n    case 'bio_birth_year':           return 'ALTA';\n    case 'bio_explicit_age':         return 'ALTA';\n    case 'bio_graduation_year':      return 'ALTA';\n    case 'bio_standalone_age':       return 'MEDIA';\n    case 'bio_experience_years':     return 'MEDIA';\n    case 'experience_override':      return 'MEDIA';\n    case 'jobs_count_override':      return 'BAJA';\n    case 'education':\n      return degreeType === 'undergraduate' ? 'MEDIA' : 'BAJA';\n    case 'education_start':          return 'BAJA';\n    case 'experience':               return 'BAJA';\n    default:                         return 'NINGUNA';\n  }\n}\n\nfunction classifyAge(estimatedAge) {\n  if (estimatedAge === null) return 'DESCONOCIDO';\n  if (estimatedAge < MAX_AGE_THRESHOLD) return '✅ MENOR_50';\n  if (estimatedAge <= MAX_AGE_THRESHOLD + REVIEW_MARGIN) return '⚠️ REVISAR';\n  return '❌ MAYOR_50';\n}\n\n// ==========================\n// LÓGICA PRINCIPAL\n// ==========================\n\nfunction estimateAge(item) {\n  const summary      = item.json[\"Summary\"] || '';\n  const headline     = item.json[\"Headline\"] || '';\n  const title        = item.json[\"Title\"] || '';\n  const degree       = item.json[\"Degree - Education\"] || '';\n  const endDateEdu   = item.json[\"End Date - Education\"] || '';\n  const startDateEdu = item.json[\"Start Date - Education\"] || '';\n  const grade        = item.json[\"Grade - Education\"] || '';\n  const fieldOfStudy = item.json[\"Field Of Study - Education\"] || '';\n  const startDateExp = item.json[\"Start Date - Experience\"] || '';\n  const fullName     = item.json[\"Full Name\"] || '';\n  const jobsCount    = item.json[\"# Jobs Count\"] || 0;\n\n  let birthYear = null;\n  let source = 'none';\n  let degreeType = 'unknown';\n\n  // --- PASO 1: Buscar en Summary, Headline y Title ---\n  const textToScan = `${summary} ${headline} ${title}`;\n  const bioResult = extractAgeFromText(textToScan);\n  if (bioResult) {\n    birthYear = bioResult.birthYear;\n    source = bioResult.source;\n  }\n\n  // --- PASO 2: Estimar por educación (fecha de fin) ---\n  if (!birthYear) {\n    const eduEndYear = extractYearFromDate(endDateEdu);\n    const eduStartYear = extractYearFromDate(startDateEdu);\n    degreeType = classifyDegree(degree, grade, fieldOfStudy);\n\n    if (eduEndYear) {\n      switch (degreeType) {\n        case 'undergraduate':\n          birthYear = eduEndYear - 23;\n          source = 'education';\n          break;\n        case 'postgraduate':\n          birthYear = eduEndYear - 30;\n          source = 'education';\n          break;\n        default:\n          birthYear = eduEndYear - 23;\n          source = 'education';\n          degreeType = 'assumed_undergraduate';\n          break;\n      }\n    }\n    // Si solo hay fecha de INICIO\n    else if (eduStartYear) {\n      if (degreeType === 'undergraduate' || degreeType === 'unknown') {\n        birthYear = eduStartYear - 18;\n        source = 'education_start';\n      } else {\n        birthYear = eduStartYear - 25;\n        source = 'education_start';\n      }\n    }\n  }\n\n  // --- PASO 3: Validación cruzada con duración de carrera ---\n  if (source === 'education' && degreeType === 'assumed_undergraduate') {\n    const eduStartYear = extractYearFromDate(startDateEdu);\n    const eduEndYear = extractYearFromDate(endDateEdu);\n    if (eduStartYear && eduEndYear) {\n      const duration = eduEndYear - eduStartYear;\n      if (duration >= 4 && duration <= 7) {\n        degreeType = 'undergraduate (confirmed by duration)';\n      }\n    }\n  }\n\n  // --- PASO 4: Experiencia laboral (último recurso) ---\n  if (!birthYear) {\n    const expYear = extractYearFromDate(startDateExp);\n    if (expYear) {\n      birthYear = expYear - 25;\n      source = 'experience';\n    }\n  }\n\n  // --- PASO 5: SANITY CHECK — detectar contradicciones ---\n  if (birthYear) {\n    let estimatedAge = CURRENT_YEAR - birthYear;\n    const firstJobYear = extractYearFromDate(startDateExp);\n    const careerYears = firstJobYear ? (CURRENT_YEAR - firstJobYear) : 0;\n\n    // 5a: \"X años de experiencia\" mencionados en la bio\n    const bioExpYears = extractExperienceYearsFromText(textToScan);\n    if (bioExpYears && (bioExpYears + 22) > estimatedAge) {\n      birthYear = CURRENT_YEAR - (bioExpYears + 22);\n      estimatedAge = CURRENT_YEAR - birthYear;\n      source = 'bio_experience_years';\n      degreeType = 'sanity_check_corrected';\n    }\n\n    // 5b: Si la edad estimada es menor que los años de carrera + 18\n    if (careerYears > 0 && estimatedAge < (careerYears + 18)) {\n      birthYear = CURRENT_YEAR - (careerYears + 22);\n      estimatedAge = CURRENT_YEAR - birthYear;\n      source = 'experience_override';\n      degreeType = 'sanity_check_corrected';\n    }\n\n    // 5c: Si tiene muchos trabajos pero la edad calculada es muy baja\n    if (jobsCount >= 14 && estimatedAge < 35) {\n      birthYear = CURRENT_YEAR - (careerYears > 0 ? careerYears + 22 : 40);\n      estimatedAge = CURRENT_YEAR - birthYear;\n      source = 'jobs_count_override';\n      degreeType = 'sanity_check_corrected';\n    } else if (jobsCount >= 10 && estimatedAge < 30) {\n      birthYear = CURRENT_YEAR - (careerYears > 0 ? careerYears + 22 : 35);\n      estimatedAge = CURRENT_YEAR - birthYear;\n      source = 'jobs_count_override';\n      degreeType = 'sanity_check_corrected';\n    }\n  }\n\n  // --- PASO 6: FIX FECHAS DE PROYECTOS TRUNCADAS ---\n  const fixedData = { ...item.json };\n  fixedData[\"Start Date - Projects\"] = null;\n  fixedData[\"End Date - Projects\"] = null;\n\n  // --- RESULTADO ---\n  const estimatedAge = birthYear ? CURRENT_YEAR - birthYear : null;\n  const confidence = calculateConfidence(source, degreeType);\n  const label = classifyAge(estimatedAge);\n\n  return {\n    ...fixedData,\n    _estimated_birth_year: birthYear,\n    _estimated_age: estimatedAge,\n    _age_label: label,\n    _age_confidence: confidence,\n    _age_source: source,\n    _degree_type: degreeType,\n  };\n}\n\n// ==========================\n// EJECUCIÓN EN N8N\n// ==========================\n\nconst results = $input.all().map(item => ({\n  json: estimateAge(item),\n}));\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        336
+      ],
+      "id": "0d67a9c4-3c3f-4ca5-8bd6-8277b67eed84",
+      "name": "Categorizacion Edad"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        512,
+        272
+      ],
+      "id": "b4d08b5c-7422-497f-adb1-3777f2960896",
+      "name": "Limit - 310"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Limit - 310",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Categorizacion Edad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "Categorizacion Edad": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit - 310": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "583c99ee-1e0c-41ee-aee3-f5020744b244",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "HKszGhUy3CYPxDR9v1TIC",
+  "tags": []
+}

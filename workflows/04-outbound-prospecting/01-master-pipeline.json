@@ -1,0 +1,4766 @@
+{
+  "name": "Outbound Prospecting - Master Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "id": "56a6dc66-c92b-4e4e-860f-2834dd672f47",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -3152,
+        768
+      ],
+      "name": "Loop",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "offset": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -2768,
+        944
+      ],
+      "id": "3ba4aab1-cdd0-4937-9d85-7307151b6b10",
+      "name": "Get dataset items",
+      "credentials": {
+        "apifyApi": {
+          "id": "fJgsUcvDYJfEwykd",
+          "name": "Apify account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1198857086,
+          "mode": "list",
+          "cachedResultName": "Scrap Apollo"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_status": "={{ $json.email_status || '' }}",
+            "twitter_url": "={{ $json.twitter_url || '' }}",
+            "linkedin_url": "={{ $json.linkedin_url || '' }}",
+            "organization_name": "={{ $json.organization?.name || '' }}",
+            "id": "={{ $json.id }}",
+            "first_name": "={{ $json.first_name }}",
+            "last_name": "={{ $json.last_name }}",
+            "name": "={{ $json.name }}",
+            "title": "={{ $json.title }}",
+            "photo_url": "={{ $json.photo_url }}",
+            "github_url": "={{ $json.github_url }}",
+            "facebook_url": "={{ $json.facebook_url }}",
+            "extrapolated_email_confidence": "={{ $json.extrapolated_email_confidence }}",
+            "headline": "={{ $json.headline }}",
+            "email": "={{ $json.email }}",
+            "organization_id": "={{ $json.organization_id }}",
+            "employment_history": "={{ $json.employment_history }}",
+            "state": "={{ $json.state }}",
+            "city": "={{ $json.city }}",
+            "country": "={{ $json.country }}",
+            "organization": "={{ $json.organization }}",
+            "departments": "={{ $json.departments }}",
+            "subdepartments": "={{ $json.subdepartments }}",
+            "seniority": "={{ $json.seniority }}",
+            "functions": "={{ $json.functions }}",
+            "intent_strength": "={{ $json.intent_strength }}",
+            "show_intent": "={{ $json.show_intent }}",
+            "email_domain_catchall": "={{ $json.email_domain_catchall }}",
+            "personal_emails": "={{ $json.personal_emails }}",
+            "organization_website_url": "={{ $json.organization_website_url }}",
+            "organization_linkedin_url": "={{ $json.organization_linkedin_url }}",
+            "organization_founded_year": "={{ $json.organization_founded_year }}",
+            "organization_market_cap": "={{ $json.organization_market_cap }}",
+            "organization_logo_url": "={{ $json.organization_logo_url }}",
+            "organization_linkedin_uid": "={{ $json.organization_linkedin_uid }}",
+            "organization_primary_domain": "={{ $json.organization_primary_domain }}",
+            "organization_phone": "={{ $json.organization_phone }}",
+            "organization_twitter_url": "={{ $json.organization_twitter_url }}",
+            "organization_facebook_url": "={{ $json.organization_facebook_url }}",
+            "industry": "={{ $json.industry }}",
+            "estimated_num_employees": "={{ $json.estimated_num_employees }}",
+            "keywords": "={{ $json.keywords }}",
+            "organization_seo_description": "={{ $json.organization_seo_description }}",
+            "organization_short_description": "={{ $json.organization_short_description }}",
+            "organization_annual_revenue": "={{ $json.organization_annual_revenue }}",
+            "organization_annual_revenue_printed": "={{ $json.organization_annual_revenue_printed }}",
+            "organization_total_funding": "={{ $json.organization_total_funding }}",
+            "organization_total_funding_printed": "={{ $json.organization_total_funding_printed }}",
+            "organization_technologies": "={{ $json.organization_technologies }}",
+            "organization_raw_address": "={{ $json.organization_raw_address }}",
+            "organization_street_address": "={{ $json.organization_street_address }}",
+            "organization_city": "={{ $json.organization_city }}",
+            "organization_state": "={{ $json.organization_state }}",
+            "organization_country": "={{ $json.organization_country }}",
+            "organization_postal_code": "={{ $json.organization_postal_code }}",
+            "_id": "={{ $json.employment_history[0]._id }}",
+            "created_at": "={{ $json.employment_history[0].created_at }}",
+            "current": "={{ $json.employment_history[0].current }}",
+            "degree": "={{ $json.employment_history[0].degree }}",
+            "description": "={{ $json.employment_history[0].description }}",
+            "emails": "={{ $json.employment_history[0].emails }}",
+            "end_date": "={{ $json.employment_history[0].end_date }}",
+            "grade_level": "={{ $json.employment_history[0].grade_level }}",
+            "kind": "={{ $json.employment_history[0].kind }}",
+            "major": "={{ $json.employment_history[0].major }}",
+            "raw_address": "={{ $json.employment_history[0].raw_address }}",
+            "start_date": "={{ $json.employment_history[0].start_date }}",
+            "updated_at": "={{ $json.employment_history[0].updated_at }}",
+            "key": "={{ $json.employment_history[0].key }}",
+            "website_url": "={{ $json.organization.website_url }}",
+            "blog_url": "={{ $json.organization.blog_url }}",
+            "angellist_url": "={{ $json.organization.angellist_url }}",
+            "primary_phone": "={{ $json.organization.primary_phone }}",
+            "languages": "={{ $json.organization.languages }}",
+            "alexa_ranking": "={{ $json.organization.alexa_ranking }}",
+            "phone": "={{ $json.organization.phone }}",
+            "linkedin_uid": "={{ $json.organization.linkedin_uid }}",
+            "founded_year": "={{ $json.organization.founded_year }}",
+            "publicly_traded_symbol": "={{ $json.organization.publicly_traded_symbol }}",
+            "publicly_traded_exchange": "={{ $json.organization.publicly_traded_exchange }}",
+            "logo_url": "={{ $json.organization.logo_url }}",
+            "crunchbase_url": "={{ $json.organization.crunchbase_url }}",
+            "primary_domain": "={{ $json.organization.primary_domain }}",
+            "sic_codes": "={{ $json.organization.sic_codes }}",
+            "naics_codes": "={{ $json.organization.naics_codes }}",
+            "sanitized_phone": "={{ $json.organization.sanitized_phone }}",
+            "organization_headcount_six_month_growth": "={{ $json.organization.organization_headcount_six_month_growth }}",
+            "organization_headcount_twelve_month_growth": "={{ $json.organization.organization_headcount_twelve_month_growth }}",
+            "organization_headcount_twenty_four_month_growth": "={{ $json.organization.organization_headcount_twenty_four_month_growth }}",
+            "industries": "={{ $json.organization.industry }}",
+            "secondary_industries": "={{ $json.organization.secondary_industries }}",
+            "street_address": "={{ $json.organization.street_address }}",
+            "postal_code": "={{ $json.organization.postal_code }}",
+            "sanitized_number": "={{ $json.organization.primary_phone.sanitized_number }}",
+            "number": "={{ $json.organization.primary_phone.number }}",
+            "source": "={{ $json.organization.primary_phone.source }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "photo_url",
+              "displayName": "photo_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "twitter_url",
+              "displayName": "twitter_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "github_url",
+              "displayName": "github_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "facebook_url",
+              "displayName": "facebook_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "extrapolated_email_confidence",
+              "displayName": "extrapolated_email_confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "headline",
+              "displayName": "headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_id",
+              "displayName": "organization_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "employment_history",
+              "displayName": "employment_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization",
+              "displayName": "organization",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "departments",
+              "displayName": "departments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "subdepartments",
+              "displayName": "subdepartments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "seniority",
+              "displayName": "seniority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "functions",
+              "displayName": "functions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "intent_strength",
+              "displayName": "intent_strength",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "show_intent",
+              "displayName": "show_intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email_domain_catchall",
+              "displayName": "email_domain_catchall",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "personal_emails",
+              "displayName": "personal_emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_website_url",
+              "displayName": "organization_website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_linkedin_url",
+              "displayName": "organization_linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_founded_year",
+              "displayName": "organization_founded_year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_market_cap",
+              "displayName": "organization_market_cap",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_logo_url",
+              "displayName": "organization_logo_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_linkedin_uid",
+              "displayName": "organization_linkedin_uid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_primary_domain",
+              "displayName": "organization_primary_domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_phone",
+              "displayName": "organization_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_twitter_url",
+              "displayName": "organization_twitter_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_facebook_url",
+              "displayName": "organization_facebook_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "industry",
+              "displayName": "industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estimated_num_employees",
+              "displayName": "estimated_num_employees",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "keywords",
+              "displayName": "keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_seo_description",
+              "displayName": "organization_seo_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_short_description",
+              "displayName": "organization_short_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_annual_revenue",
+              "displayName": "organization_annual_revenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_annual_revenue_printed",
+              "displayName": "organization_annual_revenue_printed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_total_funding",
+              "displayName": "organization_total_funding",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_total_funding_printed",
+              "displayName": "organization_total_funding_printed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_technologies",
+              "displayName": "organization_technologies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_raw_address",
+              "displayName": "organization_raw_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_street_address",
+              "displayName": "organization_street_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_city",
+              "displayName": "organization_city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_state",
+              "displayName": "organization_state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_country",
+              "displayName": "organization_country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_postal_code",
+              "displayName": "organization_postal_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "_id",
+              "displayName": "_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "current",
+              "displayName": "current",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "degree",
+              "displayName": "degree",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "emails",
+              "displayName": "emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "end_date",
+              "displayName": "end_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "grade_level",
+              "displayName": "grade_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "major",
+              "displayName": "major",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "raw_address",
+              "displayName": "raw_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "start_date",
+              "displayName": "start_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "blog_url",
+              "displayName": "blog_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "angellist_url",
+              "displayName": "angellist_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "primary_phone",
+              "displayName": "primary_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "languages",
+              "displayName": "languages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "alexa_ranking",
+              "displayName": "alexa_ranking",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linkedin_uid",
+              "displayName": "linkedin_uid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "founded_year",
+              "displayName": "founded_year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "publicly_traded_symbol",
+              "displayName": "publicly_traded_symbol",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "publicly_traded_exchange",
+              "displayName": "publicly_traded_exchange",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "logo_url",
+              "displayName": "logo_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "crunchbase_url",
+              "displayName": "crunchbase_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "primary_domain",
+              "displayName": "primary_domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sic_codes",
+              "displayName": "sic_codes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "naics_codes",
+              "displayName": "naics_codes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sanitized_phone",
+              "displayName": "sanitized_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_headcount_six_month_growth",
+              "displayName": "organization_headcount_six_month_growth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_headcount_twelve_month_growth",
+              "displayName": "organization_headcount_twelve_month_growth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organization_headcount_twenty_four_month_growth",
+              "displayName": "organization_headcount_twenty_four_month_growth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "secondary_industries",
+              "displayName": "secondary_industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "street_address",
+              "displayName": "street_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "postal_code",
+              "displayName": "postal_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "number",
+              "displayName": "number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sanitized_number",
+              "displayName": "sanitized_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "87808284-4818-490d-b324-6ecc8a400aeb",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -2560,
+        1008
+      ],
+      "name": "Guardo Info Scrapeada de Apollo",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "jljBwyyQakqrL1wae",
+          "mode": "list",
+          "cachedResultName": "🔥Apollo Scraper - Scrape upto 50k Leads (code_crafter/apollo-io-scraper)"
+        },
+        "customBody": "{\n    \"activateBrowserHeadfullMode\": true,\n    \"cleanOutput\": false,\n    \"getEmails\": true,\n    \"getMobileNumbers\": true,\n    \"maxPages\": 1,\n    \"method\": \"GET\",\n    \"pageNavigationTimeoutMs\": 60000,\n    \"proxyConfiguration\": {\n        \"useApifyProxy\": true\n    },\n    \"startPage\": 1,\n    \"url\": \"https://app.apollo.io/#/people?personTitles[]=director&personLocations[]=Mexico&sortAscending=false&sortByField=%5Bnone%5D&qKeywords=Harvard%20University&page=1\",\n    \"waitForEmailsAndMobileNumbers\": true\n}",
+        "timeout": 120000,
+        "memory": 4096
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -2960,
+        864
+      ],
+      "id": "83125454-5c34-436b-b0b7-d4817199934b",
+      "name": "Ejecutar Actor de Apollo",
+      "credentials": {
+        "apifyApi": {
+          "id": "fJgsUcvDYJfEwykd",
+          "name": "Apify account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -2368,
+        1072
+      ],
+      "id": "07409c84-0cff-48ae-b805-10b4054a7b6c",
+      "name": "Espera - Para no floodear Apollo",
+      "webhookId": "504ef457-65f6-4254-9121-4dfae1ac7c8a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.email_status_verification }}",
+              "rightValue": "deliverable",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "0d7202a2-4ff5-493b-8f97-ab419e4f61c3"
+            },
+            {
+              "id": "a5b95bb5-a6ce-4165-9c3c-530b567c6c25",
+              "leftValue": "={{ $json.email_status_verification }}",
+              "rightValue": "accept_all",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "d08abbf5-516f-4b9f-8150-5aa2906924cd",
+              "leftValue": "={{ $json.email_status_verification }}",
+              "rightValue": "valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "0f3255e0-0ac2-4f3c-9231-219bbe56a8b6",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        576
+      ],
+      "name": "If - Mail aceptado"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.hunter.io/v2/email-verifier?email={{ $json.email }}&api_key={{ $env.HUNTER_API_KEY }}",
+        "options": {}
+      },
+      "id": "a25bfc95-f48b-412d-9905-7aa7a2c85f69",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        -864,
+        784
+      ],
+      "name": "HTTP Request - Hunter IO",
+      "alwaysOutputData": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "email",
+        "options": {}
+      },
+      "id": "d22b29bc-1644-4f55-82ef-d081c4f339b3",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        -1600,
+        640
+      ],
+      "name": "Borrar Mails Duplicados"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 433326357,
+          "mode": "list",
+          "cachedResultName": "Emails No validos"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_status": "={{ $json.email_status || '' }}",
+            "twitter_url": "={{ $json.twitter_url || '' }}",
+            "linkedin_url": "={{ $json.linkedin_url || '' }}",
+            "organization_name": "={{ $json.organization?.name || '' }}",
+            "id": "={{ $json.id }}",
+            "first_name": "={{ $json.first_name }}",
+            "last_name": "={{ $json.last_name }}",
+            "name": "={{ $json.name }}",
+            "title": "={{ $json.title }}",
+            "photo_url": "={{ $json.photo_url }}",
+            "github_url": "={{ $json.github_url }}",
+            "facebook_url": "={{ $json.facebook_url }}",
+            "extrapolated_email_confidence": "={{ $json.extrapolated_email_confidence }}",
+            "headline": "={{ $json.headline }}",
+            "email": "={{ $json.email }}",
+            "organization_id": "={{ $json.organization_id }}",
+            "employment_history": "={{ $json.employment_history }}",
+            "state": "={{ $json.state }}",
+            "city": "={{ $json.city }}",
+            "country": "={{ $json.country }}",
+            "organization": "={{ $json.organization }}",
+            "departments": "={{ $json.departments }}",
+            "subdepartments": "={{ $json.subdepartments }}",
+            "seniority": "={{ $json.seniority }}",
+            "functions": "={{ $json.functions }}",
+            "intent_strength": "={{ $json.intent_strength }}",
+            "show_intent": "={{ $json.show_intent }}",
+            "email_domain_catchall": "={{ $json.email_domain_catchall }}",
+            "personal_emails": "={{ $json.personal_emails }}",
+            "organization_website_url": "={{ $json.organization_website_url }}",
+            "organization_linkedin_url": "={{ $json.organization_linkedin_url }}",
+            "organization_founded_year": "={{ $json.organization_founded_year }}",
+            "organization_market_cap": "={{ $json.organization_market_cap }}",
+            "organization_logo_url": "={{ $json.organization_logo_url }}",
+            "organization_linkedin_uid": "={{ $json.organization_linkedin_uid }}",
+            "organization_primary_domain": "={{ $json.organization_primary_domain }}",
+            "organization_phone": "={{ $json.organization_phone }}",
+            "organization_twitter_url": "={{ $json.organization_twitter_url }}",
+            "organization_facebook_url": "={{ $json.organization_facebook_url }}",
+            "industry": "={{ $json.industry }}",
+            "estimated_num_employees": "={{ $json.estimated_num_employees }}",
+            "keywords": "={{ $json.keywords }}",
+            "organization_seo_description": "={{ $json.organization_seo_description }}",
+            "organization_short_description": "={{ $json.organization_short_description }}",
+            "organization_annual_revenue": "={{ $json.organization_annual_revenue }}",
+            "organization_annual_revenue_printed": "={{ $json.organization_annual_revenue_printed }}",
+            "organization_total_funding": "={{ $json.organization_total_funding }}",
+            "organization_total_funding_printed": "={{ $json.organization_total_funding_printed }}",
+            "organization_technologies": "={{ $json.organization_technologies }}",
+            "organization_raw_address": "={{ $json.organization_raw_address }}",
+            "organization_street_address": "={{ $json.organization_street_address }}",
+            "organization_city": "={{ $json.organization_city }}",
+            "organization_state": "={{ $json.organization_state }}",
+            "organization_country": "={{ $json.organization_country }}",
+            "organization_postal_code": "={{ $json.organization_postal_code }}",
+            "_id": "={{ $json.employment_history[0]._id }}",
+            "created_at": "={{ $json.employment_history[0].created_at }}",
+            "current": "={{ $json.employment_history[0].current }}",
+            "degree": "={{ $json.employment_history[0].degree }}",
+            "description": "={{ $json.employment_history[0].description }}",
+            "emails": "={{ $json.employment_history[0].emails }}",
+            "end_date": "={{ $json.employment_history[0].end_date }}",
+            "grade_level": "={{ $json.employment_history[0].grade_level }}",
+            "kind": "={{ $json.employment_history[0].kind }}",
+            "major": "={{ $json.employment_history[0].major }}",
+            "raw_address": "={{ $json.employment_history[0].raw_address }}",
+            "start_date": "={{ $json.employment_history[0].start_date }}",
+            "updated_at": "={{ $json.employment_history[0].updated_at }}",
+            "key": "={{ $json.employment_history[0].key }}",
+            "website_url": "={{ $json.organization.website_url }}",
+            "blog_url": "={{ $json.organization.blog_url }}",
+            "angellist_url": "={{ $json.organization.angellist_url }}",
+            "primary_phone": "={{ $json.organization.primary_phone }}",
+            "languages": "={{ $json.organization.languages }}",
+            "alexa_ranking": "={{ $json.organization.alexa_ranking }}",
+            "phone": "={{ $json.organization.phone }}",
+            "linkedin_uid": "={{ $json.organization.linkedin_uid }}",
+            "founded_year": "={{ $json.organization.founded_year }}",
+            "publicly_traded_symbol": "={{ $json.organization.publicly_traded_symbol }}",
+            "publicly_traded_exchange": "={{ $json.organization.publicly_traded_exchange }}",
+            "logo_url": "={{ $json.organization.logo_url }}",
+            "crunchbase_url": "={{ $json.organization.crunchbase_url }}",
+            "primary_domain": "={{ $json.organization.primary_domain }}",
+            "sic_codes": "={{ $json.organization.sic_codes }}",
+            "naics_codes": "={{ $json.organization.naics_codes }}",
+            "sanitized_phone": "={{ $json.organization.sanitized_phone }}",
+            "organization_headcount_six_month_growth": "={{ $json.organization.organization_headcount_six_month_growth }}",
+            "organization_headcount_twelve_month_growth": "={{ $json.organization.organization_headcount_twelve_month_growth }}",
+            "organization_headcount_twenty_four_month_growth": "={{ $json.organization.organization_headcount_twenty_four_month_growth }}",
+            "industries": "={{ $json.organization.industry }}",
+            "secondary_industries": "={{ $json.organization.secondary_industries }}",
+            "street_address": "={{ $json.organization.street_address }}",
+            "postal_code": "={{ $json.organization.postal_code }}",
+            "sanitized_number": "={{ $json.organization.primary_phone.sanitized_number }}",
+            "number": "={{ $json.organization.primary_phone.number }}",
+            "source": "={{ $json.organization.primary_phone.source }}",
+            "timestamp": "={{ new Date().toISOString() }}",
+            "validation_result": "={{ $json.data?.result || 'failed' }}",
+            "reason": "={{ $json.data?.reason || 'validation_failed' }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "type": "string"
+            },
+            {
+              "id": "validation_result",
+              "displayName": "validation_result",
+              "type": "string"
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "type": "string"
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "714cfaef-66d7-4abb-9e20-9e919e91fc23",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        176,
+        688
+      ],
+      "name": "Guardo la Info de los Mails no Validados",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1088,
+        784
+      ],
+      "id": "bc1558ec-8a5c-40fe-af20-712f8f1ffd29",
+      "name": "Espera - Prevee Error por flood",
+      "webhookId": "504ef457-65f6-4254-9121-4dfae1ac7c8a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5bcb781a-7aef-4357-b49f-0d2e2789f2ab",
+              "leftValue": "={{$json.email}}",
+              "rightValue": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2352,
+        656
+      ],
+      "id": "d4fee4c6-3c95-4a8a-8359-0f67827cd089",
+      "name": "If - Has MAIL",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1344,
+        752
+      ],
+      "id": "109d30e1-739a-4b3c-a541-bb4790bc49e1",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        144,
+        1488
+      ],
+      "id": "6a43ca90-53dc-4d76-b930-66d4cdd383a6",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "a5b95bb5-a6ce-4165-9c3c-530b567c6c25",
+              "leftValue": "={{ $json.hunter_status }}",
+              "rightValue": "accept_all",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "d08abbf5-516f-4b9f-8150-5aa2906924cd",
+              "leftValue": "={{ $json.hunter_status }}",
+              "rightValue": "valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "0af4b19b-e4c2-487b-9c48-badf454c45ea",
+              "leftValue": "={{ $json.hunter_status }}",
+              "rightValue": "deliverable",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "fc4ffea4-aaa7-4c51-a3d7-df60668e4dfd",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1264,
+        1136
+      ],
+      "name": "If - Mail aceptado1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1498681163,
+          "mode": "list",
+          "cachedResultName": "Emails No Validos - Crawler"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_status": "={{ $json.email_status || $json.data.status || '' }}",
+            "organization_name": "=",
+            "email": "={{ $json.email }}",
+            "website_url": "={{ $json.website_url }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "926ef1f8-9540-4264-9a8c-aea112de7ecb",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        1472,
+        1280
+      ],
+      "name": "Guardo la Info de los Mails no Validados2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.hunter.io/v2/email-verifier?email={{ $json.emails }}&api_key={{ $env.HUNTER_API_KEY }}",
+        "options": {}
+      },
+      "id": "81e6d342-b13b-43d0-b8d0-77c4defe6c34",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        528,
+        1520
+      ],
+      "name": "HTTP Request - Hunter IO1",
+      "alwaysOutputData": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        1536
+      ],
+      "id": "24fd90f7-39b3-4f07-a2df-ca2298c155e6",
+      "name": "Espera - Prevee Error por flood1",
+      "webhookId": "504ef457-65f6-4254-9121-4dfae1ac7c8a"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        -640,
+        432
+      ],
+      "id": "7c42b762-7416-4868-b66f-fe35d0b6d6af",
+      "name": "Merge Original + Hunter"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 322737694,
+          "mode": "list",
+          "cachedResultName": "Contactos Validados - Crawler"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_status": "={{ $json.email_status || $json.data.status || '' }}",
+            "organization_name": "={{ $json.organization_name}}",
+            "email": "={{ $json.emails }}",
+            "website_url": "={{ $json.website }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "de050620-749a-449b-95a2-50f89b16d90e",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        1472,
+        1040
+      ],
+      "name": "Guardo la Info de los mails validados - Crawler",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fields": {
+          "values": [
+            {
+              "name": "email_subject",
+              "stringValue": "=Colaboración en Emprendimiento e Innovación"
+            },
+            {
+              "name": "email_body",
+              "stringValue": "=Estimado/a {{ $json.first_name }} {{ $json.last_name }},\n\nMe dirijo a usted en su calidad de.\n\nSomos <COMPANY_NAME>, especialistas en desarrollo de ecosistemas emprendedores universitarios. Hemos trabajado con más de [X] universidades en Latinoamérica, ayudándolas a:\n\n• Implementar programas de formación emprendedora con metodologías probadas\n• Desarrollar incubadoras y aceleradoras universitarias exitosas\n• Conectar estudiantes y docentes con el ecosistema emprendedor\n• Generar casos de éxito medibles y replicables\n\nNos gustaría conocer las iniciativas de emprendimiento que están desarrollando en <TARGET_ORGANIZATION> y explorar cómo podríamos colaborar para potenciarlas.\n\n¿Podríamos coordinar una videollamada de 20-30 minutos la próxima semana?\n\nLe comparto algunos casos de éxito: [link a casos]\n\nQuedo atento a su respuesta.\n\nSaludos cordiales,\n\n<YOUR_NAME>\n<YOUR_TITLE>\n<COMPANY_NAME>\nTelefono\nyou@example.com"
+            },
+            {
+              "name": "email",
+              "stringValue": "=you@example.com"
+            }
+          ]
+        },
+        "include": "none",
+        "options": {}
+      },
+      "id": "555f27f1-778e-4f16-9e3f-b72a503ff4c9",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        480,
+        432
+      ],
+      "name": "Armado de Mail"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.instantly.ai/api/v2/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.INSTANTLY_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "=you@example.com"
+            },
+            {
+              "name": "campaign",
+              "value": "INSTANTLY_CAMPAIGN_ID"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        784,
+        432
+      ],
+      "id": "7c9c7d10-8f2b-4cf8-b451-b4dccf8a25f8",
+      "name": "Agrego el mail como Leads"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.instantly.ai/api/v2/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.INSTANTLY_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $json.emails }}"
+            },
+            {
+              "name": "campaign",
+              "value": "INSTANTLY_CAMPAIGN_ID"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1728,
+        1024
+      ],
+      "id": "d4107a19-1881-4463-8426-bbf324497139",
+      "name": "Agrego el mail como Leads1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "97c1c6e1-b843-4948-9211-b5893cc3f836",
+              "name": "email",
+              "value": "={{ ($json.data?.email || $json.meta?.params?.email || $json.email || '').toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "8e9ca52c-e3c5-4b31-a6fc-93c33b6e5f36",
+              "name": "hunter_status",
+              "value": "={{ $json.data?.status }}",
+              "type": "string"
+            },
+            {
+              "id": "00adc229-b98c-44ab-a993-0bcc3fefeead",
+              "name": "hunter_score",
+              "value": "={{ $json.data?.score }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        752,
+        1424
+      ],
+      "id": "25597047-5252-4d05-8837-95825e34c0f3",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "1ea9711e-dcc1-4b09-8036-e50c01d205ce",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -4816,
+        928
+      ],
+      "name": "Loop Over Items (Split in Batches)"
+    },
+    {
+      "parameters": {
+        "content": "## Manual Trigger\n\nActiva el flujo, es el iniciador.\n",
+        "height": 128,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5440,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "14282270-fdee-4fcd-be9e-ed307073e239",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Read Cities\n\nLee las ciudades de la base de datos (Spreadsheet)\n",
+        "height": 144,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -5216,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "17a6b383-7992-4970-884a-1214d14bbcd1",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## City Loops\n\nHace un bucle por los items\n\nLa conexion \"Done\" queda desconectada, ya que en teoria tiene que ir al Loop y no hay un salto que hacer cuando \"finaliza\" de obtener todas las filas del spreadsheet\n",
+        "height": 272,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4928,
+        640
+      ],
+      "typeVersion": 1,
+      "id": "abeedb67-08cf-4d27-8297-d0adf2834c6e",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Scraper\n\nHago el scrap de las universidades\n",
+        "height": 144,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4624,
+        1056
+      ],
+      "typeVersion": 1,
+      "id": "3bb7c51c-18cc-42f9-80e7-88b22a073182",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Si el website es vacio se descarta",
+        "height": 80,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2096,
+        896
+      ],
+      "typeVersion": 1,
+      "id": "21d5b256-10f9-4f21-89db-806f9bd6ecc8",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## Spreadsheet Resultados de Scraper\n\nDentro de este Spreadsheet guardo todo lo que obtiene el scraper, de este modo, no voy a consumir creditos constantemente.",
+        "height": 272,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4336,
+        992
+      ],
+      "typeVersion": 1,
+      "id": "e8838dce-4b92-4595-af8d-fe6645096846",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Spreadsheet Resultados de Scraper - Filtrados\n\nDentro de este Spreadsheet guardo la informacion ya filtrada por TITULO que viene desde el scraper",
+        "height": 272,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3984,
+        464
+      ],
+      "typeVersion": 1,
+      "id": "88a86d08-dbfa-4638-8041-c88f4339b639",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SEARCH_URLS",
+          "mode": "list",
+          "cachedResultName": "N8N - Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 835576767,
+          "mode": "list",
+          "cachedResultName": "Testing, Ciudad"
+        },
+        "options": {}
+      },
+      "id": "fa44a761-dc54-4dc1-8d98-03c749e61099",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -5168,
+        928
+      ],
+      "name": "Lee las ciudades de la base de datos",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/compass~crawler-google-places/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"searchStringsArray\": [\"university\", \"college\", \"institute\"],\n  \"locationQuery\": \"{{$json.city}}\",\n  \"maxCrawledPlacesPerSearch\": 50,\n  \"includeEmails\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "c9abc766-6ae2-4f99-b48f-aa2a9c51e376",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        -4592,
+        1264
+      ],
+      "name": "Scrapeo con apify"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Scrap Info."
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $json.title }}",
+            "city": "={{$json.city}}",
+            "address": "={{$json.address}}",
+            "category": "={{ $json.categoryName }}",
+            "state": "={{$json.state}}",
+            "postalCode": "={{$json.postalCode}}",
+            "website": "={{$json.website}}",
+            "phone": "={{$json.phone}}",
+            "placeId": "={{$json.placeId}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "address",
+              "displayName": "address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postalCode",
+              "displayName": "postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "placeId",
+              "displayName": "placeId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -4288,
+        1312
+      ],
+      "id": "f428b355-ea33-4521-946c-239a941f91bc",
+      "name": "Guardo los resultados del Scraper",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "41028173-07c1-47e6-9634-4f4b7fa783a7",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "University",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "a25ec9a9-d130-4b35-ba3b-03b0beb3aa1e",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "College",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "f34c4081-89fb-4e54-9cb7-26663bae56cc",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Institute",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -4320,
+        768
+      ],
+      "id": "85ac0052-7134-4952-a7e0-a75fd1763f76",
+      "name": "Filtro por etiqueta"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1680836316,
+          "mode": "list",
+          "cachedResultName": "Scrap Info Filtered"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{$json.title}}",
+            "category": "={{$json.category}}",
+            "address": "={{$json.address}}",
+            "city": "={{$json.city}}",
+            "state": "={{$json.state}}",
+            "postalCode": "={{$json.postalCode}}",
+            "website": "={{$json.website}}",
+            "phone": "={{$json.phone}}",
+            "placeId": "={{$json.placeId}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "address",
+              "displayName": "address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postalCode",
+              "displayName": "postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "placeId",
+              "displayName": "placeId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -3936,
+        768
+      ],
+      "id": "7c64bc8d-95eb-4c84-bb09-bf8b7307dc77",
+      "name": "Guardo la informacion filtrada",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1680836316,
+          "mode": "list",
+          "cachedResultName": "Scrap Info Filtered"
+        },
+        "options": {}
+      },
+      "id": "75b2aa6c-6c23-42b1-ae0a-f7b950e43282",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -3616,
+        768
+      ],
+      "name": "Obtener los datos de Scrap Info Filtrada",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Por que el merge\n\nSi no hacia un merge, no podia usar el ID para actualizar el campo correcto con lo que me devuelve Hunter IO"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -688,
+        224
+      ],
+      "typeVersion": 1,
+      "id": "3a40420f-aed5-46bf-9df5-c09c847a4a7e",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "links",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -1472,
+        1184
+      ],
+      "id": "34dce425-2ae5-41e8-99ad-d11997ace32d",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "={{ $json.website }}",
+        "scrapeOptions": {
+          "options": {
+            "formats": [
+              "html"
+            ],
+            "excludeTags": {
+              "items": [
+                {
+                  "tag": "\\.(?:pdf|jpe?g|png|gif|bmp|svg|webp|tiff?|ico)(?:$|[?#])"
+                }
+              ]
+            },
+            "headers": {},
+            "timeout": 180000
+          }
+        },
+        "requestOptions": {}
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        1728
+      ],
+      "id": "77c4d771-176a-4624-bb76-1bfcaa7fd2fb",
+      "name": "Scrape a url and get its content",
+      "credentials": {
+        "firecrawlApi": {
+          "id": "BNbrZWUkR9gJtWfv",
+          "name": "Firecrawl account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "map",
+        "url": "={{ $json.organization_website_url }}",
+        "includeSubdomains": true,
+        "requestOptions": {}
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [
+        -1904,
+        1184
+      ],
+      "id": "8e4a4233-1bf8-4fc2-941b-d43695527227",
+      "name": "Map a website and get urls1",
+      "credentials": {
+        "firecrawlApi": {
+          "id": "BNbrZWUkR9gJtWfv",
+          "name": "Firecrawl account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node (n8n)\n// Toma $json.links y elimina imágenes y PDFs (soporta ?query y #hash)\nconst urls = Array.isArray($json.links) ? $json.links : [];\n\nconst blockRe = /\\.(?:pdf|jpe?g|png|gif|bmp|svg|webp|tiff?|ico)(?:$|[?#])/i;\n\nconst kept = urls.filter(u =>\n  typeof u === 'string' &&\n  u.trim() &&\n  !blockRe.test(u.trim())\n);\n\nreturn [{ json: { links: kept, count: kept.length } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1696,
+        1184
+      ],
+      "id": "83decc89-11cf-435f-9ece-d10811a3e253",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -464,
+        1520
+      ],
+      "id": "b395351d-31eb-4870-b20f-e7b12800fd56",
+      "name": "Loop Over Items4"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code (n8n) — Extractor de e-mails sin LLM, listo para Firecrawl\nconst CFG = {\n  EMIT_EMPTY_ITEM: true,              // Emite un item con note si no hay mails\n  RESTRICT_TO_ALLOWED_DOMAINS: true,  // Limita a dominios del sitio (recomendado)\n};\n\n// --- utilidades ---\nfunction decodeEntities(s){\n  if(!s) return s;\n  s = s.replace(/&#(\\d+);/g, (_,d)=> String.fromCharCode(parseInt(d,10)));\n  s = s.replace(/&#x([0-9a-fA-F]+);/g, (_,h)=> String.fromCharCode(parseInt(h,16)));\n  return s\n    .replace(/&commat;/gi,'@')\n    .replace(/&period;/gi,'.')\n    .replace(/&nbsp;/gi,' ')\n    .replace(/&amp;/gi,'&');\n}\n\nfunction stripTagContent(html, tag){\n  return (html||'').replace(new RegExp(`<${tag}\\\\b[\\\\s\\\\S]*?<\\\\/${tag}>`,'gi'),'');\n}\n\nfunction baseDomain(host){\n  if(!host) return '';\n  host = host.toLowerCase();\n  const parts = host.split('.').filter(Boolean);\n  if (parts.length <= 2) return host;\n  const sld = parts[parts.length-2];\n  const tld = parts[parts.length-1];\n  const ccLike = /^[a-z]{2}$/.test(tld);\n  const special = new Set(['ac','co','com','edu','gov','gouv','mil','net','org','sch','school']);\n  if (ccLike && special.has(sld)) return parts.slice(-3).join('.');\n  return parts.slice(-2).join('.');\n}\n\nfunction guessAllowedDomains(html, baseUrl, preEmails=[]) {\n  const allowed = new Set();\n\n  // desde baseUrl\n  try {\n    const u = new URL(baseUrl);\n    const bd = baseDomain(u.hostname);\n    if (bd) allowed.add(bd);\n  } catch {}\n\n  // desde emails previos\n  for (const e of preEmails) {\n    const dom=(e.split('@')[1]||'').toLowerCase();\n    if(dom) allowed.add(baseDomain(dom));\n  }\n\n  // dominios absolutos más linkeados; prioriza .edu o .ac.xx\n  const absRe = /\\b(?:href|src)\\s*=\\s*[\"']\\s*(https?:\\/\\/[^\"' >]+)\\s*[\"']/gi;\n  const counts = new Map();\n  let m;\n  while((m=absRe.exec(html||''))!==null){\n    try{\n      const h = new URL(m[1]).hostname;\n      const bd = baseDomain(h);\n      if(!bd) continue;\n      counts.set(bd, (counts.get(bd)||0)+1);\n    }catch{}\n  }\n  const sorted = [...counts.entries()].sort((a,b)=> b[1]-a[1]).map(([d])=>d);\n  for(const d of sorted){\n    if (/\\.edu$/.test(d) || /\\.ac\\.[a-z]{2}$/.test(d)) allowed.add(d);\n  }\n  return [...allowed].filter(Boolean);\n}\n\nfunction nameFromHTML(html){\n  let m = (html||'').match(/<h1[^>]*>([^<]{3,200})<\\/h1>/i);\n  if(m) return m[1].trim();\n  m = (html||'').match(/<title[^>]*>([^<]{3,200})<\\/title>/i);\n  if(m) return m[1].trim();\n  return '';\n}\n\nfunction extractComposedEmails(raw){\n  const s = decodeEntities(raw||'');\n  const out = new Set();\n  const lines = s.split(/[\\r\\n]+/);\n  for(const line of lines){\n    let m = line.match(/(?:user|name|localpart|mail|email)\\s*[:=]\\s*[\"']([A-Za-z0-9._%+\\-=]+)[\"'][\\s\\S]{0,160}?(?:domain|host)\\s*[:=]\\s*[\"']([A-Za-z0-9.-]+\\.[A-Za-z]{2,})[\"']/i);\n    if(m){ out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}`); continue; }\n    m = line.match(/[\"']([A-Za-z0-9._%+\\-=]+)[\"']\\s*\\+\\s*[\"']@[\"']\\s*\\+\\s*[\"']([A-Za-z0-9.-]+\\.[A-Za-z]{2,})[\"']/i);\n    if(m){ out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}`); continue; }\n  }\n  return [...out];\n}\n\nfunction extractEmails(raw){\n  if(!raw) return [];\n  const rawDec = decodeEntities(raw);\n  const out = new Set(); let m;\n\n  // mailto:\n  const mailto=/href\\s*=\\s*[\"']mailto:([^\"']+)[\"']/gi;\n  while((m=mailto.exec(rawDec))!==null){\n    const a=(m[1]||'').split('?')[0].trim();\n    if(a) out.add(a.toLowerCase());\n  }\n\n  // limpiar <script>/<style>\n  let html = stripTagContent(rawDec,'script');\n  html = stripTagContent(html,'style');\n\n  // emails comunes\n  const emailRe=/\\b[A-Za-z0-9._%+\\-=]{2,}@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b/g;\n  while((m=emailRe.exec(html))!==null) out.add(m[0].toLowerCase());\n\n  // obfuscados tipo \"name (at) domain (dot) tld\"\n  const obfRe = /\\b([A-Za-z0-9._%+\\-=]{2,})\\s*(?:\\(\\s*at\\s*\\)|\\[\\s*at\\s*\\]|\\bat\\b)\\s*([A-Za-z0-9.-]+)\\s*(?:\\(\\s*dot\\s*\\)|\\[\\s*dot\\s*\\]|\\bdot\\b|\\.)\\s*([A-Za-z]{2,})\\b/gi;\n  while((m=obfRe.exec(html))!==null){\n    out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}.${m[3].toLowerCase()}`);\n  }\n\n  // concatenaciones\n  for(const e of extractComposedEmails(html)) out.add(e);\n\n  // filtros básicos\n  const badTld=/\\.(?:jpg|jpeg|png|gif|svg|webp|ico|css|js|map|woff2?|ttf|otf|mp4|webm|mov|avi|pdf|xml|json)$/i;\n  return [...out].filter(e=>{\n    const dom=(e.split('@')[1]||'').toLowerCase();\n    if(!dom || badTld.test(dom) || /\\.random$/i.test(dom)) return false;\n    return true;\n  }).map(e=>e.replace(/[.,;:]+$/,''));\n}\n\nfunction hostnameOf(u){\n  try { return new URL(u).hostname; } catch { return ''; }\n}\n\nfunction resolveUrlMaybe(u, base){\n  try { return new URL(u, base).href; } catch { return u || base || ''; }\n}\n\n// --- MAIN ---\nconst items = $input.all();\nif (!items?.length) return [{ json: { note: 'parser_no_input', source: 'Website Crawler' }}];\n\nconst byKey = new Map();\n\nfor (const it of items) {\n  const j = it.json || {};\n\n  // Firecrawl: html y metadatos suelen venir en data.html y data.metadata\n  const rawHtml = j.data?.html || j.html || j.body || '';\n  const urlContext =\n    j.data?.metadata?.url ||\n    j.data?.metadata?.sourceURL ||\n    j.url ||\n    j.url_to_fetch ||\n    j.responseUrl ||\n    j.start_url ||\n    '';\n\n  const preEmails = extractEmails(rawHtml);\n\n  const allowedBases = CFG.RESTRICT_TO_ALLOWED_DOMAINS\n    ? guessAllowedDomains(rawHtml, urlContext, preEmails)\n    : [];\n\n  let siteKey = '';\n  if (allowedBases.length) {\n    siteKey = `https://${allowedBases[0]}/`;\n  } else if (urlContext) {\n    try { const u = new URL(urlContext); siteKey = u.origin + '/'; }\n    catch { if (/^[a-z0-9.-]+\\.[a-z]{2,}$/i.test(urlContext)) siteKey = `https://${urlContext.replace(/\\/+$/,'')}/`; }\n  }\n  if (!siteKey) continue;\n\n  let name = j.site_name || (rawHtml ? nameFromHTML(rawHtml) : '') || '';\n  if (!name) name = hostnameOf(siteKey) || siteKey.replace(/^https?:\\/\\//,'').replace(/\\/$/,'');\n\n  if (!byKey.has(siteKey)) byKey.set(siteKey, { name, start_url: siteKey, allowedBases, emails: new Map() });\n\n  let emails = preEmails;\n  if (CFG.RESTRICT_TO_ALLOWED_DOMAINS && allowedBases.length) {\n    emails = emails.filter(e=>{\n      const dom=(e.split('@')[1]||'').toLowerCase();\n      return allowedBases.some(b => dom.endsWith(b));\n    });\n  }\n\n  const found_on = resolveUrlMaybe(j.url || j.url_to_fetch || j.data?.metadata?.url || j.responseUrl || j.start_url || '', siteKey) || siteKey;\n  for (const email of emails) {\n    if (!byKey.get(siteKey).emails.has(email)) {\n      byKey.get(siteKey).emails.set(email, found_on);\n    }\n  }\n}\n\n// construir salida\nconst out = [];\nfor (const [, info] of byKey.entries()) {\n  if (info.emails.size === 0) {\n    if (CFG.EMIT_EMPTY_ITEM) out.push({ json: { university_name: info.name, start_url: info.start_url, found_on: null, contact_email: null, note: 'no_emails_found', source: 'Website Crawler' }});\n    continue;\n  }\n  for (const [email, found_on] of info.emails.entries()) {\n    out.push({ json: { university_name: info.name, start_url: info.start_url, found_on, contact_email: email, source: 'Website Crawler' }});\n  }\n}\nif (!out.length) return [{ json: { note: 'parser_no_output', reason: 'no_emails_or_no_sites', source: 'Website Crawler' } }];\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        1728
+      ],
+      "id": "eeafe25f-6ddc-4adf-abdd-545c4617246e",
+      "name": "Code3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "65d498d6-2a05-45ea-892e-e15847e66223",
+              "leftValue": "={{ ($json.website || $json.url || '').toLowerCase() }}",
+              "rightValue": "(?:\\.(?:xml|xml\\.gz|rss|atom)(?:$|[?#])|\\/(?:feed|rss|atom)(?:\\/|$|[?#])|sitemap[^/]*\\.xml(?:$|[?#])|wp-sitemap[^/]*\\.xml(?:$|[?#]))",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -912,
+        1456
+      ],
+      "id": "ccecde54-47f0-487e-a811-a8f56a4f921d",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "amount": "={{ 5 + Math.floor(Math.random()*2) }}"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        1728
+      ],
+      "id": "63ac6958-442d-42f0-ae0b-dc066d6e4ce7",
+      "name": "Wait1",
+      "webhookId": "42f9dc48-aece-4e2c-9e8a-09100859e603"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2068567233,
+          "mode": "list",
+          "cachedResultName": "ULR Scrapeados y Filtrados"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -272,
+        1472
+      ],
+      "id": "2500a1da-a6a8-4aa4-a5e5-fac8abb78375",
+      "name": "Obtener Mails de firecrawl",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Filtro los XML",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -896,
+        1632
+      ],
+      "typeVersion": 1,
+      "id": "fa17e739-53c5-469d-b214-0e9283a960bb",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1198857086,
+          "mode": "list",
+          "cachedResultName": "Scrap Apollo"
+        },
+        "options": {}
+      },
+      "id": "324f6ef7-c41e-430a-b563-5a7e2680c5e8",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -2800,
+        656
+      ],
+      "name": "Obtengo los resultados de Apollo de nuevo",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4173a08f-13d9-4cbd-993c-41be8c8ae222",
+              "leftValue": "={{ $json.organization_website_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2112,
+        1008
+      ],
+      "id": "99d7a325-3a02-492c-b49c-5a41824346cd",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2068567233,
+          "mode": "list",
+          "cachedResultName": "ULR Scrapeados y Filtrados"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "emails": "={{ $json.contact_email }}",
+            "website": "={{ $json.found_on }}",
+            "dominio": "={{ $json.primary_domain }}"
+          },
+          "matchingColumns": [
+            "website"
+          ],
+          "schema": [
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "emails",
+              "displayName": "emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "dominio",
+              "displayName": "dominio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        160,
+        1728
+      ],
+      "id": "9fea03ad-9826-4500-b153-e1e60a3a7dbe",
+      "name": "Guardo los mails del crawler",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 66958652,
+          "mode": "list",
+          "cachedResultName": "URL Scrapeados"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "website": "={{ $json.links }}"
+          },
+          "matchingColumns": [
+            "website"
+          ],
+          "schema": [
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1136,
+        1456
+      ],
+      "id": "0ebcf865-3ae7-4324-8322-0a620e86050f",
+      "name": "URLS obtenidos",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "primary_domain",
+              "field2": "dominio"
+            }
+          ]
+        },
+        "joinMode": "enrichInput2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -16,
+        1120
+      ],
+      "id": "f6ce703a-5eb7-43a2-831c-7b8f96720488",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        944,
+        1136
+      ],
+      "id": "96fc4e64-7b2e-463e-af16-660bd13314b9",
+      "name": "Merge Original + Hunter (Crawler)"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1089375958,
+          "mode": "list",
+          "cachedResultName": "Sin resultados de Apollo - Crawler"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_status": "={{ '' }}",
+            "email": "={{ $json.emails }}",
+            "website_url": "={{ $json.website }}",
+            "organization_name": "={{ $json.organization_name}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        288,
+        1120
+      ],
+      "id": "d59eba8b-64f7-4976-8d18-ca7d1efc0d46",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        1472
+      ],
+      "id": "dc28b30f-18ce-4046-932f-9579a68c1f43",
+      "name": "Limit"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        1536
+      ],
+      "id": "d7ecce3c-9fea-4189-9480-426d77b15ccb",
+      "name": "Limit1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -3392,
+        768
+      ],
+      "id": "828e7f4d-6f63-47b1-a815-c45262fdb41a",
+      "name": "Limit2"
+    },
+    {
+      "parameters": {
+        "content": "## Filtrado\nFiltro por etiqueta, sea buscar College, University etc."
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4400,
+        560
+      ],
+      "typeVersion": 1,
+      "id": "11fd4e32-e1ad-4335-ae8a-d159982c9b21",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -4992,
+        928
+      ],
+      "id": "e8491371-0f2c-4017-bde0-5729215d1c54",
+      "name": "Limit3"
+    },
+    {
+      "parameters": {
+        "maxItems": 2
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        656
+      ],
+      "id": "87c745d5-6100-449f-b0ca-907b2f1bb7cf",
+      "name": "Limit4"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1198857086,
+          "mode": "list",
+          "cachedResultName": "Scrap Apollo"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "email_status_verification": "={{ $json.data.status }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email_status",
+              "displayName": "email_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email_status_verification",
+              "displayName": "email_status_verification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "photo_url",
+              "displayName": "photo_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "twitter_url",
+              "displayName": "twitter_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "github_url",
+              "displayName": "github_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "facebook_url",
+              "displayName": "facebook_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "extrapolated_email_confidence",
+              "displayName": "extrapolated_email_confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "headline",
+              "displayName": "headline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_id",
+              "displayName": "organization_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "employment_history",
+              "displayName": "employment_history",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization",
+              "displayName": "organization",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "departments",
+              "displayName": "departments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "subdepartments",
+              "displayName": "subdepartments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "seniority",
+              "displayName": "seniority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "functions",
+              "displayName": "functions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "intent_strength",
+              "displayName": "intent_strength",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "show_intent",
+              "displayName": "show_intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email_domain_catchall",
+              "displayName": "email_domain_catchall",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "personal_emails",
+              "displayName": "personal_emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_name",
+              "displayName": "organization_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_website_url",
+              "displayName": "organization_website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_linkedin_url",
+              "displayName": "organization_linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_founded_year",
+              "displayName": "organization_founded_year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_market_cap",
+              "displayName": "organization_market_cap",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_logo_url",
+              "displayName": "organization_logo_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_linkedin_uid",
+              "displayName": "organization_linkedin_uid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_primary_domain",
+              "displayName": "organization_primary_domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_phone",
+              "displayName": "organization_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_twitter_url",
+              "displayName": "organization_twitter_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_facebook_url",
+              "displayName": "organization_facebook_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "industry",
+              "displayName": "industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "estimated_num_employees",
+              "displayName": "estimated_num_employees",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "keywords",
+              "displayName": "keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_seo_description",
+              "displayName": "organization_seo_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_short_description",
+              "displayName": "organization_short_description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_annual_revenue",
+              "displayName": "organization_annual_revenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_annual_revenue_printed",
+              "displayName": "organization_annual_revenue_printed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_total_funding",
+              "displayName": "organization_total_funding",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_total_funding_printed",
+              "displayName": "organization_total_funding_printed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_technologies",
+              "displayName": "organization_technologies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_raw_address",
+              "displayName": "organization_raw_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_street_address",
+              "displayName": "organization_street_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_city",
+              "displayName": "organization_city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_state",
+              "displayName": "organization_state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_country",
+              "displayName": "organization_country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_postal_code",
+              "displayName": "organization_postal_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_id",
+              "displayName": "_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "current",
+              "displayName": "current",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "degree",
+              "displayName": "degree",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "emails",
+              "displayName": "emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "end_date",
+              "displayName": "end_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "grade_level",
+              "displayName": "grade_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "major",
+              "displayName": "major",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "raw_address",
+              "displayName": "raw_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "start_date",
+              "displayName": "start_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "website_url",
+              "displayName": "website_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "blog_url",
+              "displayName": "blog_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "angellist_url",
+              "displayName": "angellist_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "primary_phone",
+              "displayName": "primary_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "languages",
+              "displayName": "languages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "alexa_ranking",
+              "displayName": "alexa_ranking",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedin_uid",
+              "displayName": "linkedin_uid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "founded_year",
+              "displayName": "founded_year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "publicly_traded_symbol",
+              "displayName": "publicly_traded_symbol",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "publicly_traded_exchange",
+              "displayName": "publicly_traded_exchange",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "logo_url",
+              "displayName": "logo_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "crunchbase_url",
+              "displayName": "crunchbase_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "primary_domain",
+              "displayName": "primary_domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "sic_codes",
+              "displayName": "sic_codes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "naics_codes",
+              "displayName": "naics_codes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "sanitized_phone",
+              "displayName": "sanitized_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_headcount_six_month_growth",
+              "displayName": "organization_headcount_six_month_growth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_headcount_twelve_month_growth",
+              "displayName": "organization_headcount_twelve_month_growth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "organization_headcount_twenty_four_month_growth",
+              "displayName": "organization_headcount_twenty_four_month_growth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "secondary_industries",
+              "displayName": "secondary_industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "street_address",
+              "displayName": "street_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "postal_code",
+              "displayName": "postal_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "number",
+              "displayName": "number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "sanitized_number",
+              "displayName": "sanitized_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -656,
+        784
+      ],
+      "id": "72ebcd4f-179b-4df7-a178-f7d7b3dcd892",
+      "name": "Actualizo la pestaña de Scrap Apollo",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1198857086,
+          "mode": "list",
+          "cachedResultName": "Scrap Apollo"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id",
+              "lookupValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        176,
+        432
+      ],
+      "id": "a332ca5f-24d1-42ad-a3be-81e1bf3ba945",
+      "name": "Obtengo los datos para agregar un lead",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -5360,
+        928
+      ],
+      "id": "61cb062d-0ffa-499a-ae28-3a8afdd061a5",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        352,
+        1312
+      ],
+      "typeVersion": 1,
+      "id": "96790536-7dc5-4a22-8492-176c8357e61e",
+      "name": "Sticky Note10"
+    }
+  ],
+  "connections": {
+    "Loop": {
+      "main": [
+        [
+          {
+            "node": "Obtengo los resultados de Apollo de nuevo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ejecutar Actor de Apollo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items": {
+      "main": [
+        [
+          {
+            "node": "Guardo Info Scrapeada de Apollo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardo Info Scrapeada de Apollo": {
+      "main": [
+        [
+          {
+            "node": "Espera - Para no floodear Apollo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ejecutar Actor de Apollo": {
+      "main": [
+        [
+          {
+            "node": "Get dataset items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Espera - Para no floodear Apollo": {
+      "main": [
+        [
+          {
+            "node": "Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Mail aceptado": {
+      "main": [
+        [
+          {
+            "node": "Obtengo los datos para agregar un lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardo la Info de los Mails no Validados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - Hunter IO": {
+      "main": [
+        [
+          {
+            "node": "Actualizo la pestaña de Scrap Apollo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Borrar Mails Duplicados": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Espera - Prevee Error por flood": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Hunter IO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Has MAIL": {
+      "main": [
+        [
+          {
+            "node": "Borrar Mails Duplicados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Espera - Prevee Error por flood",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Espera - Prevee Error por flood1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Mail aceptado1": {
+      "main": [
+        [
+          {
+            "node": "Guardo la Info de los mails validados - Crawler",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardo la Info de los Mails no Validados2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - Hunter IO1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Espera - Prevee Error por flood1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Hunter IO1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Original + Hunter": {
+      "main": [
+        []
+      ]
+    },
+    "Guardo la Info de los mails validados - Crawler": {
+      "main": [
+        [
+          {
+            "node": "Agrego el mail como Leads1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armado de Mail": {
+      "main": [
+        [
+          {
+            "node": "Agrego el mail como Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrego el mail como Leads1": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge Original + Hunter (Crawler)",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Loop Over Items (Split in Batches)": {
+      "main": [
+        [
+          {
+            "node": "Filtro por etiqueta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scrapeo con apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lee las ciudades de la base de datos": {
+      "main": [
+        [
+          {
+            "node": "Limit3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrapeo con apify": {
+      "main": [
+        [
+          {
+            "node": "Guardo los resultados del Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardo los resultados del Scraper": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items (Split in Batches)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtro por etiqueta": {
+      "main": [
+        [
+          {
+            "node": "Guardo la informacion filtrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardo la informacion filtrada": {
+      "main": [
+        [
+          {
+            "node": "Obtener los datos de Scrap Info Filtrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener los datos de Scrap Info Filtrada": {
+      "main": [
+        [
+          {
+            "node": "Limit2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "URLS obtenidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape a url and get its content": {
+      "main": [
+        [
+          {
+            "node": "Code3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map a website and get urls1": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items4": {
+      "main": [
+        [
+          {
+            "node": "Obtener Mails de firecrawl",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scrape a url and get its content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code3": {
+      "main": [
+        [
+          {
+            "node": "Guardo los mails del crawler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtengo los resultados de Apollo de nuevo": {
+      "main": [
+        [
+          {
+            "node": "Limit4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Guardo los mails del crawler",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Map a website and get urls1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardo los mails del crawler": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URLS obtenidos": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Mails de firecrawl": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Original + Hunter (Crawler)": {
+      "main": [
+        [
+          {
+            "node": "If - Mail aceptado1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge Original + Hunter (Crawler)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit2": {
+      "main": [
+        [
+          {
+            "node": "Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items (Split in Batches)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit4": {
+      "main": [
+        [
+          {
+            "node": "If - Has MAIL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizo la pestaña de Scrap Apollo": {
+      "main": [
+        [
+          {
+            "node": "If - Mail aceptado",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtengo los datos para agregar un lead": {
+      "main": [
+        [
+          {
+            "node": "Armado de Mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Lee las ciudades de la base de datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

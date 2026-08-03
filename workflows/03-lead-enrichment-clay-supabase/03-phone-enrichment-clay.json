@@ -1,0 +1,483 @@
+{
+  "name": "Phone Enrichment via Clay",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "florida_leads",
+        "limit": 1250,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "is_latino",
+              "condition": "eq",
+              "keyValue": "true"
+            },
+            {
+              "keyName": "phone_searched",
+              "condition": "eq",
+              "keyValue": "false"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        624,
+        64
+      ],
+      "id": "b02242ac-eaaa-46cb-a9b3-4f867cdb314e",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1648,
+        64
+      ],
+      "id": "054a4c6c-22de-4afb-853d-2b7b068281ef",
+      "name": "Loop over campaing1"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2128,
+        176
+      ],
+      "id": "804f9e58-5f89-498e-aee4-fce7dc57fc7a",
+      "name": "Wait2",
+      "webhookId": "b856b525-2fc7-48f6-b5ad-ee8eacaf6ae9"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "73ed7c00-0867-46b8-86f8-214dbabc2959",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        720
+      ],
+      "id": "994e997b-83f6-4fc8-80d1-daa6f62dacf9",
+      "name": "Webhook1",
+      "webhookId": "73ed7c00-0867-46b8-86f8-214dbabc2959",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "content": "## Obtener resultados de Clay",
+        "height": 496,
+        "width": 1744,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "9d034470-cf98-41b1-b8aa-7b03f18f8712",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "93c4f7b7-b2fd-495d-8af0-d673a8929d57",
+              "leftValue": "={{ $json.phone_searched }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "be93f886-4b54-43c2-a1d4-1f2aa59f49a2",
+              "leftValue": "={{ $json.is_latino }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1088,
+        64
+      ],
+      "id": "47654d6a-2519-4a76-a5eb-713317349300",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        48
+      ],
+      "id": "7f310394-c8a1-4744-8f54-72ab3d8015ed",
+      "name": "Limite a 1350"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.clay.com/v3/sources/webhook/pull-in-data-from-a-webhook-CLAY_SOURCE_ID",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"records\": [\n    {\n      \"first_name\": \"{{ $json.first_name }}\",\n      \"last_name\": \"{{ $json.last_name }}\",\n      \"full_name\": \"{{ $json.full_name }}\",\n      \"job_title\": \"{{ $json.job_title }}\",\n      \"linkedin_url\": \"{{ $json.linkedin_url }}\",\n      \"company_name\": \"{{ $json.company_name }}\",\n      \"company_domain\": \"{{ $json.company_domain }}\",\n      \"supabase_id\": \"{{ $json.id }}\",\n      \"phone_searched\": \"{{ $json.phone_searched }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1904,
+        160
+      ],
+      "id": "74528e68-b10d-493b-8a96-7e81c9ab6953",
+      "name": "Request - Enviar datos a Clay"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "21ddd5fe-566a-4c40-b6d2-6006a2f1ca8f",
+              "name": "supabase_id",
+              "value": "={{ $json.body.supabase_id }}",
+              "type": "string"
+            },
+            {
+              "id": "598d1238-f19b-43f0-810e-c1f69facc636",
+              "name": "first_name",
+              "value": "={{ $json.body.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "1b65d8d3-d2b9-4d8e-ac83-803824706215",
+              "name": "last_name",
+              "value": "={{ $json.body.last_name }}",
+              "type": "string"
+            },
+            {
+              "id": "5e98e0b7-2e66-4340-b231-7dc7695b9384",
+              "name": "full_name",
+              "value": "={{ $json.body.full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "68d51f27-0c66-4a78-9911-2e6cda85cf88",
+              "name": "=job_title",
+              "value": "={{ $json.body.job_title }}",
+              "type": "string"
+            },
+            {
+              "id": "1440ef6f-723e-4d6c-9595-4f4782f983e1",
+              "name": "company_name",
+              "value": "={{ $json.body.company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "5e55e193-05ba-49a6-8d05-185b835e026d",
+              "name": "company_domain",
+              "value": "={{ $json.body.company_domain }}",
+              "type": "string"
+            },
+            {
+              "id": "186654f6-8190-43be-9e57-d7fba5b3b034",
+              "name": "linkedin_url",
+              "value": "={{ $json.body.linkedin_url }}",
+              "type": "string"
+            },
+            {
+              "id": "72ccc1c3-a0bc-412b-a618-cdd0b9f68361",
+              "name": "phone_number",
+              "value": "={{ $json.body.phone_number }}",
+              "type": "string"
+            },
+            {
+              "id": "9d9c571d-ea07-4892-a201-ef65a02997bf",
+              "name": "phone_status",
+              "value": "={{ $json.body.phone_status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        720
+      ],
+      "id": "21800e3d-84f1-4afd-8215-18593ea4d231",
+      "name": "Organizar datos que vienen desde Clay"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "florida_leads",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.supabase_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "phone_searched",
+              "fieldValue": "true"
+            },
+            {
+              "fieldId": "created_at",
+              "fieldValue": "={{ $now.toISO() }}"
+            },
+            {
+              "fieldId": "phone_number",
+              "fieldValue": "={{ $json.phone_number }}"
+            },
+            {
+              "fieldId": "phone_status",
+              "fieldValue": "={{ $json.phone_status }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        496,
+        720
+      ],
+      "id": "bc244a23-8fef-4e80-88bd-606a96ff6c1d",
+      "name": "Actualizar fila - Procesado",
+      "credentials": {
+        "supabaseApi": {
+          "id": "X047Q3Gw10xF3RpC",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtDayOfMonth": 27,
+              "triggerAtHour": 17,
+              "triggerAtMinute": 38
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        16
+      ],
+      "id": "81fc7af4-0035-4de6-8ac9-c03a200ec8a3",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        848,
+        64
+      ],
+      "id": "b7c8f6dc-3dde-4cb6-b281-b43ff36078fc",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "content": "## Procesar Leads - 2 hs mas tarde del cargado en la base de datos\n",
+        "height": 352,
+        "width": 416,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -32,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "5b394a55-b553-4b95-8e04-77d38f320877",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over campaing1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Request - Enviar datos a Clay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Loop over campaing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Organizar datos que vienen desde Clay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Limite a 1350",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limite a 1350": {
+      "main": [
+        [
+          {
+            "node": "Loop over campaing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request - Enviar datos a Clay": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organizar datos que vienen desde Clay": {
+      "main": [
+        [
+          {
+            "node": "Actualizar fila - Procesado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b4172c4b-a4a4-4c84-acad-0cd57a44691b",
+  "id": "aj04DxPWnDqtJXQu",
+  "tags": []
+}

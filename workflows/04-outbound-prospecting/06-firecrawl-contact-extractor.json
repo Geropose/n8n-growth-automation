@@ -1,0 +1,427 @@
+{
+  "name": "Firecrawl Contact Extractor",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "map",
+        "url": "https://illinois.edu/",
+        "includeSubdomains": true,
+        "requestOptions": {}
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -256
+      ],
+      "id": "4690633c-c6a5-41f5-9656-86f99c139823",
+      "name": "Map a website and get urls",
+      "credentials": {
+        "firecrawlApi": {
+          "id": "BNbrZWUkR9gJtWfv",
+          "name": "Firecrawl account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node (n8n)\n// Toma $json.links y elimina imágenes y PDFs (soporta ?query y #hash)\nconst urls = Array.isArray($json.links) ? $json.links : [];\n\nconst blockRe = /\\.(?:pdf|jpe?g|png|gif|bmp|svg|webp|tiff?|ico)(?:$|[?#])/i;\n\nconst kept = urls.filter(u =>\n  typeof u === 'string' &&\n  u.trim() &&\n  !blockRe.test(u.trim())\n);\n\nreturn [{ json: { links: kept, count: kept.length } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        -256
+      ],
+      "id": "b42f0dbe-8f6e-4785-b5bb-aa8af2ede2b2",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        912,
+        -144
+      ],
+      "id": "b88119f1-9e41-47d7-9492-07f5e47fd6bb",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 66958652,
+          "mode": "list",
+          "cachedResultName": "URL Scrapeados"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "website": "={{ $json.links }}"
+          },
+          "matchingColumns": [
+            "website"
+          ],
+          "schema": [
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        496,
+        -176
+      ],
+      "id": "7dcfc4b5-91a5-4407-b56f-6f0a0bf1ef73",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "links",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        256,
+        -176
+      ],
+      "id": "27e817c0-f8d6-40d0-a05c-d44a1dcd03de",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "={{ $json.website }}",
+        "scrapeOptions": {
+          "options": {
+            "formats": [
+              "html"
+            ],
+            "excludeTags": {
+              "items": [
+                {
+                  "tag": "\\.(?:pdf|jpe?g|png|gif|bmp|svg|webp|tiff?|ico)(?:$|[?#])"
+                }
+              ]
+            },
+            "headers": {},
+            "timeout": 180000
+          }
+        },
+        "requestOptions": {}
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        -96
+      ],
+      "id": "bcc124b9-0602-44c8-88d5-a67379fb5bf9",
+      "name": "Scrape a url and get its content",
+      "credentials": {
+        "firecrawlApi": {
+          "id": "BNbrZWUkR9gJtWfv",
+          "name": "Firecrawl account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_SCRAPE_RESULTS",
+          "mode": "list",
+          "cachedResultName": "N8N - Scrap Results"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2068567233,
+          "mode": "list",
+          "cachedResultName": "ULR Scrapeados y Filtrados"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "emails": "={{ $json.contact_email }}",
+            "website": "={{ $json.found_on }}"
+          },
+          "matchingColumns": [
+            "website"
+          ],
+          "schema": [
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "emails",
+              "displayName": "emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1600,
+        -96
+      ],
+      "id": "82dc6b5a-55cb-404c-9d2e-1dca9122076a",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wgek14Q682PojpZd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code (n8n) — Extractor de e-mails sin LLM, listo para Firecrawl\nconst CFG = {\n  EMIT_EMPTY_ITEM: true,              // Emite un item con note si no hay mails\n  RESTRICT_TO_ALLOWED_DOMAINS: true,  // Limita a dominios del sitio (recomendado)\n};\n\n// --- utilidades ---\nfunction decodeEntities(s){\n  if(!s) return s;\n  s = s.replace(/&#(\\d+);/g, (_,d)=> String.fromCharCode(parseInt(d,10)));\n  s = s.replace(/&#x([0-9a-fA-F]+);/g, (_,h)=> String.fromCharCode(parseInt(h,16)));\n  return s\n    .replace(/&commat;/gi,'@')\n    .replace(/&period;/gi,'.')\n    .replace(/&nbsp;/gi,' ')\n    .replace(/&amp;/gi,'&');\n}\n\nfunction stripTagContent(html, tag){\n  return (html||'').replace(new RegExp(`<${tag}\\\\b[\\\\s\\\\S]*?<\\\\/${tag}>`,'gi'),'');\n}\n\nfunction baseDomain(host){\n  if(!host) return '';\n  host = host.toLowerCase();\n  const parts = host.split('.').filter(Boolean);\n  if (parts.length <= 2) return host;\n  const sld = parts[parts.length-2];\n  const tld = parts[parts.length-1];\n  const ccLike = /^[a-z]{2}$/.test(tld);\n  const special = new Set(['ac','co','com','edu','gov','gouv','mil','net','org','sch','school']);\n  if (ccLike && special.has(sld)) return parts.slice(-3).join('.');\n  return parts.slice(-2).join('.');\n}\n\nfunction guessAllowedDomains(html, baseUrl, preEmails=[]) {\n  const allowed = new Set();\n\n  // desde baseUrl\n  try {\n    const u = new URL(baseUrl);\n    const bd = baseDomain(u.hostname);\n    if (bd) allowed.add(bd);\n  } catch {}\n\n  // desde emails previos\n  for (const e of preEmails) {\n    const dom=(e.split('@')[1]||'').toLowerCase();\n    if(dom) allowed.add(baseDomain(dom));\n  }\n\n  // dominios absolutos más linkeados; prioriza .edu o .ac.xx\n  const absRe = /\\b(?:href|src)\\s*=\\s*[\"']\\s*(https?:\\/\\/[^\"' >]+)\\s*[\"']/gi;\n  const counts = new Map();\n  let m;\n  while((m=absRe.exec(html||''))!==null){\n    try{\n      const h = new URL(m[1]).hostname;\n      const bd = baseDomain(h);\n      if(!bd) continue;\n      counts.set(bd, (counts.get(bd)||0)+1);\n    }catch{}\n  }\n  const sorted = [...counts.entries()].sort((a,b)=> b[1]-a[1]).map(([d])=>d);\n  for(const d of sorted){\n    if (/\\.edu$/.test(d) || /\\.ac\\.[a-z]{2}$/.test(d)) allowed.add(d);\n  }\n  return [...allowed].filter(Boolean);\n}\n\nfunction nameFromHTML(html){\n  let m = (html||'').match(/<h1[^>]*>([^<]{3,200})<\\/h1>/i);\n  if(m) return m[1].trim();\n  m = (html||'').match(/<title[^>]*>([^<]{3,200})<\\/title>/i);\n  if(m) return m[1].trim();\n  return '';\n}\n\nfunction extractComposedEmails(raw){\n  const s = decodeEntities(raw||'');\n  const out = new Set();\n  const lines = s.split(/[\\r\\n]+/);\n  for(const line of lines){\n    let m = line.match(/(?:user|name|localpart|mail|email)\\s*[:=]\\s*[\"']([A-Za-z0-9._%+\\-=]+)[\"'][\\s\\S]{0,160}?(?:domain|host)\\s*[:=]\\s*[\"']([A-Za-z0-9.-]+\\.[A-Za-z]{2,})[\"']/i);\n    if(m){ out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}`); continue; }\n    m = line.match(/[\"']([A-Za-z0-9._%+\\-=]+)[\"']\\s*\\+\\s*[\"']@[\"']\\s*\\+\\s*[\"']([A-Za-z0-9.-]+\\.[A-Za-z]{2,})[\"']/i);\n    if(m){ out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}`); continue; }\n  }\n  return [...out];\n}\n\nfunction extractEmails(raw){\n  if(!raw) return [];\n  const rawDec = decodeEntities(raw);\n  const out = new Set(); let m;\n\n  // mailto:\n  const mailto=/href\\s*=\\s*[\"']mailto:([^\"']+)[\"']/gi;\n  while((m=mailto.exec(rawDec))!==null){\n    const a=(m[1]||'').split('?')[0].trim();\n    if(a) out.add(a.toLowerCase());\n  }\n\n  // limpiar <script>/<style>\n  let html = stripTagContent(rawDec,'script');\n  html = stripTagContent(html,'style');\n\n  // emails comunes\n  const emailRe=/\\b[A-Za-z0-9._%+\\-=]{2,}@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b/g;\n  while((m=emailRe.exec(html))!==null) out.add(m[0].toLowerCase());\n\n  // obfuscados tipo \"name (at) domain (dot) tld\"\n  const obfRe = /\\b([A-Za-z0-9._%+\\-=]{2,})\\s*(?:\\(\\s*at\\s*\\)|\\[\\s*at\\s*\\]|\\bat\\b)\\s*([A-Za-z0-9.-]+)\\s*(?:\\(\\s*dot\\s*\\)|\\[\\s*dot\\s*\\]|\\bdot\\b|\\.)\\s*([A-Za-z]{2,})\\b/gi;\n  while((m=obfRe.exec(html))!==null){\n    out.add(`${m[1].toLowerCase()}@${m[2].toLowerCase()}.${m[3].toLowerCase()}`);\n  }\n\n  // concatenaciones\n  for(const e of extractComposedEmails(html)) out.add(e);\n\n  // filtros básicos\n  const badTld=/\\.(?:jpg|jpeg|png|gif|svg|webp|ico|css|js|map|woff2?|ttf|otf|mp4|webm|mov|avi|pdf|xml|json)$/i;\n  return [...out].filter(e=>{\n    const dom=(e.split('@')[1]||'').toLowerCase();\n    if(!dom || badTld.test(dom) || /\\.random$/i.test(dom)) return false;\n    return true;\n  }).map(e=>e.replace(/[.,;:]+$/,''));\n}\n\nfunction hostnameOf(u){\n  try { return new URL(u).hostname; } catch { return ''; }\n}\n\nfunction resolveUrlMaybe(u, base){\n  try { return new URL(u, base).href; } catch { return u || base || ''; }\n}\n\n// --- MAIN ---\nconst items = $input.all();\nif (!items?.length) return [{ json: { note: 'parser_no_input', source: 'Website Crawler' }}];\n\nconst byKey = new Map();\n\nfor (const it of items) {\n  const j = it.json || {};\n\n  // Firecrawl: html y metadatos suelen venir en data.html y data.metadata\n  const rawHtml = j.data?.html || j.html || j.body || '';\n  const urlContext =\n    j.data?.metadata?.url ||\n    j.data?.metadata?.sourceURL ||\n    j.url ||\n    j.url_to_fetch ||\n    j.responseUrl ||\n    j.start_url ||\n    '';\n\n  const preEmails = extractEmails(rawHtml);\n\n  const allowedBases = CFG.RESTRICT_TO_ALLOWED_DOMAINS\n    ? guessAllowedDomains(rawHtml, urlContext, preEmails)\n    : [];\n\n  let siteKey = '';\n  if (allowedBases.length) {\n    siteKey = `https://${allowedBases[0]}/`;\n  } else if (urlContext) {\n    try { const u = new URL(urlContext); siteKey = u.origin + '/'; }\n    catch { if (/^[a-z0-9.-]+\\.[a-z]{2,}$/i.test(urlContext)) siteKey = `https://${urlContext.replace(/\\/+$/,'')}/`; }\n  }\n  if (!siteKey) continue;\n\n  let name = j.site_name || (rawHtml ? nameFromHTML(rawHtml) : '') || '';\n  if (!name) name = hostnameOf(siteKey) || siteKey.replace(/^https?:\\/\\//,'').replace(/\\/$/,'');\n\n  if (!byKey.has(siteKey)) byKey.set(siteKey, { name, start_url: siteKey, allowedBases, emails: new Map() });\n\n  let emails = preEmails;\n  if (CFG.RESTRICT_TO_ALLOWED_DOMAINS && allowedBases.length) {\n    emails = emails.filter(e=>{\n      const dom=(e.split('@')[1]||'').toLowerCase();\n      return allowedBases.some(b => dom.endsWith(b));\n    });\n  }\n\n  const found_on = resolveUrlMaybe(j.url || j.url_to_fetch || j.data?.metadata?.url || j.responseUrl || j.start_url || '', siteKey) || siteKey;\n  for (const email of emails) {\n    if (!byKey.get(siteKey).emails.has(email)) {\n      byKey.get(siteKey).emails.set(email, found_on);\n    }\n  }\n}\n\n// construir salida\nconst out = [];\nfor (const [, info] of byKey.entries()) {\n  if (info.emails.size === 0) {\n    if (CFG.EMIT_EMPTY_ITEM) out.push({ json: { university_name: info.name, start_url: info.start_url, found_on: null, contact_email: null, note: 'no_emails_found', source: 'Website Crawler' }});\n    continue;\n  }\n  for (const [email, found_on] of info.emails.entries()) {\n    out.push({ json: { university_name: info.name, start_url: info.start_url, found_on, contact_email: email, source: 'Website Crawler' }});\n  }\n}\nif (!out.length) return [{ json: { note: 'parser_no_output', reason: 'no_emails_or_no_sites', source: 'Website Crawler' } }];\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        -96
+      ],
+      "id": "3ffd2bf6-2d87-43e9-a064-882c9cef185e",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "65d498d6-2a05-45ea-892e-e15847e66223",
+              "leftValue": "={{ ($json.website || $json.url || '').toLowerCase() }}",
+              "rightValue": "(?:\\.(?:xml|xml\\.gz|rss|atom)(?:$|[?#])|\\/(?:feed|rss|atom)(?:\\/|$|[?#])|sitemap[^/]*\\.xml(?:$|[?#])|wp-sitemap[^/]*\\.xml(?:$|[?#]))",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        -176
+      ],
+      "id": "8fa5890d-bcd7-4c95-8032-1df433a7c396",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst out = [];\n\n// Función para extraer correos electrónicos de un texto\nfunction extractEmails(text) {\n    if (!text) return [];\n    const emails = new Set();\n    const emailRe = /\\b[A-Za-z0-9._%+\\-=]{2,}@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b/g;\n    let m;\n    while ((m = emailRe.exec(text)) !== null) {\n        emails.add(m[0].toLowerCase());\n    }\n    return [...emails];\n}\n\nfor (const it of items) {\n    const url = it.json.website;\n    if (!url) continue;\n\n    try {\n        // Realiza una petición HTTP para obtener el contenido del sitemap\n        const response = await fetch(url);\n        if (!response.ok) {\n            console.warn(`Error al descargar ${url}: ${response.statusText}`);\n            continue;\n        }\n\n        const content = await response.text();\n\n        // Extrae todas las URLs de los <loc> del sitemap\n        const locRe = /<loc>\\s*([^<\\s]+)\\s*<\\/loc>/gi;\n        const subUrls = new Set();\n        let m;\n        while ((m = locRe.exec(content)) !== null) {\n            subUrls.add(m[1].trim());\n        }\n\n        // Analiza el contenido de la URL del sitemap en busca de correos\n        const emailsInSitemap = extractEmails(content);\n        if (emailsInSitemap.length > 0) {\n            out.push({\n                json: {\n                    source_url: url,\n                    emails: emailsInSitemap\n                }\n            });\n        }\n        \n        // Ahora, itera sobre las URLs encontradas dentro del sitemap y busca emails en ellas\n        for (const subUrl of subUrls) {\n            try {\n                const subResponse = await fetch(subUrl);\n                if (!subResponse.ok) {\n                    console.warn(`Error al descargar ${subUrl}: ${subResponse.statusText}`);\n                    continue;\n                }\n                const subContent = await subResponse.text();\n                const emailsInSubPage = extractEmails(subContent);\n                if (emailsInSubPage.length > 0) {\n                    out.push({\n                        json: {\n                            source_url: subUrl,\n                            emails: emailsInSubPage\n                        }\n                    });\n                }\n            } catch (error) {\n                console.error(`Error procesando la sub-URL ${subUrl}: ${error.message}`);\n            }\n        }\n\n    } catch (error) {\n        console.error(`Error al procesar la URL ${url}: ${error.message}`);\n    }\n}\n\n// Si no se encontró nada, devuelve un mensaje\nif (out.length === 0) {\n    return [{\n        json: {\n            note: 'no_emails_found_in_any_sitemap'\n        }\n    }];\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        -720
+      ],
+      "id": "47de4e2a-419c-4b26-a8db-8b08e3362488",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "amount": "={{ 5 + Math.floor(Math.random()*2) }}"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1824,
+        -96
+      ],
+      "id": "f2444340-816b-4f74-a400-e925755a6953",
+      "name": "Wait",
+      "webhookId": "42f9dc48-aece-4e2c-9e8a-09100859e603"
+    }
+  ],
+  "connections": {
+    "Map a website and get urls": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Scrape a url and get its content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape a url and get its content": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        []
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

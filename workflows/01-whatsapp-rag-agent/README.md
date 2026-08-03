@@ -1,0 +1,36 @@
+# 01 · WhatsApp RAG Agent
+
+A conversational agent that answers health-insurance policy questions over WhatsApp, grounded strictly in PDF documents uploaded by an operator.
+
+**1 workflow · 37 nodes · ran in production with real users**
+
+| File | Nodes | Purpose |
+|---|---|---|
+| `whatsapp-rag-agent.json` | 37 | Document ingestion, retrieval, conversation, human escalation |
+
+## What it does
+
+Two independent paths share one canvas.
+
+**Ingestion.** An operator uploads a PDF through an n8n form. The file goes to LlamaParse for OCR; because parsing is asynchronous, the workflow polls the job status every 3 seconds until it reports `SUCCESS`, then fetches the text. That text is split into 300-token chunks with 30-token overlap, embedded with Gemini, and inserted into a Pinecone index named `whatsapp-rag`.
+
+**Conversation.** Meta's Cloud API posts inbound messages to a webhook. The flow discards delivery-status callbacks, resolves the sender against a Supabase `contacts` table (creating the contact in both Supabase and Chatwoot on first contact, and linking the two by conversation ID), then buffers the message in Redis for 10 seconds so a burst of short messages becomes a single turn. The assembled prompt goes to a LangChain conversational agent on Gemini with the Pinecone index attached as a retrieval tool. If the reply signals that a human is needed, the flow branches to escalation instead of replying.
+
+## Design notes
+
+- **The system prompt is the safety layer.** It forbids answering outside retrieved context, requires verifying that a retrieved chunk actually addresses the question rather than merely sharing keywords, demands exact figures for anything cost-related, and prohibits medical advice outright. It also instructs the model to mirror the user's language.
+- **Debouncing is what makes it feel human.** Without it, four rapid messages produce four disjointed answers and four inference calls.
+- **Chatwoot is the escalation target** because the client already ran support there; handoff lands in the inbox their agents already watch.
+
+## Before you run this
+
+Read [Known limitations](../../docs/ARCHITECTURE.md#known-limitations) first. Seven defects are documented for this workflow. Two matter before any real deployment:
+
+- **#1** — the Redis key is the literal `testuser123` in all three Redis nodes, so the debounce buffer is shared across all users rather than scoped per conversation.
+- **#2** — `Contacto Nuevo?` references a node name that does not exist (`Buscar Contacto en DB` vs the actual `Buscar contacto en BD`).
+
+Setup instructions, including the Meta app configuration, are in [SETUP.md §5](../../docs/SETUP.md#5--whatsapp-specific-setup).
+
+## Dependencies
+
+Supabase · Redis · Pinecone · Google Gemini · LlamaParse · Chatwoot · Meta WhatsApp Cloud API
