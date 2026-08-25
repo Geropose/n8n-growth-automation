@@ -189,7 +189,6 @@ Full instructions, including how to obtain each API key, are in [docs/SETUP.md](
 │   ├── ARCHITECTURE.md                 # data flows, ADRs, known limitations
 │   └── SETUP.md                        # prerequisites, env vars, per-service keys
 │
-├── PORTFOLIO-NOTES.md                  # author's notes (Spanish)
 ├── .env.example
 └── LICENSE
 ```
