@@ -491,7 +491,7 @@
     {
       "parameters": {
         "operation": "push",
-        "list": "testuser123",
+        "list": "=debounce:{{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
         "messageData": "={{ $json.ultimo_mensaje }}",
         "tail": true
       },
@@ -514,7 +514,7 @@
       "parameters": {
         "operation": "get",
         "propertyName": "message",
-        "key": "testuser123",
+        "key": "=debounce:{{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
         "options": {}
       },
       "type": "n8n-nodes-base.redis",
@@ -603,7 +603,7 @@
     {
       "parameters": {
         "operation": "delete",
-        "key": "=testuser123"
+        "key": "=debounce:{{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}"
       },
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,

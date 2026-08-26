@@ -24,9 +24,9 @@ Two independent paths share one canvas.
 
 ## Before you run this
 
-Read [Known limitations](../../docs/ARCHITECTURE.md#known-limitations) first. Seven defects are documented for this workflow. Two matter before any real deployment:
+Read [Known limitations](../../docs/ARCHITECTURE.md#known-limitations) first. Seven defects are documented for this workflow. One still matters before any real deployment:
 
-- **#1** — the Redis key is the literal `testuser123` in all three Redis nodes, so the debounce buffer is shared across all users rather than scoped per conversation.
+- **#1** — **RESOLVED.** The Redis key was the literal `testuser123` in all three Redis nodes, so the debounce buffer was shared across all users rather than scoped per conversation. All three nodes now key on `=debounce:{{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}`, scoping the buffer to the sender's WhatsApp ID.
 - **#2** — `Contacto Nuevo?` references a node name that does not exist (`Buscar Contacto en DB` vs the actual `Buscar contacto en BD`).
 
 Setup instructions, including the Meta app configuration, are in [SETUP.md §5](../../docs/SETUP.md#5--whatsapp-specific-setup).

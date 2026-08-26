@@ -289,7 +289,7 @@ Each record notes whether the rationale was **documented** by the author at the 
 - **Context.** WhatsApp users send several short messages in a row. Treating each as a turn produces disjointed replies and multiplies LLM cost.
 - **Options.** (a) Answer every message. (b) Fixed wait then concatenate. (c) Debounce: buffer, wait, and only proceed if no newer message arrived.
 - **Decision.** (c), using Redis list push / read / delete with a 10-second window.
-- **Trade-offs.** Adds a guaranteed 10s latency floor to every reply, and needs Redis. In exchange the model sees the user's complete thought. The implementation as shipped uses a fixed key rather than a per-user key, which breaks the pattern under concurrency — see [Known limitations](#known-limitations).
+- **Trade-offs.** Adds a guaranteed 10s latency floor to every reply, and needs Redis. In exchange the model sees the user's complete thought. The implementation as shipped used a fixed key rather than a per-user key, which broke the pattern under concurrency; the key is now derived from the sender's WhatsApp ID — see [Known limitations](#known-limitations).
 
 ### ADR-007 · String matching for human escalation
 **Source: inferred** from the prompt and the `If` node condition.
@@ -316,7 +316,7 @@ These are real defects and gaps in the code as shipped, not hypotheticals.
 
 | # | Issue | Impact |
 |---|---|---|
-| 1 | **Redis key is the literal `testuser123`** in all three Redis nodes | The debounce buffer is global rather than per-conversation. Two users messaging concurrently read each other's buffered text. This is the most serious defect in the repository. |
+| 1 | **RESOLVED** · ~~Redis key is the literal `testuser123`~~ in all three Redis nodes | The debounce buffer was global rather than per-conversation: two users messaging concurrently read each other's buffered text. Was the most serious defect in the repository. **Resolved** by keying all three Redis nodes on `=debounce:{{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}`, which scopes the buffer to the sender's WhatsApp ID — the same identifier the contact lookup already uses. |
 | 2 | **`Contacto Nuevo?` references `$('Buscar Contacto en DB')`; the node is named `Buscar contacto en BD`** | The expression cannot resolve and throws at run time. Verified programmatically against the node list. |
 | 3 | **The POST webhook `Respond` has no outgoing connection** in this export, and `is Message?` has no inbound edge | The inbound branch is severed from its trigger. The author confirms the workflow ran in production, so this export appears to have been captured mid-edit rather than representing the deployed state. |
 | 4 | **The escalation `If` node has no inbound edge** | Human handoff never executes in this export. Combined with #3, the reply path is disconnected. |
