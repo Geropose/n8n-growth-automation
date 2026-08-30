@@ -157,7 +157,7 @@ System 01 needs a Meta app with WhatsApp Business, which is the most involved pa
 6. **Chatwoot.** Create an inbox; the workflow creates contacts and conversations through the API.
 7. **Ingest a document** through the form trigger before testing chat. With an empty index the retrieval tool returns nothing and the agent will correctly refuse to answer everything.
 
-> Before running this workflow, read the [Known limitations](ARCHITECTURE.md#known-limitations) section. Several nodes are disconnected in the export and the Redis key is hardcoded to a single value — you will need to fix at least defects #1 and #2 for a multi-user deployment.
+> Before running this workflow, read the [Known limitations](ARCHITECTURE.md#known-limitations) section. Defect #1 (the hardcoded Redis key) is resolved, but the export is still missing two `main` connections in the conversation path — you will need to fix at least defects #2 and #3 before the workflow will run at all.
 
 ---
 
