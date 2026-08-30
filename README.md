@@ -19,6 +19,8 @@ The fourth system is different in kind. It is a WhatsApp agent that ingests PDF 
 
 > **Client work, anonymized.** All four systems were delivered as freelance engagements. Client names, real credentials, document IDs, and scraped personal data have been replaced with placeholders. See [docs/SETUP.md](docs/SETUP.md) for how to supply your own.
 
+> **Curated republication.** The workflows were built and run on live n8n instances, then exported here; the JavaScript, documentation, and anonymization were assembled for publication. The commit history therefore begins at publication rather than at development.
+
 ---
 
 ## Key Features
