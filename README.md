@@ -1,6 +1,6 @@
 # n8n Growth Automation
 
-Four production automation systems built for freelance clients: a retrieval-augmented WhatsApp agent that answers policy questions from uploaded PDFs, a LinkedIn relationship-graph scorer, and two multi-stage lead enrichment pipelines that turn raw scraped contacts into deduplicated, verified, scored records.
+A retrieval-augmented WhatsApp agent that answers health-insurance policy questions from uploaded PDFs, grounded strictly in the retrieved text and escalating to a human when it is out of scope — it ran in production against real users. Alongside it, three growth-automation systems delivered to freelance clients: a LinkedIn relationship-graph scorer and two multi-stage lead enrichment pipelines that turn raw scraped contacts into deduplicated, verified, scored records.
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/platform-n8n-EA4B71)
@@ -11,11 +11,13 @@ Four production automation systems built for freelance clients: a retrieval-augm
 
 ## Overview
 
-Outbound teams lose most of their time on the same three problems: the contact data they buy or scrape is dirty, the enrichment services they depend on are rate-limited and expensive, and the qualification rules that decide who is worth contacting live in someone's head instead of in code. This repository contains four systems that were built to solve those problems for four different freelance clients, each deployed on n8n and each backed by either Supabase or Google Sheets as the system of record.
+**System 01 is the piece to read first.** It is a conversational agent over WhatsApp: an operator uploads policy PDFs, an asynchronous OCR pipeline parses and chunks them into a Pinecone vector store, and a retrieval-augmented agent answers inbound member questions in the user's own language. The system prompt, not a filter downstream, is the safety layer — it forbids answering outside the retrieved context, requires that a retrieved chunk actually address the question rather than merely share keywords, demands exact figures for anything cost-related, and prohibits medical advice outright. Questions it cannot ground are escalated to a human operator through Chatwoot. Inbound messages are buffered in Redis for ten seconds so that a burst of short messages becomes one coherent turn instead of several disjointed answers. It ran in production against real users.
 
-The systems share a design philosophy rather than a codebase. Every pipeline is idempotent and resumable: work is claimed from a queue, processed in small batches with deliberate delays between external calls, and marked as processed in the source table so a crash or a rate-limit never reprocesses the same record. Expensive third-party results are persisted to a durable store the moment they arrive, before any transformation happens, so a downstream bug never costs API credits twice. Qualification logic that would normally be a spreadsheet filter is instead written as explicit, testable JavaScript — roughly 99 KB of it across 21 Code nodes, covering age estimation from LinkedIn history, ISO-3166 location normalization, email extraction with domain allowlisting, and a multi-factor profile scoring model.
+The other three systems are growth pipelines, built for three different freelance clients. Outbound teams lose most of their time on the same three problems: the contact data they buy or scrape is dirty, the enrichment services they depend on are rate-limited and expensive, and the qualification rules that decide who is worth contacting live in someone's head instead of in code. Each pipeline attacks those three, backed by either Supabase or Google Sheets as the system of record.
 
-The fourth system is different in kind. It is a WhatsApp agent that ingests PDF documents through an OCR pipeline into a Pinecone vector store and answers member questions in their own language, grounded strictly in the retrieved text, with an escalation path to a human operator through Chatwoot. It ran in production against real users.
+The four systems share a design philosophy rather than a codebase. Every pipeline is idempotent and resumable: work is claimed from a queue, processed in small batches with deliberate delays between external calls, and marked as processed in the source table so a crash or a rate-limit never reprocesses the same record. Expensive third-party results are persisted to a durable store the moment they arrive, before any transformation happens, so a downstream bug never costs API credits twice. Qualification logic that would normally be a spreadsheet filter is instead written as explicit, testable JavaScript — roughly 99 KB of it across 21 Code nodes, covering age estimation from LinkedIn history, ISO-3166 location normalization, email extraction with domain allowlisting, and a multi-factor profile scoring model.
+
+All four run on n8n, which is the orchestration platform rather than the subject; see [Tech Stack](#tech-stack) for what that choice bought and what it cost.
 
 > **Client work, anonymized.** All four systems were delivered as freelance engagements. Client names, real credentials, document IDs, and scraped personal data have been replaced with placeholders. See [docs/SETUP.md](docs/SETUP.md) for how to supply your own.
 
@@ -25,10 +27,10 @@ The fourth system is different in kind. It is a WhatsApp agent that ingests PDF 
 
 ## Key Features
 
-- **Resumable batch processing.** Every pipeline claims work from a queue table or sheet, processes in configurable batches, and writes a processed flag — so re-runs are safe and partial failures are cheap.
-- **Credit-preserving persistence.** Scraper output is written to durable storage before filtering or transformation, so downstream logic can be re-run without repaying for the same API calls.
 - **Retrieval-grounded conversational agent.** Async OCR ingestion (LlamaParse) → token-based chunking → Gemini embeddings → Pinecone, exposed to a LangChain agent as a retrieval tool with a system prompt that forbids answering outside retrieved context.
 - **Message debouncing for chat.** Inbound WhatsApp messages are buffered in Redis and only dispatched to the LLM once the user stops typing, so rapid-fire messages become one coherent turn instead of several.
+- **Resumable batch processing.** Every pipeline claims work from a queue table or sheet, processes in configurable batches, and writes a processed flag — so re-runs are safe and partial failures are cheap.
+- **Credit-preserving persistence.** Scraper output is written to durable storage before filtering or transformation, so downstream logic can be re-run without repaying for the same API calls.
 - **Multi-factor profile scoring.** LinkedIn profiles are scored on digital influence and career seniority, with thresholds read from a database config table rather than hardcoded.
 - **Normalized relationship graph.** A LinkedIn profile fan-out writes into 7 related Supabase tables (experience, education, projects, certifications, languages, companies, interactions) with foreign keys resolved at insert time.
 - **Modular sub-workflow composition.** The outbound pipeline is decomposed into a router plus independently runnable branches, invoked via `executeWorkflow` rather than duplicated inline.

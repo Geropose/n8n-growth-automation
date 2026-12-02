@@ -359,7 +359,7 @@ These are real defects and gaps in the code as shipped, not hypotheticals.
 
 ## What I would do differently
 
-1. **Fix the Redis key first.** Keying the debounce buffer on `wa_id` instead of a literal is a one-line change that converts a single-user demo into a multi-user system. It is the highest-value fix in the repository.
+1. **Put the tenant in the key before the second user arrives.** The debounce buffer shipped on a single literal Redis key, which quietly made the agent correct for one conversation at a time; it is now keyed on `wa_id` (Known limitations #1). The one-line fix was never the hard part — noticing that a shared buffer in a per-conversation flow is a correctness bug, not a tidiness one, was. Any state a multi-tenant flow holds between steps needs the tenant identifier in its key from the first commit.
 2. **Replace substring escalation with structured output.** Have the agent return `{"answer": ..., "escalate": true}` and branch on the boolean. This removes the language-dependence bug in ADR-007 entirely.
 3. **Check the schema into version control.** A `schema.sql` with the 22 tables and the two ranking views would make this repository reproducible instead of merely readable. Its absence is the biggest gap between "delivered system" and "portfolio artifact".
 4. **Extract shared JavaScript.** `Locations` appears twice at 15 KB each, and the email extractor exists in three near-identical copies. n8n does not have a module system, but a single "utilities" sub-workflow, or one Code node whose functions the others import via `$getWorkflowStaticData`, would collapse most of that duplication.

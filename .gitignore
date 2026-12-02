@@ -12,8 +12,8 @@ service-account*.json
 _archive/
 
 # --- author's private notes --------------------------------------------------
-# Uncomment before making the repository public if you'd rather not ship these.
-# PORTFOLIO-NOTES.md
+# Never committed; kept out so a local copy cannot be added by accident.
+PORTFOLIO-NOTES.md
 
 # --- tooling -----------------------------------------------------------------
 .claude/
@@ -31,4 +31,3 @@ ehthumbs.db
 # --- Office lock files -------------------------------------------------------
 ~$*
 *.tmp
-PORTFOLIO-NOTES.md

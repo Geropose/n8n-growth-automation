@@ -31,9 +31,8 @@ Two independent paths share one canvas.
 
 ## Before you run this
 
-Read [Known limitations](../../docs/ARCHITECTURE.md#known-limitations) first. Seven defects are documented for this workflow. Two still matter before any real deployment:
+Read [Known limitations](../../docs/ARCHITECTURE.md#known-limitations) first. Seven defects are documented for this workflow. Defect #1 — all three Redis nodes sharing the literal debounce key `testuser123`, so one buffer served every conversation — has since been resolved: the nodes now key on `=debounce:{{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}`, scoping the buffer to the sender's WhatsApp ID. Two defects still matter before any real deployment:
 
-- **#1** — **RESOLVED.** The Redis key was the literal `testuser123` in all three Redis nodes, so the debounce buffer was shared across all users rather than scoped per conversation. All three nodes now key on `=debounce:{{ $('Respond').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}`, scoping the buffer to the sender's WhatsApp ID.
 - **#2** — `Contacto Nuevo?` references a node name that does not exist (`Buscar Contacto en DB` vs the actual `Buscar contacto en BD`).
 - **#3** — the export is missing two `main` connections, so the conversation path does not execute on import. See the warning at the top of this file.
 
