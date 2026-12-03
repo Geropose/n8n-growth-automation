@@ -138,7 +138,7 @@ Each folder has its own README describing that system's flows in detail. The dee
 **Prerequisites:** an n8n instance (self-hosted or cloud), and accounts for whichever services a given workflow touches.
 
 ```bash
-git clone https://github.com/<your-username>/n8n-growth-automation.git
+git clone https://github.com/Geropose/n8n-growth-automation.git
 cd n8n-growth-automation
 cp .env.example .env
 ```
